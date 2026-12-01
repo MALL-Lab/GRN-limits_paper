@@ -1,0 +1,56 @@
+slurmstepd: info: Setting TMPDIR to /scratch/8856771. Previous errors about TMPDIR can be discarded
+=== Node info ===
+c208-2
+Sat Aug  8 02:58:32 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.86.15              Driver Version: 570.86.15      CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  |   00000000:98:00.0 Off |                    0 |
+| N/A   41C    P0             39W /  250W |       1MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+Sat Aug  8 02:58:32 CEST 2026
+
+=== Training GEARS, seed=3, epochs=5 ===
+[02:59:00] GEARS multi-seed, SEED=3
+DEVICE: cuda  torch: 2.1.2+cu121
+GPU: NVIDIA A100-PCIE-40GB
+OUT_DIR: $LUSTRE/grn_limits/gears_multiseed/seed_3
+[02:59:40] Loading PertData...
+  adata.shape: (162246, 5000)
+  n pert_names: 9853
+  SP1 en pert_names (universo GO, se espera True): True
+  n condiciones en el dataset: 1088
+  SP1 en las condiciones de entrenamiento (se espera False): False
+[03:01:07] Preparing split (seed=3)...
+[03:01:11] Initializing GEARS...
+[03:01:36] Training 5 epochs...
+[03:21:24] Training done in 19.8 min
+[03:21:24] Predicting SP1 KO...
+  Signature saved: $LUSTRE/grn_limits/gears_multiseed/seed_3/sp1_ko_signature_gears.csv
+
+Top-10 by |delta|:
+gene_symbol     delta
+   HIST1H4C -0.272688
+      H2AFZ -0.253014
+       NME1 -0.251570
+    CHCHD10 -0.250582
+       PTMA -0.248015
+      HSPD1 -0.247978
+       ODC1 -0.244391
+       BTG2  0.238762
+      PRKDC -0.234422
+        NCL -0.229367
+
+[03:21:24] Seed 3 complete.
+exit code: 0
+
+=== Done ===
+Sat Aug  8 03:21:33 CEST 2026

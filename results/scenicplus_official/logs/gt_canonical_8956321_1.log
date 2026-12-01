@@ -1,0 +1,61 @@
+slurmstepd: info: Setting TMPDIR to /scratch/8956321. Previous errors about TMPDIR can be discarded
+=== task 1 en c205-12 ===
+inicio: 2026-08-10T14:00:11+02:00
+scanpy 1.8.2 | scipy 1.12.0 | pandas 1.5.0
+Cargando Nadig HepG2 (5.6 GB): $STORE2/crispr-validation/nadig_jurkat_hepg2/GSE264667_hepg2_raw_singlecell_01.h5ad
+  shape completo: (145473, 9624)
+  celulas SP1=78  NT=4976
+  tabla DE: (9623, 5), significativos FDR<0.1: 119
+  SP1 self log2FC: [-5.96170139]
+
+======================================================================
+Correlaciones contra Nadig HepG2
+======================================================================
+  HEPG2C3A  n= 634  Pearson sin SP1 -0.0233 (p=0.558)  Spearman sin SP1 +0.0365 (p=0.359)
+            control: n 634 vs 634 OK, Pearson -0.0233 vs -0.0230 OK
+  A549      n= 692  Pearson sin SP1 +0.0070 (p=0.854)  Spearman sin SP1 +0.0230 (p=0.546)
+            control: n 692 vs 692 OK, Pearson +0.0070 vs +0.0070 OK
+  PANC1     n= 852  Pearson sin SP1 -0.0213 (p=0.534)  Spearman sin SP1 +0.0393 (p=0.252)
+            control: n 852 vs 852 OK, Pearson -0.0213 vs -0.0210 OK
+
+# Pilot 4 completado con correlacion de rango
+
+DE de Wilcoxon sobre 78 celulas SP1 y 4976 non-targeting, identico
+al del script 11_. Solo se anaden Spearman, p e intervalos de Fisher.
+
+Reproduce el resultado publicado: si
+
+| Linea | n | Pearson sin SP1 | IC 95% | p | Spearman sin SP1 | IC 95% | p |
+|---|---|---|---|---|---|---|---|
+| HEPG2C3A | 634 | -0.023 | [-0.101, +0.055] | 0.558 | +0.037 | [-0.042, +0.114] | 0.359 |
+| A549 | 692 | +0.007 | [-0.068, +0.082] | 0.854 | +0.023 | [-0.052, +0.097] | 0.546 |
+| PANC1 | 852 | -0.021 | [-0.088, +0.046] | 0.534 | +0.039 | [-0.028, +0.106] | 0.252 |
+fin: 2026-08-10T14:01:04+02:00
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 8956321)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 8956321
+Array Job ID: 8956321_1
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:00:19
+CPU Efficiency: 4.17% of 00:07:36 core-walltime
+Job Wall-clock time: 00:00:57
+Memory Utilized: 1.27 GB
+Memory Efficiency: 1.33% of 96.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

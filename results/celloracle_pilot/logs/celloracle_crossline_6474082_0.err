@@ -1,0 +1,45 @@
+cesga/2020 unloaded
+        Preparing the environment for use of the sistema software stack.
+        Please rebuild modules cache: module --ignore-cache avail
+     
+cesga/system loaded
+miniconda3/22.11.1-1 loaded
+
+The following have been reloaded with a version change:
+  1) cesga/2020 => cesga/system
+
+which: no R in ($LUSTRE/conda/celloracle/bin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/condabin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/sbin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/bin:/sbin:/usr/sbin:/usr/local/sbin:/bin:/usr/bin:/usr/local/bin)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/celloracle/__init__.py", line 8, in <module>
+    from . import utility, network, network_analysis, go_analysis, data, data_conversion, oracle_utility
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/celloracle/utility/__init__.py", line 18, in <module>
+    from .load_hdf5 import load_hdf5
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/celloracle/utility/load_hdf5.py", line 8, in <module>
+    from ..motif_analysis.tfinfo_core import load_TFinfo
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/celloracle/motif_analysis/__init__.py", line 11, in <module>
+    from .motif_analysis_utility import is_genome_installed
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/celloracle/motif_analysis/motif_analysis_utility.py", line 22, in <module>
+    from genomepy import Genome
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/genomepy/__init__.py", line 10, in <module>
+    from genomepy.annotation import Annotation, query_mygene
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/genomepy/annotation/__init__.py", line 11, in <module>
+    from genomepy.annotation.mygene import _map_genes, query_mygene
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/genomepy/annotation/mygene.py", line 11, in <module>
+    from genomepy.caching import cache_exp_other, disk_cache, lock
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/genomepy/caching.py", line 41, in <module>
+    disk_cache = Cache(directory=genomepy_cache_dir)
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/diskcache/core.py", line 499, in __init__
+    sql(query, (key, value))
+  File "$LUSTRE/conda/celloracle/lib/python3.10/site-packages/diskcache/core.py", line 666, in _execute_with_retry
+    return sql(statement, *args, **kwargs)
+sqlite3.OperationalError: disk I/O error
+$HOME/grn_limits/scripts/01_extract_a549.py:295: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(adata, resolution=0.5, random_state=SEED)
+which: no R in ($LUSTRE/conda/celloracle/bin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/condabin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/sbin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/bin:/sbin:/usr/sbin:/usr/local/sbin:/bin:/usr/bin:/usr/local/bin)
+WARNING: adata.X seems to be already log-transformed.
+  0%|          | 0/7 [00:00<?, ?it/s] 14%|█▍        | 1/7 [05:33<33:22, 333.78s/it] 29%|██▊       | 2/7 [10:15<25:14, 302.90s/it] 43%|████▎     | 3/7 [14:54<19:28, 292.02s/it] 57%|█████▋    | 4/7 [19:26<14:12, 284.08s/it] 71%|███████▏  | 5/7 [23:47<09:11, 275.79s/it] 86%|████████▌ | 6/7 [25:07<03:29, 209.50s/it]100%|██████████| 7/7 [26:20<00:00, 164.86s/it]100%|██████████| 7/7 [26:20<00:00, 225.84s/it]
+  0%|          | 0/7 [00:00<?, ?it/s]  0%|          | 0/7 [00:00<?, ?it/s, cluster=0] 14%|█▍        | 1/7 [01:00<06:00, 60.14s/it, cluster=0] 14%|█▍        | 1/7 [01:00<06:00, 60.14s/it, cluster=1] 29%|██▊       | 2/7 [01:36<03:49, 45.87s/it, cluster=1] 29%|██▊       | 2/7 [01:36<03:49, 45.87s/it, cluster=2] 43%|████▎     | 3/7 [02:10<02:42, 40.56s/it, cluster=2] 43%|████▎     | 3/7 [02:10<02:42, 40.56s/it, cluster=3] 57%|█████▋    | 4/7 [02:40<01:49, 36.60s/it, cluster=3] 57%|█████▋    | 4/7 [02:40<01:49, 36.60s/it, cluster=4] 71%|███████▏  | 5/7 [03:08<01:07, 33.53s/it, cluster=4] 71%|███████▏  | 5/7 [03:08<01:07, 33.53s/it, cluster=5] 86%|████████▌ | 6/7 [03:19<00:25, 25.68s/it, cluster=5] 86%|████████▌ | 6/7 [03:19<00:25, 25.68s/it, cluster=6]100%|██████████| 7/7 [03:27<00:00, 19.96s/it, cluster=6]100%|██████████| 7/7 [03:27<00:00, 29.64s/it, cluster=6]
+which: no R in ($LUSTRE/conda/celloracle/bin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/condabin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/sbin:/opt/cesga/system/software/Core/miniconda3/22.11.1-1/bin:/sbin:/usr/sbin:/usr/local/sbin:/bin:/usr/bin:/usr/local/bin)

@@ -1,0 +1,107 @@
+{
+  "heterogeneity": {
+    "pilot3_cross_tissue": {
+      "per_study": [
+        {
+          "label": "A549",
+          "r": 0.0026436312483027,
+          "n": 432
+        },
+        {
+          "label": "PANC1",
+          "r": -0.0333715271424321,
+          "n": 567
+        },
+        {
+          "label": "HEPG2C3A",
+          "r": -0.1277605149985782,
+          "n": 387
+        }
+      ],
+      "Q": 3.7062519309722024,
+      "df": 2,
+      "p_heterogeneity": 0.15674641579281456,
+      "I2_percent": 46.03712760898659,
+      "tau2": 0.0018848303690777665,
+      "pooled_r_fixed": -0.04863554606805338,
+      "pooled_r_random": -0.05056934165907318,
+      "pooled_r_random_ci95": [
+        -0.12237306982509008,
+        0.02176100592313802
+      ],
+      "heterogeneous": false
+    },
+    "pilot4_nadig": {
+      "per_study": [
+        {
+          "label": "HEPG2C3A",
+          "r": -0.0233436807092928,
+          "n": 633
+        },
+        {
+          "label": "A549",
+          "r": 0.0070042809243443,
+          "n": 691
+        },
+        {
+          "label": "PANC1",
+          "r": -0.021323898225293,
+          "n": 851
+        }
+      ],
+      "Q": 0.4015669588801214,
+      "df": 2,
+      "p_heterogeneity": 0.8180895455852435,
+      "I2_percent": 0.0,
+      "tau2": 0.0,
+      "pooled_r_fixed": -0.012915059413668823,
+      "pooled_r_random": -0.012915059413668823,
+      "pooled_r_random_ci95": [
+        -0.05497433037323122,
+        0.02918996190233082
+      ],
+      "heterogeneous": false
+    },
+    "pilot1_internal": {
+      "per_study": [
+        {
+          "label": "A549_vs_H460",
+          "r": 0.5849822593379763,
+          "n": 945
+        },
+        {
+          "label": "A549_vs_SW480",
+          "r": 0.6338887224934932,
+          "n": 827
+        },
+        {
+          "label": "H460_vs_SW480",
+          "r": 0.5126597939905448,
+          "n": 865
+        }
+      ],
+      "Q": 14.02203549381683,
+      "df": 2,
+      "p_heterogeneity": 0.0009018902251563273,
+      "I2_percent": 85.7367355767861,
+      "tau2": 0.0068727233582228904,
+      "pooled_r_fixed": 0.5786425592185828,
+      "pooled_r_random": 0.5791970479416618,
+      "pooled_r_random_ci95": [
+        0.5079255949627982,
+        0.6425923517303131
+      ],
+      "heterogeneous": true
+    }
+  },
+  "id_mapping": {
+    "gears_model_genes": 5000,
+    "gears_aligned_to_measurement": 4785,
+    "gears_lost": 215,
+    "gears_lost_pct": 4.3,
+    "gears_duplicate_symbols_in_signature": 1,
+    "scenicplus_aligned_to_measurement": 3003,
+    "genes_shared_by_both_methods": 2391,
+    "note": "The genes lost in the GEARS alignment are model genes whose Ensembl identifier is not among the measured genes. The two methods start from different gene sets, which is why the head-to-head is scored on the intersection of each method's genes with the measurement."
+  }
+}

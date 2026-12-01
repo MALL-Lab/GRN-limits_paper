@@ -1,0 +1,22 @@
+# Environment that regenerates the numbers, tables and figures of the manuscript.
+#
+# It is the only one of the four that runs on an ordinary machine: it needs no
+# cluster, no GPU and none of the primary datasets. The other three
+# (requirements-celloracle, -scenicplus, -gears) are cluster environments for
+# network inference and model training.
+#
+#   python -m pip install -r env/requirements-paper.txt
+#   python scripts/run_all.py
+#
+# Tested with Python 3.12.10. The cluster environments pin numpy 1.26.4 and this
+# one uses the 2.x series. They do not need to share an interpreter, because
+# this chain only reads the derived CSV and TSV files.
+pandas==2.2.3
+numpy==2.4.3
+scipy==1.17.1
+matplotlib==3.10.8
+
+# check_manuscript_numbers.py uses PyMuPDF to open the figure PDFs and check
+# that the values printed inside them match the JSON records. Without it the
+# verifier warns and skips that check, so install it for the full check.
+PyMuPDF==1.27.2.2

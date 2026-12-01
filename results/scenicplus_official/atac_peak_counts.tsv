@@ -1,0 +1,5 @@
+accession	cell_line	n_peaks	source	counted_on	command
+ENCFF795ASF	A549	135074	ENCODE IDR pooled peaks, bed.gz	2026-09-11	zcat ENCFF795ASF.bed.gz | grep -vc '^#\|^track'
+ENCFF182SSP	PANC-1	211868	ENCODE IDR pooled peaks, bed.gz	2026-09-11	zcat ENCFF182SSP.bed.gz | grep -vc '^#\|^track'
+ENCFF518WNZ	HepG2/C3A	212828	ENCODE IDR pooled peaks, bed.gz	2026-09-11	zcat ENCFF518WNZ.bed.gz | grep -vc '^#\|^track'
+ENCFF948AFM	K562	181340	ENCODE IDR pooled peaks, bed.gz	2026-09-11	zcat ENCFF948AFM.bed.gz | grep -vc '^#\|^track'

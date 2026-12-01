@@ -1,0 +1,960 @@
+{
+  "policy": "Benjamini-Hochberg over one primary statistic per comparison, corrected in a single global family. Pearson and Spearman of the same comparison are two statistics of one hypothesis, not two hypotheses, so Pearson enters the family and Spearman is reported as a sensitivity analysis. alpha = 0.05.",
+  "policy_wide": "Alternative, more conservative policy that counts every statistic as its own test. It is reported to show that no conclusion depends on the choice.",
+  "n_tests": 40,
+  "n_tests_wide_family": 51,
+  "n_sensitivity_tests": 11,
+  "n_positive_claims": 15,
+  "n_positive_surviving_fdr": 13,
+  "all_positive_claims_survive": false,
+  "n_positive_claims_wide": 19,
+  "n_positive_surviving_fdr_wide": 17,
+  "conclusions_invariant_to_policy": true,
+  "tests": [
+    {
+      "family": "correlation",
+      "pilot": "pilot 3",
+      "label": "SCENIC+ A549 vs K562 KO",
+      "statistic": "pearson_noSP1",
+      "estimate": 0.0026436312483027,
+      "n": 432,
+      "p": 0.9563075697302906,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        -0.09172576056337253,
+        0.09696596006311199
+      ],
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 1.0
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 3",
+      "label": "SCENIC+ A549 vs K562 KO, Spearman",
+      "statistic": "spearman_noSP1",
+      "estimate": -0.0544248250319394,
+      "n": 432,
+      "p": 0.2589999420811801,
+      "direction": "negative",
+      "is_primary": false,
+      "ci95": [
+        -0.1480113313684295,
+        0.04012773637981836
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 0.40478124550310823
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 3",
+      "label": "SCENIC+ PANC1 vs K562 KO",
+      "statistic": "pearson_noSP1",
+      "estimate": -0.0333715271424321,
+      "n": 567,
+      "p": 0.4277183099743171,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        -0.11539693740584113,
+        0.049105919744503804
+      ],
+      "q_value": 0.6843492959589074,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.6232466802482906
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 3",
+      "label": "SCENIC+ PANC1 vs K562 KO, Spearman",
+      "statistic": "spearman_noSP1",
+      "estimate": -0.0578801439748621,
+      "n": 567,
+      "p": 0.1687161732945563,
+      "direction": "negative",
+      "is_primary": false,
+      "ci95": [
+        -0.13955752230574958,
+        0.024579510844441935
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 0.29670775303525415
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 3",
+      "label": "SCENIC+ HEPG2C3A vs K562 KO",
+      "statistic": "pearson_noSP1",
+      "estimate": -0.1277605149985782,
+      "n": 387,
+      "p": 0.0118852998885442,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        -0.22458696630398364,
+        -0.028435876190949397
+      ],
+      "q_value": 0.0297132497213605,
+      "significant_after_fdr": true,
+      "q_wide_family": 0.028864299729321627
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 3",
+      "label": "SCENIC+ HEPG2C3A vs K562 KO, Spearman",
+      "statistic": "spearman_noSP1",
+      "estimate": -0.0773478643695496,
+      "n": 387,
+      "p": 0.12877109082552,
+      "direction": "negative",
+      "is_primary": false,
+      "ci95": [
+        -0.175680071630179,
+        0.02251251895487194
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 0.2345473440036257
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 4",
+      "label": "SCENIC+ HEPG2C3A vs HepG2 KO",
+      "statistic": "pearson_noSP1",
+      "estimate": -0.0233436807092928,
+      "n": 633,
+      "p": 0.5577181572744803,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        -0.10108829464723314,
+        0.05468430511501555
+      ],
+      "q_value": 0.761445107356026,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.710372569667512
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 4",
+      "label": "SCENIC+ HEPG2C3A vs HepG2 KO, Spearman",
+      "statistic": "spearman_noSP1",
+      "estimate": 0.0365129921971762,
+      "n": 633,
+      "p": 0.3590701095760601,
+      "direction": "negative",
+      "is_primary": false,
+      "ci95": [
+        -0.041533695419891416,
+        0.11411679145398487
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 0.5386051643640901
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 4",
+      "label": "SCENIC+ A549 vs HepG2 KO",
+      "statistic": "pearson_noSP1",
+      "estimate": 0.0070042809243443,
+      "n": 691,
+      "p": 0.8541785216001716,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        -0.06761520590898341,
+        0.08154584476622034
+      ],
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.9900705591274716
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 4",
+      "label": "SCENIC+ A549 vs HepG2 KO, Spearman",
+      "statistic": "spearman_noSP1",
+      "estimate": 0.0230069679833827,
+      "n": 691,
+      "p": 0.5459989917491868,
+      "direction": "negative",
+      "is_primary": false,
+      "ci95": [
+        -0.051665852398155236,
+        0.09742395689039951
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 0.710372569667512
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 4",
+      "label": "SCENIC+ PANC1 vs HepG2 KO",
+      "statistic": "pearson_noSP1",
+      "estimate": -0.021323898225293,
+      "n": 851,
+      "p": 0.534458160127847,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        -0.08840120644877286,
+        0.04594593631604037
+      ],
+      "q_value": 0.761445107356026,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.710372569667512
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 4",
+      "label": "SCENIC+ PANC1 vs HepG2 KO, Spearman",
+      "statistic": "spearman_noSP1",
+      "estimate": 0.0393280937570481,
+      "n": 851,
+      "p": 0.2517817274641431,
+      "direction": "negative",
+      "is_primary": false,
+      "ci95": [
+        -0.02794976928745343,
+        0.1062512628181016
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 0.40478124550310823
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 5",
+      "label": "SCENIC+ K562 vs K562 KO, SP1 excluded",
+      "statistic": "pearson_noSP1",
+      "estimate": -0.055903034411935934,
+      "n": 3002,
+      "p": 0.00218343198029245,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        -0.09149462857836739,
+        -0.02016879519106067
+      ],
+      "q_value": 0.006718252247053693,
+      "significant_after_fdr": true,
+      "q_wide_family": 0.00655029594087735
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 5",
+      "label": "SCENIC+ K562 vs K562 KO, Spearman",
+      "statistic": "spearman_noSP1",
+      "estimate": -0.051738201793926866,
+      "n": 3002,
+      "p": 0.004575674404410792,
+      "direction": "negative",
+      "is_primary": false,
+      "ci95": [
+        -0.08735109752529634,
+        -0.015993228914591474
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 0.012964410812497244
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 6",
+      "label": "GEARS vs K562 KO, Pearson",
+      "statistic": "pearson",
+      "estimate": 0.19058393634836873,
+      "n": 4785,
+      "p": 2.2521400855598327e-40,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        0.1631296269238102,
+        0.21774331855002732
+      ],
+      "q_value": 1.801712068447866e-39,
+      "significant_after_fdr": true,
+      "q_wide_family": 1.4357393045443934e-39
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 6",
+      "label": "GEARS vs K562 KO, Spearman",
+      "statistic": "spearman",
+      "estimate": 0.12151471440776325,
+      "n": 4785,
+      "p": 3.320600999761432e-17,
+      "direction": "positive",
+      "is_primary": false,
+      "ci95": [
+        0.09350140464010652,
+        0.14933577806917486
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 1.6935065098783304e-16
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 1",
+      "label": "cross-line A549_vs_H460",
+      "statistic": "pearson",
+      "estimate": 0.5849822593379763,
+      "n": 945,
+      "p": 7.524638871771593e-88,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        0.5414074462369495,
+        0.6254228176401194
+      ],
+      "q_value": 1.5049277743543186e-86,
+      "significant_after_fdr": true,
+      "q_wide_family": 9.593914561508782e-87
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 1",
+      "label": "cross-line A549_vs_H460, Spearman",
+      "statistic": "spearman",
+      "estimate": 0.6242913830462029,
+      "n": 945,
+      "p": 3.082002088643109e-103,
+      "direction": "positive",
+      "is_primary": false,
+      "ci95": [
+        0.583759952578961,
+        0.661719061190376
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 7.859105326039927e-102
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 1",
+      "label": "cross-line A549_vs_SW480",
+      "statistic": "pearson",
+      "estimate": 0.6338887224934932,
+      "n": 827,
+      "p": 3.850062183190275e-94,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        0.5912669948374398,
+        0.672979341831396
+      ],
+      "q_value": 1.54002487327611e-92,
+      "significant_after_fdr": true,
+      "q_wide_family": 6.545105711423468e-93
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 1",
+      "label": "cross-line A549_vs_SW480, Spearman",
+      "statistic": "spearman",
+      "estimate": 0.6833408873888479,
+      "n": 827,
+      "p": 7.916305018742323e-115,
+      "direction": "positive",
+      "is_primary": false,
+      "ci95": [
+        0.6452261885827056,
+        0.7180624941097176
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 4.0373155595585846e-113
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 1",
+      "label": "cross-line H460_vs_SW480",
+      "statistic": "pearson",
+      "estimate": 0.5126597939905448,
+      "n": 865,
+      "p": 3.8067158789558213e-59,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        0.46178249832657486,
+        0.5601747607313198
+      ],
+      "q_value": 5.075621171941095e-58,
+      "significant_after_fdr": true,
+      "q_wide_family": 3.235708497112448e-58
+    },
+    {
+      "family": "correlation",
+      "pilot": "pilot 1",
+      "label": "cross-line H460_vs_SW480, Spearman",
+      "statistic": "spearman",
+      "estimate": 0.5592228115205129,
+      "n": 865,
+      "p": 2.5442118287012664e-72,
+      "direction": "positive",
+      "is_primary": false,
+      "ci95": [
+        0.5116371952281981,
+        0.6033882708788884
+      ],
+      "q_value": null,
+      "significant_after_fdr": null,
+      "q_wide_family": 2.5950960652752917e-71
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "scenicplus top-50 down",
+      "statistic": "fold",
+      "estimate": 1.2012,
+      "observed": 1,
+      "expected": 0.8325008325008325,
+      "p": 0.5710838305170195,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.015702246041287,
+        6.683183205669283
+      ],
+      "q_value": 0.761445107356026,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.710372569667512
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "gears top-50 down",
+      "statistic": "fold",
+      "estimate": 3.828,
+      "observed": 2,
+      "expected": 0.522466039707419,
+      "p": 0.0955079976129461,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        0.4299326545238669,
+        13.820743267641818
+      ],
+      "q_value": 0.18191999545323065,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.18734261070231734
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "scenicplus top-100 down",
+      "statistic": "fold",
+      "estimate": 0.3003,
+      "observed": 1,
+      "expected": 3.33000333000333,
+      "p": 0.9680888677143428,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.00392556151032175,
+        1.6707958014173208
+      ],
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 1.0
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "gears top-100 down",
+      "statistic": "fold",
+      "estimate": 7.1775,
+      "observed": 15,
+      "expected": 2.089864158829676,
+      "p": 1.288119019529144e-09,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        4.014262830322921,
+        11.838870597739987
+      ],
+      "q_value": 6.44059509764572e-09,
+      "significant_after_fdr": true,
+      "q_wide_family": 5.474505832998862e-09
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "scenicplus top-200 down",
+      "statistic": "fold",
+      "estimate": 0.225225,
+      "observed": 3,
+      "expected": 13.32001332001332,
+      "p": 0.9999163409814432,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.045268165765589986,
+        0.6580597320857314
+      ],
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 1.0
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "gears top-200 down",
+      "statistic": "fold",
+      "estimate": 5.50275,
+      "observed": 46,
+      "expected": 8.359456635318704,
+      "p": 4.9969563599215643e-23,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        4.028344036700143,
+        7.340066621946306
+      ],
+      "q_value": 3.33130423994771e-22,
+      "significant_after_fdr": true,
+      "q_wide_family": 2.831608603955553e-22
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "scenicplus top-500 down",
+      "statistic": "fold",
+      "estimate": 0.624624,
+      "observed": 52,
+      "expected": 83.25008325008325,
+      "p": 0.999993922525578,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.4664655028617319,
+        0.819127823635314
+      ],
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 1.0
+    },
+    {
+      "family": "enrichment",
+      "pilot": "head-to-head",
+      "label": "gears top-500 down",
+      "statistic": "fold",
+      "estimate": 3.00498,
+      "observed": 157,
+      "expected": 52.2466039707419,
+      "p": 1.0511497806979086e-43,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        2.553289345466381,
+        3.513537428873969
+      ],
+      "q_value": 1.0511497806979086e-42,
+      "significant_after_fdr": true,
+      "q_wide_family": 7.65837697365619e-43
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "scenicplus TRRUST_v2",
+      "statistic": "fold",
+      "estimate": 0.8474576271186441,
+      "observed": 4,
+      "expected": 4.72,
+      "p": 0.6980056280925944,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.22799796783087273,
+        2.1696510040495873
+      ],
+      "q_value": 0.8725070351157429,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.8278671402958677
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "gears TRRUST_v2",
+      "statistic": "fold",
+      "estimate": 2.33,
+      "observed": 11,
+      "expected": 4.721030042918454,
+      "p": 0.008130553222635,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        1.1615452874898582,
+        4.169267498238281
+      ],
+      "q_value": 0.02168147526036,
+      "significant_after_fdr": true,
+      "q_wide_family": 0.02073291071771925
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "scenicplus CollecTRI",
+      "statistic": "fold",
+      "estimate": 1.198501872659176,
+      "observed": 16,
+      "expected": 13.35,
+      "p": 0.2619172765020112,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.6846074096285081,
+        1.9463998647236895
+      ],
+      "q_value": 0.43652879417001866,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.40478124550310823
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "gears CollecTRI",
+      "statistic": "fold",
+      "estimate": 3.0,
+      "observed": 40,
+      "expected": 13.333333333333334,
+      "p": 3.2114864414366725e-10,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        2.142997489982768,
+        4.085257449001819
+      ],
+      "q_value": 1.8351351093923842e-09,
+      "significant_after_fdr": true,
+      "q_wide_family": 1.4889618955751844e-09
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "scenicplus ENCODE_ChEA",
+      "statistic": "fold",
+      "estimate": 1.6973125884016973,
+      "observed": 12,
+      "expected": 7.07,
+      "p": 0.052370738063334,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.8760268519206547,
+        2.965043571940127
+      ],
+      "q_value": 0.11637941791852,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.11612641918391453
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "gears ENCODE_ChEA",
+      "statistic": "fold",
+      "estimate": 2.97,
+      "observed": 21,
+      "expected": 7.07070707070707,
+      "p": 8.899145596216016e-06,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        1.8377789346712776,
+        4.540173982326585
+      ],
+      "q_value": 2.9663818654053388e-05,
+      "significant_after_fdr": true,
+      "q_wide_family": 2.8366026587938552e-05
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "scenicplus TRANSFAC_JASPAR",
+      "statistic": "fold",
+      "estimate": 1.4363230130864986,
+      "observed": 45,
+      "expected": 31.33,
+      "p": 0.0067126459664812,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        1.0475663420219363,
+        1.9219585598120594
+      ],
+      "q_value": 0.019178988475660574,
+      "significant_after_fdr": true,
+      "q_wide_family": 0.018018154962660064
+    },
+    {
+      "family": "enrichment",
+      "pilot": "canonical",
+      "label": "gears TRANSFAC_JASPAR",
+      "statistic": "fold",
+      "estimate": 1.15,
+      "observed": 36,
+      "expected": 31.30434782608696,
+      "p": 0.2052870119429442,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        0.8053337505396041,
+        1.5921318991436917
+      ],
+      "q_value": 0.3570208903355551,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.34898792030300513
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 5",
+      "label": "SP1 regulon vs downregulated",
+      "statistic": "fold",
+      "estimate": 0.6343076923076924,
+      "observed": 9,
+      "expected": 14.188697550327433,
+      "p": 0.9516050112434348,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.28944764023942127,
+        1.204182457757893
+      ],
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 1.0
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 4",
+      "label": "SP1 regulon HEPG2C3A vs HepG2 downregulated",
+      "statistic": "fold",
+      "estimate": 1.2860061092019854,
+      "observed": 28,
+      "expected": 21.772835913956147,
+      "p": 0.0566338024202285,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.8543529515224946,
+        1.8587064043934238
+      ],
+      "q_value": 0.11922905772679686,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.12034683014298557
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 3",
+      "label": "SP1 regulon A549 vs K562 downregulated",
+      "statistic": "fold",
+      "estimate": 0.863003663003663,
+      "observed": 3,
+      "expected": 3.4762308998302207,
+      "p": 0.6856816467692324,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.17345584581268145,
+        2.5215138606513277
+      ],
+      "q_value": 0.8725070351157429,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.8278671402958677
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 3",
+      "label": "SP1 regulon PANC1 vs K562 downregulated",
+      "statistic": "fold",
+      "estimate": 2.1450018580453363,
+      "observed": 7,
+      "expected": 3.263400436575309,
+      "p": 0.0417332709136775,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.859358432892196,
+        4.419703570020715
+      ],
+      "q_value": 0.09819593156159412,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.09674530984534328
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 3",
+      "label": "SP1 regulon HEPG2C3A vs K562 downregulated",
+      "statistic": "fold",
+      "estimate": 0.0,
+      "observed": 0,
+      "expected": 2.6249090468105747,
+      "p": 1.0,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.0,
+        1.4053820281820282
+      ],
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 1.0
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 4",
+      "label": "SP1 regulon A549 vs HepG2 downregulated",
+      "statistic": "fold",
+      "estimate": 1.208280465239228,
+      "observed": 38,
+      "expected": 31.449651875714437,
+      "p": 0.0812436241709342,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.8549432784646315,
+        1.6585059076998039
+      ],
+      "q_value": 0.1624872483418684,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.16573699330870575
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 4",
+      "label": "SP1 regulon PANC1 vs HepG2 downregulated",
+      "statistic": "fold",
+      "estimate": 1.1748100922409117,
+      "observed": 36,
+      "expected": 30.64325054556791,
+      "p": 0.1274642002424626,
+      "direction": "negative",
+      "is_primary": true,
+      "ci95": [
+        0.822708015440132,
+        1.6264805419936508
+      ],
+      "q_value": 0.23175309134993202,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.2345473440036257
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 1",
+      "label": "overlap A549_vs_H460",
+      "statistic": "fold",
+      "estimate": 4.248847926267281,
+      "observed": 12,
+      "expected": 2.824295010845987,
+      "p": 2.744366820335392e-06,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        2.1929401210901935,
+        7.4223329974787235
+      ],
+      "q_value": 9.979515710310516e-06,
+      "significant_after_fdr": true,
+      "q_wide_family": 9.330847189140334e-06
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 1",
+      "label": "overlap A549_vs_SW480",
+      "statistic": "fold",
+      "estimate": 6.815860215053764,
+      "observed": 11,
+      "expected": 1.613882863340564,
+      "p": 2.756129794085661e-08,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        3.3978241686632233,
+        12.196199342128342
+      ],
+      "q_value": 1.1024519176342644e-07,
+      "significant_after_fdr": true,
+      "q_wide_family": 1.0040187107026336e-07
+    },
+    {
+      "family": "enrichment",
+      "pilot": "pilot 1",
+      "label": "overlap H460_vs_SW480",
+      "statistic": "fold",
+      "estimate": 5.945436507936509,
+      "observed": 13,
+      "expected": 2.1865509761388284,
+      "p": 5.567031342277562e-09,
+      "direction": "positive",
+      "is_primary": true,
+      "ci95": [
+        3.1626250748894305,
+        10.167486261266745
+      ],
+      "q_value": 2.474236152123361e-08,
+      "significant_after_fdr": true,
+      "q_wide_family": 2.1839892188935054e-08
+    },
+    {
+      "family": "trivial_reference",
+      "pilot": "pilot 6",
+      "label": "GEARS minus mean training response, Pearson",
+      "statistic": "delta_r",
+      "estimate": -0.02924690052107745,
+      "ci95": [
+        -0.05938733400650243,
+        0.0013574979102182034
+      ],
+      "p": 0.9699030096990301,
+      "direction": "negative",
+      "is_primary": true,
+      "q_value": 1.0,
+      "significant_after_fdr": false,
+      "q_wide_family": 1.0
+    },
+    {
+      "family": "specificity",
+      "pilot": "pilot 6",
+      "label": "SP1 rank among strong knockouts, raw",
+      "statistic": "rank_percentile",
+      "estimate": 0.4841997961264016,
+      "ci95": [
+        null,
+        null
+      ],
+      "observed": 950,
+      "n": 1962,
+      "p": 0.4841997961264016,
+      "direction": "negative",
+      "is_primary": true,
+      "q_value": 0.7449227632713871,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.6859497111790689
+    },
+    {
+      "family": "specificity",
+      "pilot": "pilot 6",
+      "label": "SP1 rank among strong knockouts, centred",
+      "statistic": "rank_percentile",
+      "estimate": 0.5356778797145769,
+      "ci95": [
+        null,
+        null
+      ],
+      "observed": 1051,
+      "n": 1962,
+      "p": 0.5356778797145769,
+      "direction": "negative",
+      "is_primary": true,
+      "q_value": 0.761445107356026,
+      "significant_after_fdr": false,
+      "q_wide_family": 0.710372569667512
+    }
+  ]
+}

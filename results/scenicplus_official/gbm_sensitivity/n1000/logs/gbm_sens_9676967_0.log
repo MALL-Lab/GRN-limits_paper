@@ -1,0 +1,221 @@
+slurmstepd: info: Setting TMPDIR to /scratch/9680810. Previous errors about TMPDIR can be discarded
+=== gbm_sens n_estimators=1000 en c203-35 ===
+inicio: 2026-09-10T17:40:41+02:00
+scenicplus 1.0a2 | scanpy 1.8.2 | sklearn 1.3.2
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    K562
+  TARGET_CELL_LINE:  CVCL_0004 (Leukemia)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/K562
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+  BARRIDO: las salidas van a $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000
+
+======================================================================
+[t=0.0s] Step 1: Load scRNA + HVG selection
+======================================================================
+Loading scRNA master from $LUSTRE/grn_limits/r2/K562/tahoe_CVCL_0004_master.h5ad...
+  Shape: (75328, 8246)
+  Layers: ['counts_raw']
+  DMSO: 75328, Plicamycin: 0
+  Using counts_raw layer
+
+Selecting 3000 HVGs...
+  HVG flavor used: seurat_v3
+  Forced 3 TFs into HVG: SRSF2, HIF1A, DNMT3A
+  Genes after HVG filter: 3003
+  Normalized + log1p. X range: [0.00, 8.34]
+  Downsampled to 75328 cells (all 75328 controls kept)
+  df_EXP shape: (75328, 3003)
+
+======================================================================
+[t=105.9s] Step 2: Load bulk ATAC consensus
+======================================================================
+  Consensus regions after merge: 90015
+
+======================================================================
+[t=106.2s] Step 3: Region-to-gene (proximal +/-10kb TSS)
+======================================================================
+  Region-to-gene pairs (+/-10kb): 47752 regions
+
+======================================================================
+[t=107.2s] Step 4: pycistarget motif enrichment
+======================================================================
+2026-09-10 17:46:13,851 cisTarget    INFO     Reading cisTarget database
+  cisTargetDatabase loaded
+2026-09-10 17:58:11,333 cisTarget    INFO     Running cisTarget for K562_consensus which has 149618 regions
+2026-09-10 17:59:32,067 cisTarget    INFO     Annotating motifs for K562_consensus
+2026-09-10 17:59:45,751 cisTarget    INFO     Getting cistromes for K562_consensus
+  motif_enrichment shape: (111, 8)
+  Cistromes: 204 TFs
+  SP1 cistrome: 32272 regions
+  TFs with motif-proximal genes: 204
+  SP1 motif-proximal genes: 25740
+
+======================================================================
+[t=930.7s] Step 5: TF-to-gene GBM regression (arboreto GBM via scenicplus.TF_to_gene)
+======================================================================
+  TFs for GBM regression: 45
+  n_cpu: 16  temp_dir: /scratch/9680810/scplus_tf2g_K562
+2026-09-10 17:59:58,476 TF2G         INFO     Calculating TF-to-gene importance
+2026-09-10 18:04:15,098 TF2G         INFO     Adding correlation coefficients to adjacencies.
+2026-09-10 18:04:22,635 TF2G         INFO     Warning: adding TFs as their own target to adjecencies matrix. Importance values will be max + 1e-05
+  GBM done in 264.5s
+  TF-to-gene shape: (118771, 5)
+  columns: ['TF', 'target', 'importance', 'regulation', 'rho']
+     TF target  importance  regulation       rho
+0  ATF3  DDIT4   18.724191           1  0.330325
+1  ATF3  CCR10    1.652611           0  0.027448
+2  ATF3    SPN    2.801092          -1 -0.081775
+3  ATF3   LEPR    0.056102           0  0.003849
+4  ATF3   RPS8    0.453335          -1 -0.042032
+  Saved: $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000/tf2g_official_K562.tsv
+
+======================================================================
+[t=1202.9s] Step 6: Build eRegulons
+======================================================================
+  tf2g column mapping: TF=TF, target=target, importance=importance, rho=rho
+  eRegulons with >=5 motif-filtered targets: 41
+
+  === SP1 eRegulon (OFFICIAL) ===
+  n_targets: 200
+  importance range: [0.9139, 3.5232]
+  Top 15 by importance:
+ target  importance  motif_hit      rho
+  BRPF1    3.523214       True 0.027790
+  CTCFL    2.683009       True 0.030523
+RPS6KA5    2.666660       True 0.009157
+  BRWD3    2.203628       True 0.031494
+CARMIL1    2.143211       True 0.018044
+  PRR12    2.081350       True 0.022606
+ TRDMT1    2.073940       True 0.024128
+  SGMS1    2.036431       True 0.023682
+  TXLNG    1.938305       True 0.025399
+S100PBP    1.876218       True 0.044633
+ NUP153    1.839634       True 0.039482
+   MSH3    1.839475       True 0.028222
+   RBL1    1.839360       True 0.040003
+  RESF1    1.831139       True 0.042317
+   MDM4    1.826303       True 0.035419
+  Saved eRegulons table: $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000/eregulons_official_K562.tsv
+
+======================================================================
+[t=1203.5s] Step 7: Simulate SP1 KO
+======================================================================
+  Target genes with at least one TF regulator: 2477
+  Training GBM gene expression models...
+  n_estimators = 1000  (BARRIDO, no es el valor publicado)
+  Trained 2477 regressors in 36778.8s
+  Control cells for simulation: 75328
+  Running simulate_perturbation (n_iter=3)...
+  Simulation done in 4319.1s. shape: (75328, 3003)
+
+  Signature saved: $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000/sp1_ko_signature_scenicplus_official.csv
+  shape: (3003, 2)
+  Up (>0.01): 1  Down (<-0.01): 88
+  SP1 delta: -0.3465
+  Top 10 DOWN:
+  gene  delta_mean
+   SP1   -0.346489
+DIAPH3   -0.035807
+  RRM2   -0.034431
+  PIM1   -0.033341
+ SMC1A   -0.033035
+ MKI67   -0.032665
+  TMPO   -0.030705
+ TAF15   -0.028462
+  CBX5   -0.028397
+NUP155   -0.027857
+
+  Top 10 UP:
+  gene  delta_mean
+ SPC25    0.004419
+ PTTG1    0.004492
+ CDC20    0.004514
+MRPL16    0.004827
+ CKAP2    0.005040
+ KIF2C    0.005050
+TIMM10    0.005179
+  CDK1    0.005331
+TUBB4B    0.006523
+ TOP2A    0.010698
+
+======================================================================
+[t=42302.8s] Step 8: Overlap test vs canonical SP1
+======================================================================
+  SCENIC+ official SP1 regulon: 200 targets
+
+  --- TRRUST v2 ---
+    TRRUST SP1 canonical targets: 472
+
+  --- CollecTRI ---
+    decoupler.get_collectri failed: No module named 'decoupler'
+    CollecTRI SP1 targets (via omnipath API): 1335
+
+  --- ENCODE+ChEA consensus (Enrichr) ---
+    ENCODE+ChEA SP1 consensus targets: 707
+
+  --- TRANSFAC and JASPAR PWMs (Enrichr) ---
+    TRANSFAC+JASPAR SP1 targets: 3133
+
+  === OVERLAP RESULTS ===
+    TRRUST_v2: overlap=4/472 (0.8% of canonical), fold=0.85x, p=6.98e-01
+    CollecTRI: overlap=16/1335 (1.2% of canonical), fold=1.20x, p=2.62e-01
+    ENCODE_ChEA: overlap=12/707 (1.7% of canonical), fold=1.70x, p=5.24e-02
+    TRANSFAC_JASPAR: overlap=45/3133 (1.4% of canonical), fold=1.44x, p=6.71e-03
+
+  Saved overlap test: $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000/overlap_test_official_K562.tsv
+
+  === TOP-20 OVERLAP RESULTS ===
+    TRRUST_v2 (top20): overlap=0/472 (0.0% of canonical), fold=0.00x, p=1.00e+00
+    CollecTRI (top20): overlap=1/1335 (0.1% of canonical), fold=0.75x, p=7.49e-01
+    ENCODE_ChEA (top20): overlap=3/707 (0.4% of canonical), fold=4.24x, p=3.20e-02
+    TRANSFAC_JASPAR (top20): overlap=8/3133 (0.3% of canonical), fold=2.55x, p=7.70e-03
+  Saved top-20 overlap: $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000/overlap_test_official_K562_top20.tsv
+
+======================================================================
+[t=42314.6s] Step 9: Save pickle
+======================================================================
+  Saved pickle: $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000/scplus_obj_official_K562.pkl
+
+======================================================================
+DONE (K562) in 42314.7s (705.2 min)
+======================================================================
+fin: 2026-09-11T05:29:54+02:00
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 9680810)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 9680810
+Array Job ID: 9676967_0
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 12:32:43
+CPU Efficiency: 6.63% of 7-21:12:16 core-walltime
+Job Wall-clock time: 11:49:31
+Memory Utilized: 29.11 GB
+Memory Efficiency: 30.33% of 96.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

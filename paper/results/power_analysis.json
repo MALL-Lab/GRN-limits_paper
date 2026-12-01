@@ -1,0 +1,111 @@
+{
+  "parameters": {
+    "alpha": 0.05,
+    "target_power": 0.8,
+    "reference_effect": 0.19058393634836873,
+    "reference_effect_source": "pilot 6, GEARS zero-shot vs measured knockout normalised for library size"
+  },
+  "correlation_tests": [
+    {
+      "pilot": "pilot 3",
+      "predictor": "A549",
+      "n": 432,
+      "observed_r": 0.0026436312483027,
+      "detectable_r_at_80_power": 0.13444289574131743,
+      "power_for_reference_effect": 0.9791415459000019
+    },
+    {
+      "pilot": "pilot 3",
+      "predictor": "PANC1",
+      "n": 567,
+      "observed_r": -0.0333715271424321,
+      "detectable_r_at_80_power": 0.11742381567688469,
+      "power_for_reference_effect": 0.995631529388688
+    },
+    {
+      "pilot": "pilot 3",
+      "predictor": "HEPG2C3A",
+      "n": 387,
+      "observed_r": -0.1277605149985782,
+      "detectable_r_at_80_power": 0.14200161831776026,
+      "power_for_reference_effect": 0.9656914146488718
+    },
+    {
+      "pilot": "pilot 4",
+      "predictor": "HEPG2C3A",
+      "n": 633,
+      "observed_r": -0.0233436807092928,
+      "detectable_r_at_80_power": 0.1111565934944475,
+      "power_for_reference_effect": 0.9980296373796268
+    },
+    {
+      "pilot": "pilot 4",
+      "predictor": "A549",
+      "n": 691,
+      "observed_r": 0.0070042809243443,
+      "detectable_r_at_80_power": 0.10640511029032713,
+      "power_for_reference_effect": 0.9990352827869724
+    },
+    {
+      "pilot": "pilot 4",
+      "predictor": "PANC1",
+      "n": 851,
+      "observed_r": -0.021323898225293,
+      "detectable_r_at_80_power": 0.09591110393384614,
+      "power_for_reference_effect": 0.9998732126338759
+    },
+    {
+      "pilot": "pilot 5",
+      "predictor": "K562",
+      "n": 3002,
+      "observed_r": -0.055903034411935934,
+      "detectable_r_at_80_power": 0.05111365791717779,
+      "power_for_reference_effect": 1.0
+    }
+  ],
+  "overlap_tests": [
+    {
+      "k": 50,
+      "universe_scenicplus": 3003,
+      "universe_gears": 4785,
+      "observed_scenicplus": 1,
+      "observed_gears": 2,
+      "min_overlap_scenicplus": 3,
+      "min_overlap_gears": 3
+    },
+    {
+      "k": 100,
+      "universe_scenicplus": 3003,
+      "universe_gears": 4785,
+      "observed_scenicplus": 1,
+      "observed_gears": 15,
+      "min_overlap_scenicplus": 7,
+      "min_overlap_gears": 6
+    },
+    {
+      "k": 200,
+      "universe_scenicplus": 3003,
+      "universe_gears": 4785,
+      "observed_scenicplus": 3,
+      "observed_gears": 46,
+      "min_overlap_scenicplus": 20,
+      "min_overlap_gears": 14
+    },
+    {
+      "k": 500,
+      "universe_scenicplus": 3003,
+      "universe_gears": 4785,
+      "observed_scenicplus": 52,
+      "observed_gears": 157,
+      "min_overlap_scenicplus": 97,
+      "min_overlap_gears": 64
+    }
+  ],
+  "summary": {
+    "min_power_for_reference_effect": 0.9656914146488718,
+    "max_detectable_r": 0.14200161831776026,
+    "min_detectable_r": 0.05111365791717779,
+    "all_powered_above_80pct": true,
+    "interpretation": "Every negative test had enough power to detect an effect the size of the one obtained in pilot 6. The negative result is evidence of the absence of an effect of that size, not absence of evidence."
+  }
+}

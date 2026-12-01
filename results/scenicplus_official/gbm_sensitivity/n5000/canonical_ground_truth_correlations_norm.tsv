@@ -1,0 +1,2 @@
+line	ground_truth	n_common	n_noSP1	pearson_r_noSP1	pearson_p_noSP1	spearman_rho_noSP1	spearman_p_noSP1
+K562	norm	3003	3002	-0.06354599043692208	0.0004943701360566502	-0.1021090117712556	2.0594120516943213e-08

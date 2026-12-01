@@ -1,0 +1,1355 @@
+%% Main text.
+%% Before touching any figure in the text run python scripts/run_all.py, then
+%% python scripts/check_bibliography.py. The first regenerates every number,
+%% table and figure from results/ and fails if the text and the data disagree.
+%% Six pilots, numbered as in the paper; the SCENIC+ settings 2 to 5 count
+%% separately.
+
+\leadauthor{Fernandez-Lozano}
+
+\title{Neither network inference nor perturbation transfer predicts the specific effect of a transcription factor knockout}
+\shorttitle{Limits of GRN inference and perturbation transfer}
+
+\author[1,2,\Letter]{Carlos Fernandez-Lozano \orcidlink{0000-0003-0413-5677}}
+\affil[1]{Department of Computer Science and Information Technologies, Faculty of Computer Science, Universidade da Coruña, A Coruña, Spain}
+\affil[2]{Institute of Biomedical Research of A Coruña (INIBIC), A Coruña University Hospital (CHUAC), Spain}
+\date{}
+
+\maketitle
+
+\begin{abstract}
+\textbf{Background.} Gene regulatory networks inferred from single-cell data are
+used to predict the effect of removing a transcription factor, yet that
+prediction is rarely tested against the removal measured in the same cells. They
+are judged instead by internal consistency, overlap with curated databases or
+drug response, none of which measures that quantity.
+
+\textbf{Results.} We ran six pilots of increasing stringency on one transcription
+factor, SP1. Promoter-based inference failed against a putative inhibitor in
+three cell lines, and multi-omic inference against CRISPRi
+knockout across and within tissues. In the decisive test, a network inferred
+from K562 transcriptome and chromatin was scored against SP1 knockout measured
+in the same cells: the correlation excluding SP1 was $-0.056$ ($p = 0.002$) over
+3,003 genes. Changing only the paradigm, a model trained on 733 measured
+perturbations that never included SP1 reached $r = +0.191$ over 4,785 genes but
+failed two further tests: it did not beat the mean response of those
+perturbations ($r = +0.220$), and its prediction resembled the SP1 knockout no
+more than a typical strong knockout, ranking it 950th of 1,962.
+Before library-size normalisation the model reached $r = +0.368$, because
+knockout cells carried a 10.7\% smaller library.
+
+\textbf{Conclusions.} The failure of observational inference appears structural, and
+training on measured perturbations does not close the gap. Predictions should
+be reported against the mean training response, the factor's rank among
+measured knockouts and normalised measurements. Plicamycin reproduced only part
+of the knockout, so drug validation is partial and indirect.
+\end{abstract}
+
+\begin{keywords}
+gene regulatory networks | Perturb-seq | transcription factor knockout | benchmarking | transfer learning
+\end{keywords}
+
+\begin{corrauthor}
+carlos.fernandez\at udc.es
+\end{corrauthor}
+
+\section*{Background}\label{s:background}
+
+Gene regulatory networks are used to reason about causes. Having inferred which
+transcription factors control which genes, the natural next step is to ask what
+would happen if one of those factors were removed, and a growing family of
+methods answers that question by simulating the perturbation in silico. The
+appeal is obvious. Simulation is cheap, it scales to many factors and many cell
+types at once, and it promises a route to mechanism where experiments are
+expensive or infeasible.
+
+Most of these methods learn the network from observational data, and they have
+grown steadily more mechanistic. Coexpression alone gives candidate links but no
+direction and no evidence of binding: such networks identify genes that are
+active at the same time, which need not mean that either regulates the other,
+and they do not separate the regulator from the regulated
+\citep{vanDam2018}. Sequence information was added early to break that
+symmetry:
+SCENIC pairs a coexpression step with enrichment of transcription factor motifs
+in the regulatory regions of the coexpressed genes, which prunes indirect
+targets \citep{Aibar2017}. CellOracle builds its candidate network by scanning
+regulatory elements for binding motifs, either those identified from chromatin
+accessibility or, when no such data exist, a generic promoter set
+\citep{Kamimoto2023}. The current generation ties the two together, restricting
+motif matches to regions that are open in the cell type of interest
+\citep{BravoGonzalezBlas2023}. The implicit expectation across this progression
+is that each added layer of evidence brings the inferred network closer to the
+causal one.
+
+That expectation is rarely tested against the quantity it claims to predict. The
+field is aware of the gap. A recent review of the area states that perturbing a
+factor and observing the effect is the direct way to establish whether it
+regulates a gene, and that the resulting expression changes can serve as ground
+truth for an inferred network \citep{Badia2023}. In practice, however,
+inferred networks are assessed in three other ways. The first is internal
+consistency, showing that the network or the simulated signature reproduces
+across replicates, cell lines or parameter settings. The second is agreement
+with prior knowledge, measuring the overlap between inferred targets and curated
+databases of known regulatory interactions. The third is agreement with the
+transcriptional response to a drug that inhibits the factor in question.
+
+Each of these has a weakness that matters for the causal claim. Internal
+consistency shows that a method is stable and says nothing about whether it is
+right, since a systematically biased estimator is perfectly reproducible.
+Curated databases are assembled from heterogeneous evidence and are biased
+towards well-studied genes, a bias that has been quantified: more than a quarter
+of human genes have never been the subject of a dedicated publication, and those
+genes are also under-represented in large-scale experimental resources
+\citep{Stoeger2018}. In the case of motif-derived collections there is a further
+problem. They encode the same assumption that motif-based inference uses to
+build the network, so the two are not independent. Drug response, finally, is
+not a measurement of factor loss but of the effect of a compound, which may act
+on several targets at once.
+
+Systematic benchmarking of network inference has largely relied on the first two
+of these. The DREAM5 challenge scored thirty-five methods against curated
+interactions from RegulonDB and against binding and motif evidence
+\citep{Marbach2012}, later evaluations of single-cell methods have used
+simulated networks and curated references \citep{Chen2018,Nguyen2021}, and the
+same two families of reference underpin more recent benchmarks
+\citep{Pratapa2020}. One of those evaluations states the difficulty plainly:
+for single-cell data a genuine gold standard does not yet exist, and the authors
+resorted to what they called a bronze standard \citep{Chen2018}. The same
+scarcity has pushed the causal inference literature towards simulation, where
+most methodological development has been evaluated on synthetic data that do
+not establish whether a method generalises to a real system
+\citep{Chevalley2025}. DREAM5 itself holds an early sign of why measured
+perturbation matters. Among the
+methods that were given knockout and overexpression data for some factors, those
+that used it recovered the targets of deleted factors more reliably than those
+that did not \citep{Marbach2012}.
+
+This is not to say that inferred networks have produced nothing. The same
+methods we evaluate have generated candidate regulators that were subsequently
+confirmed in the laboratory, including a role for Zfp57 in endoderm progenitors
+and for RUNX3 in melanoma \citep{Badia2023}. Those are successes at nominating a
+factor worth testing, which is a different task from the one examined here.
+This work asks whether the predicted transcriptome-wide consequence of removing
+a factor matches the measured one, and a method can be useful for the first
+purpose while failing at the second.
+
+None of the three forms of assessment measures what the methods are used for, which is the
+transcriptional consequence of removing the factor. That measurement now exists.
+Genome-scale CRISPR interference combined with single-cell readout makes it
+possible to observe the transcriptome after knocking down thousands of genes
+individually, including transcription factors \citep{Replogle2022}, and
+equivalent experiments now exist for several other cell lines
+\citep{Nadig2025}. The direct test is therefore available: infer the network,
+simulate the knockout, and compare against the same knockout measured
+experimentally in the same cells.
+
+The same data support a different modelling strategy. Rather than inferring
+regulatory structure from unperturbed cells and then extrapolating to a
+perturbation, a model can be trained directly on measured perturbations and
+asked to generalise to one it has not seen \citep{Roohani2024}. Approaches of
+this kind treat perturbation data as the training signal rather than as a
+validation set, which inverts the usual role of the two, and they are now a
+family rather than a single method: architectures differ, but the input is a
+measured perturbation in every case \citep{Lotfollahi2023}. Their advantage over
+simple baselines is itself contested \citep{AhlmannEltze2025}, so a fair test
+has to hold them against the simplest such baseline as well as against
+observational inference.
+
+Here we ask how the two strategies compare when both are held to the same
+standard. We take a single transcription factor, SP1, and evaluate five
+observational settings of increasing favourability, ending with one in which the
+network is inferred from transcriptome and chromatin data of the same cell line
+in which the knockout was measured. We then evaluate a perturbation-trained
+model on the same knockout, in the same cell line, against the same measured
+values, having withheld SP1 from its training data, and we ask whether its prediction beats the mean
+response of its training perturbations and whether it resembles the SP1
+knockout more than the other knockouts measured in the same screen. Alongside
+this we use a putative pharmacological inhibitor of SP1 as a fourth comparator,
+which turns out to reproduce part of the knockout and to say as much about
+drug-based validation as about the methods.
+
+\section*{Results}\label{s:results}
+
+\subsection*{Study design}
+
+We evaluated whether a gene regulatory network inferred from observational data
+can predict the transcriptional consequences of removing one of its regulators.
+The design is a series of six pilots of increasing stringency
+(Figure \ref{fig:design}), each one built to close
+the most plausible objection to the previous one, and all of them targeting the
+same transcription factor, SP1.
+
+SP1 was chosen because it is ubiquitously expressed and was long regarded as a
+constitutive activator of housekeeping and other TATA-less genes
+\citep{Wierstra2008}, has an unusually well-annotated target repertoire across
+four independent curation efforts, and is covered by genome-wide CRISPRi
+Perturb-seq, so that a measured knockout signature exists to compare against.
+We write knockout throughout for the loss of function these screens measure,
+although CRISPRi reduces expression rather than abolishing it (Limitations).
+Pilot 1 is scored against three success criteria, given in Additional file 1.
+Pilot 2 uses a 30\% recovery threshold, and pilots 3 to 5 are judged on the
+sign and significance of the correlation with the measured knockout, under a
+single multiple comparison policy. Pilot 6 is judged on the robustness of its
+replicates and on two tests that decide its interpretation (Methods).
+
+The sequence proceeds as follows. Pilot 1 asks whether promoter-based inference
+reproduces the response to a putative pharmacological inhibitor of the factor.
+Pilot 2 replaces the drug comparator with curated databases of
+canonical targets. Pilots 3 and 4 replace the databases with a measured CRISPRi
+knockout, first across tissues and then within a closely matched tissue. Pilot 5
+removes the remaining mismatch of cell line by inferring the network in the line
+in which the knockout was measured, using single-cell RNA and bulk chromatin
+accessibility from that same line. Pilot 6 keeps the cell line and the
+comparator of pilot 5 and changes only the inference paradigm, replacing
+observational inference with transfer learning from experimental perturbation.
+
+Pilots 5 and 6 are scored against the same measured $\log_2$ fold-change values,
+gene by gene, so the final comparison isolates the paradigm and holds everything
+else fixed. The prediction of pilot 6 is then held against two references that
+need no network at all: the mean response of the perturbations it was trained
+on, and the other knockouts measured in the same screen.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{Figure1.pdf}
+\caption{\textbf{Design of the six pilots.} Each pilot targets SP1 and closes the most plausible objection to the one above it. Pilots 1 to 5 infer the regulatory network from observational data and differ in how favourable the setting is, ending with inference and validation in the same cell line. Pilot 6 keeps that cell line and comparator and changes only the source of the training signal, and its prediction is not specific to SP1.}
+\label{fig:design}
+\end{figure*}
+
+\subsection*{Pilot 1: promoter-based inference does not reproduce the pharmacological signature}
+
+We inferred promoter-based regulatory networks with CellOracle in three cancer
+cell lines profiled in Tahoe-100M (A549, NCI-H460 and SW480), simulated an
+in silico SP1 knockout in each, and compared the resulting signature with the
+measured response to Plicamycin, an agent widely described as an SP1 inhibitor
+and available in the same atlas. The pilot was scored against three criteria:
+Plicamycin ranking in the top decile of drug specificity, a gene-set overlap of
+at least 30\%, and at least three of the five top predicted targets changing in
+the same direction under Plicamycin at an absolute $\log_2$ fold-change above
+0.1 and FDR below 0.1. None of the three lines met any of the three criteria.
+
+The failure is not attributable to noise in the inferred signatures. The three
+signatures agree strongly with each other, with pairwise Pearson correlations
+between 0.513 and 0.634 and Spearman correlations between 0.559 and 0.683
+(Table \ref{tab:pilot1}), and their most downregulated genes overlap 4.25 to
+6.82 times more than expected by chance. The three pairwise correlations differ
+from each other more than sampling alone would explain ($I^2 = 86\%$,
+$p = 0.001$), which is expected given the sample sizes involved and does not
+affect the argument: all three sit well above 0.5, and the summary under a
+random-effects model is 0.579 (95\% CI 0.508 to 0.643). Six genes fall in the top-100
+downregulated set of all three lines (ANLN, HIF1A, HIF1A-AS3, HSPA5, SP1 and
+WWOX). The method therefore produces a stable and reproducible prediction. That
+prediction does not match the pharmacological measurement: Plicamycin never
+reached the top decile of specificity in any line, and its correlation with the
+predicted signature was negative in two of the three lines ($-0.09$ and
+$-0.17$) and close to zero in the third ($+0.08$).
+
+At this point the result admits two readings that pilot 1 cannot separate. Either
+the inferred network is wrong, or Plicamycin is not a clean proxy for SP1 loss.
+The remaining pilots were designed to tell these apart.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Cross-line consistency of CellOracle SP1 signatures.} Agreement between the SP1 knockout signatures inferred independently in each pair of cell lines, over the genes the two have in common. The method reproduces itself across lines, which is a statement about its internal consistency and not about its accuracy: none of these comparisons involves a measured knockout. Pilots 3 to 6 supply that external test.}
+\label{tab:pilot1}
+\small
+\begin{tabular}{lccc}
+\hline
+Line pair & $n$ shared & Pearson & Spearman \\
+\hline
+A549 vs H460  & 945 & $+0.585$ & $+0.624$ \\
+A549 vs SW480 & 827 & $+0.634$ & $+0.683$ \\
+H460 vs SW480 & 865 & $+0.513$ & $+0.559$ \\
+\hline
+\end{tabular}
+\end{table}
+
+% Genes in the 100 most downregulated of all three lines: ANLN, HIF1A,
+% HIF1A-AS3, HSPA5, SP1 and WWOX (six genes, three-way intersection).
+
+\subsection*{Pilots 2 to 5: multi-omic inference fails, including within the same cell line}
+
+Promoter-based inference uses sequence proximity as its only source of
+regulatory evidence, so we next moved to SCENIC+, which combines single-cell
+transcriptomes with chromatin accessibility and motif enrichment and is the
+natural candidate to resolve that limitation.
+
+Pilot 2 tested the A549 regulon against four curated collections of canonical
+SP1 targets. Recovery stayed below the 30\% threshold in all four, ranging from 0.14\% in
+ENCODE-ChEA to 2.75\% in TRRUST v2, and extending the regulon to 2,889
+targets raised the best figure only to 22.67\%. That threshold was a blunt one,
+because a regulon capped at 200 targets could not have reached it in three of
+the four collections. Scored as enrichment over the universe of 20,000 genes used
+in Table \ref{tab:canonical}, the same regulon exceeded chance in TRRUST v2
+(2.75-fold, $p = 0.001$) and CollecTRI (2.10-fold, $p = 1.6 \times 10^{-4}$), and
+not in ENCODE-ChEA (0.14-fold) or TRANSFAC/JASPAR (0.99-fold). Curated databases
+are themselves incomplete and biased towards well-studied genes, so we treated
+this as suggestive rather than decisive and moved to a measured comparator.
+
+Pilots 3 and 4 compared SCENIC+ signatures against CRISPRi knockout of SP1
+measured by Perturb-seq. Across tissues, using A549, PANC-1 and HepG2/C3A
+against SP1 knockout in K562, the raw Pearson correlations looked encouraging at
+first sight, between 0.104 and 0.147. They are an artefact. SP1 itself is by far the
+largest predicted change and among the largest measured ones, and once it was
+removed the correlation collapsed to between $-0.128$ and $+0.003$ (Table \ref{tab:pilots2345}). Rank correlation
+gave the same answer, between $-0.077$ and $-0.054$, so the collapse is not a
+property of a few genes with large predicted effects. Pilot 4 repeated
+the exercise within a closely matched tissue, comparing the HepG2/C3A regulon
+against SP1 knockout in parental HepG2, where 119 genes reached significance at
+FDR below 0.1 in the measured experiment. The Pearson correlation without SP1
+was $-0.023$, no better than the cross-tissue tests it was meant to improve on.
+Its rank correlation was $+0.037$, positive in sign but indistinguishable from
+zero ($p = 0.36$). That knockout was also scored against the A549 and PANC-1
+regulons, as cross-tissue controls against this second experiment, and both
+were indistinguishable from zero (Table \ref{tab:pilots2345}). That is the
+pattern across pilots 3 and 4: whichever statistic is used, no estimate was
+positive beyond chance after global correction. The regulon enrichment of PANC-1
+in pilot 3 came closest (2.15-fold, raw $p = 0.042$, $q = 0.098$). The only
+correlation that reached significance, HepG2/C3A against the
+K562 knockout ($r = -0.128$, $q = 0.030$ after global correction), did so in the
+negative direction.
+
+Each of these two pilots aggregates three cell lines, so the ranges above could
+in principle average over lines that disagree. They did not disagree
+significantly. Pilot 4 showed no heterogeneity ($I^2 = 0$, $p = 0.82$) and pilot
+3 a moderate amount that did not reach significance ($I^2 = 46\%$, $p = 0.16$),
+driven by the HepG2/C3A line. The pooled estimates were $-0.051$ for pilot 3 (95\% CI
+$-0.122$ to 0.022) and $-0.013$ for pilot 4 (95\% CI $-0.055$ to 0.029),
+indistinguishable from zero in both cases.
+
+Pilot 5 removed the remaining mismatch of cell line. We inferred a SCENIC+ network
+for K562 from 75,328 non-targeting control cells of the same Perturb-seq experiment
+used for validation, paired with bulk ENCODE chromatin accessibility for K562, and
+compared it against SP1 knockout measured in that same cell line. Cell line,
+transcriptome and chromatin accessibility all match the validation data. The
+comparison covers every one of the 3,003 genes in the inferred network, and
+65.0\% of them receive a non-zero predicted effect, so the test is not limited
+by statistical power or by an overly sparse prediction, although most predicted
+effects are small: 92.0\% of the 3,003 lie within 0.001 of zero (Figure
+\ref{fig:headtohead}B).
+
+The result did not improve. The Pearson correlation including SP1
+was $+0.024$ and not significant ($p = 0.18$, Figure \ref{fig:headtohead}B),
+and removing SP1 left a significant anti-correlation of $-0.056$ (95\% CI
+$-0.091$ to $-0.020$, $q = 0.007$ after global correction). Rank correlation was
+negative whether or not SP1 was included, at $-0.051$ with SP1 ($p = 0.005$) and
+$-0.052$ without ($p = 0.005$). The inferred SP1 regulon pointed the same way: of
+its 200 targets, 9 fell among the 585 genes downregulated in the real experiment,
+against 14.2 expected by chance, an enrichment of 0.63-fold ($p = 0.95$) that
+stopped short of significant depletion ($p = 0.09$). Given single-cell transcriptomes, chromatin accessibility and
+validation data from one and the same cell line, the method predicted the
+consequences of removing SP1 slightly worse than chance.
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{SCENIC+ predictions against measured SP1 knockout.} The apparent correlation in pilots 3 and 4 is entirely driven by SP1 itself as an outlier: the Pearson correlation over all genes collapses to zero or below once SP1 is removed, and for most rows the rank correlation agrees, so no result depends on a few genes with large predicted effects. Pilot 5 shares single-cell RNA, chromatin accessibility and validation data with the same cell line and still shows significant anti-correlation, with a regulon enrichment below chance. $n$ common is the number of genes shared between prediction and measurement, and every correlation without SP1 is computed on one fewer. $p$ values are raw, except the pilot 5 Pearson, which is given as $q$ after global Benjamini-Hochberg correction (raw $p = 0.002$). The Replogle rows use the measured fold-change after normalising each pseudo-bulk profile for library size (Methods). Regulon enrichment is the hypergeometric fold of the SP1 regulon among the measured genes with $\log_2$ fold-change below $-0.1$: each regulon is capped at 200 targets, all of them measured in K562 and 37 to 78 in the other lines, and the universe is the 8,246 genes measured by Replogle or the 9,623 measured by Nadig. Bold marks the decisive test. The pilot 3 and pilot 5 rows are scored against the same measured values as pilot 6 (Methods), so those rows are directly comparable with Tables \ref{tab:pilot6} and \ref{tab:headtohead}. The pilot 4 rows are scored against a different experiment, the Nadig HepG2 knockout, and compare only within themselves: HepG2/C3A is the matched-tissue test, and A549 and PANC-1 are cross-tissue controls against that second experiment.}
+\label{tab:pilots2345}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccccc}
+\hline
+ & & & & Pearson & \multicolumn{2}{c}{Correlation, SP1 removed} & \\
+\cline{6-7}
+Pilot & Predictor & Comparator & $n$ common & all genes & Pearson & Spearman & Regulon enrichment \\
+\hline
+3 & A549 & Replogle K562 & 433 & $+0.147$ & $+0.003$ ($p=0.96$) & $-0.054$ ($p=0.26$) & fold 0.86 ($p=0.69$) \\
+3 & PANC-1 & Replogle K562 & 568 & $+0.106$ & $-0.033$ ($p=0.43$) & $-0.058$ ($p=0.17$) & fold 2.15 ($p=0.042$) \\
+3 & HepG2/C3A & Replogle K562 & 388 & $+0.104$ & $-0.128$ ($p=0.012$) & $-0.077$ ($p=0.13$) & fold 0.00 ($p=1.00$) \\
+4 & HepG2/C3A & Nadig HepG2 & 634 & $+0.421$ & $-0.023$ ($p=0.56$) & $+0.037$ ($p=0.36$) & fold 1.29 ($p=0.057$) \\
+4 & A549 & Nadig HepG2 & 692 & $+0.434$ & $+0.007$ ($p=0.85$) & $+0.023$ ($p=0.55$) & fold 1.21 ($p=0.081$) \\
+4 & PANC-1 & Nadig HepG2 & 852 & $+0.399$ & $-0.021$ ($p=0.53$) & $+0.039$ ($p=0.25$) & fold 1.17 ($p=0.13$) \\
+5 & \textbf{K562} & \textbf{Replogle K562} & \textbf{3,003} & $\mathbf{+0.024}$ & $\mathbf{-0.056}$ (\boldmath$q=0.007$) & $\mathbf{-0.052}$ (\boldmath$p=0.0046$) & \textbf{fold 0.63} (\boldmath$p=0.95$) \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection*{Pilot 6: a perturbation-trained model reproduces a generic response, not the knockout}
+
+Pilots 1 to 5 share one assumption: that the regulatory structure can be read
+off data in which the regulator was never deliberately altered. Pilot 6 drops
+that assumption and changes nothing else.
+
+We trained GEARS on the Replogle K562 essential Perturb-seq dataset, comprising
+162,246 cells and 1,093 conditions, of which 1,088 remain after removing five
+perturbations whose target genes are absent from the ontology graph the model
+uses. The simulation split assigns 733 of these perturbations, together with the
+control, to training, 82 to validation and 272 to testing. SP1 is not among
+them. We call this the primary run. We then asked the trained model to predict the transcriptome following SP1
+knockout and scored that prediction against the same measured signature used in
+pilot 5, in the same cell line. This is a zero-shot prediction evaluated on a
+held-out dataset, not cross-validation within a single experiment: the factor
+was absent from training, and the evaluation data come from a separate
+experiment.
+
+Across 4,785 aligned genes the predicted and measured $\log_2$ fold-changes
+correlated at $r = +0.191$ (95\% CI 0.163 to 0.218, $p = 2.3 \times 10^{-40}$),
+with a Spearman correlation of $+0.122$ (Figure \ref{fig:headtohead}A and Table
+\ref{tab:pilot6}). Taken alone that is a clear positive result, and against the
+measured values without library size normalisation it looked stronger, at
+$r = +0.368$. It did not survive the two tests that decide its interpretation (Methods).
+
+The first test asks whether the model predicts the knockout better than a
+predictor that knows nothing about SP1. Predicting for every gene the mean
+response of the 733 training perturbations reached $r = +0.220$ against the same
+knockout. The difference with GEARS was $-0.029$ (95\% CI $-0.059$ to $+0.001$),
+and among the 100 most downregulated genes the mean response recovered 20 and
+GEARS 15. The two predictions correlated with each other at 0.76. In four of the
+five training replicates GEARS also fell below the mean response (Figure
+\ref{fig:stability}A). Against the
+unnormalised measurement the two were also close, $+0.368$ and $+0.353$, with
+the mean response ahead in two of the five replicates.
+
+The second test asks whether the prediction resembles the SP1 knockout more
+than it resembles other knockouts. Among the 1,962 perturbations of the
+genome-wide screen with a strong transcriptional phenotype by the criteria of its
+authors, the measured SP1 knockout ranked 950th by its correlation with the
+prediction, and 1,051st after removing the response that all of them share
+(Figure \ref{fig:stability}B). No replicate placed SP1 within the top 5\%. The
+correlation with SP1, 0.19, sat at the median of the correlations with all
+1,962. The knockouts the prediction resembled most were those of the general
+transcription and splicing machinery, GTF2H1, GEMIN5, DHX15, LSM6, MED30 and
+INTS3, at correlations between 0.53 and 0.59, and 44 of the 50 closest are
+perturbations of the essential-gene screen the model was trained on. The
+perturbation-trained model predicts a generic response to losing a core
+regulator, and not the effect of losing SP1.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{GEARS zero-shot prediction of SP1 knockout against a trivial reference.} Both are scored against the Replogle genome-wide Perturb-seq knockout normalised for library size (GWPS, $n = 4,785$ aligned genes). The reference predicts for every gene the mean response of the 733 training perturbations and carries no information about SP1, which was absent from training. Unlike Table \ref{tab:pilots2345}, these correlations include SP1, because here it changes nothing: excluding it gives $r = +0.191$ for GEARS and $+0.220$ for the reference. The last row is the rank of the measured SP1 knockout among the 1,962 strong knockouts of the screen by correlation with each prediction, where a specific prediction would rank it near the top.}
+\label{tab:pilot6}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\hline
+Metric & GEARS & \begin{tabular}[c]{@{}c@{}}Mean training\\response\end{tabular} \\
+\hline
+Pearson $r$ ($\log_2$ fold-change) & $+0.191$ & $+0.220$ \\
+Spearman $\rho$ ($\log_2$ fold-change) & $+0.122$ & $+0.163$ \\
+Top-100 down recovered & 15 & 20 \\
+Sign agreement, top-200 & 68.0\% & 68.0\% \\
+Rank of SP1 among 1,962 knockouts & 950 & 1,135 \\
+\hline
+\end{tabular}
+\end{table}
+
+Because models of this class can be sensitive to initialisation, the training
+was repeated five times varying the random seed, against a robustness criterion: every replicate had to reach a Pearson
+correlation above 0.25 and a top-100 enrichment significant at $p < 0.01$
+(Methods). On the unnormalised measurement all five
+met it. Against the normalised knockout the correlations ranged from $+0.157$ to
+$+0.255$ with a mean of $+0.209$ and a standard deviation of 0.036, four of the
+five fell below 0.25, and the criterion was not met (Figure
+\ref{fig:stability}A). Recovery of the 100 most downregulated genes ranged from 12
+to 20 with a mean of 17, every replicate above the hypergeometric expectation, the
+weakest at $p = 8 \times 10^{-7}$, and the run in Table \ref{tab:pilot6} falls
+inside that range. That expectation ignores baseline expression, and a predictor
+built from baseline expression alone recovered 13 of the 100. Against an expectation
+matched for it, the enrichment of the six runs fell to between 1.26 and 2.02-fold,
+and to 1.49-fold ($p = 0.06$) in the primary run.
+
+Replicates agree with each other more than with the measurement. Pairwise
+Pearson correlations between the five predicted signatures ranged from 0.28 to
+0.74 with a mean of 0.51, against a mean of 0.21 with the measurement, and they
+shared between 28 and 67 of their 100 most downregulated genes where each
+recovered 12 to 20 of the measured ones. Part of that spread is not the model's
+own: each prediction averages the model over 300 control cells drawn at random,
+a sampling step that the mean training response does not carry (Limitations).
+
+\subsection*{Head-to-head comparison under an identical metric}
+
+Pilots 5 and 6 predict the same event, in the same cell line, and are scored
+against the same experiment. We verified that the comparison is exact rather
+than merely similar: the measured $\log_2$ fold-change values used to score the two
+methods are identical gene by gene across the 2,391 genes they have in common,
+with a maximum absolute difference of zero. The two methods differ in how the
+prediction is learned, and in nothing else that the scoring applies to them. They
+do carry different gene sets, 3,003 against 4,785, which is why each is scored
+inside its own universe rather than on a shared one.
+
+Under that constraint we asked how many of the genes most strongly
+downregulated in the real experiment each method recovers among its own
+top-$K$ predicted downregulated genes (Figure \ref{fig:headtohead}C and Table
+\ref{tab:headtohead}). At $K = 100$
+SCENIC+ recovered a single gene, which is 0.30 times the chance expectation,
+while GEARS recovered 15, or 7.2 times chance ($p = 1.3 \times 10^{-9}$). At
+$K = 200$ the counts were 3 and 46. GEARS recovered more genes than SCENIC+ at
+every threshold tested, although its enrichment over chance reached
+significance only from $K = 100$ onwards ($p = 0.096$ at $K = 50$). SCENIC+
+fell below the chance expectation at $K = 100$, 200 and 500 and was never
+significantly enriched at any threshold.
+
+Across the four thresholds, the perturbation-trained model performed between 3.0 and 7.2 times above chance. This advantage, however,
+must be read against the mean training response reported in Table \ref{tab:headtohead}: that reference exceeds GEARS
+at three of the four thresholds, so the comparison with SCENIC+ measures the gap between
+the two approaches rather than any specific predictive signal in GEARS.
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Recovery of the experimentally downregulated genes.} Overlap of the top-$K$ predicted downregulated genes with the top-$K$ measured in the Replogle GWPS knockout normalised for library size, for SCENIC+ (pilot 5) and GEARS (pilot 6). Both predict SP1 knockout in K562 and are scored against the same held-out data with the same statistic. Each is evaluated within the genes it carries, 3,003 for SCENIC+ and 4,785 for GEARS, so the top-$K$ measured set and the chance expectation are taken inside each method's own universe rather than across a shared one. The mean training response carries no information about SP1 and is scored in the universe of GEARS. The trivial reference test uses its value at $K = 100$, and the other three thresholds are descriptive. Bold marks the largest fold at each threshold.}
+\label{tab:headtohead}
+\small
+\begin{tabular}{lcccccc}
+\hline
+ & \multicolumn{2}{c}{SCENIC+ (pilot 5)} & \multicolumn{2}{c}{GEARS (pilot 6)} & \multicolumn{2}{c}{Mean training response} \\
+$K$ & overlap (fold) & $p$ & overlap (fold) & $p$ & overlap (fold) & $p$ \\
+\hline
+50  & 1 (1.20$\times$) & 0.57 & 2 (3.8$\times$) & 0.096 & \textbf{7 (13.4$\times$)} & $6.3\times10^{-7}$ \\
+100 & 1 (0.30$\times$) & 0.97 & 15 (7.2$\times$) & $1.3\times10^{-9}$ & \textbf{20 (9.6$\times$)} & $5.0\times10^{-15}$ \\
+200 & 3 (0.23$\times$) & 1.00 & 46 (5.5$\times$) & $5.0\times10^{-23}$ & \textbf{49 (5.9$\times$)} & $6.6\times10^{-26}$ \\
+500 & 52 (0.62$\times$) & 1.00 & \textbf{157 (3.0$\times$)} & $1.1\times10^{-43}$ & 155 (3.0$\times$) & $2.9\times10^{-42}$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{Figure2.pdf}
+\caption{\textbf{Predicting SP1 knockout in K562.} Measured values are normalised for library size (Methods). (\textbf{A}) Predicted versus measured $\log_2$ fold-change for the perturbation-trained model, with the genes falling in both top-100 downregulated sets highlighted. The predicted change is the shift in log-normalised expression that each model assigns to the knockout, in its own units, which is why the horizontal scales differ. (\textbf{B}) The same comparison for observational inference. Note the difference in horizontal scale: 92.0\% of the predicted values lie within 0.001 of zero, and the single highlighted point is SP1 itself. The statistics in both insets include SP1, so the pilot 5 row of Table \ref{tab:pilots2345}, which excludes it, differs. (\textbf{C}) Enrichment of the top-$K$ predicted downregulated genes among those measured as most downregulated. Bars below the dashed line perform worse than chance. Diamonds mark the mean response of the training perturbations, a reference that carries no information about SP1. The trivial reference test uses its value at $K = 100$. (\textbf{D}) Enrichment for canonical SP1 targets in four curated collections, with every signature capped at 200 genes and derived in K562. Diamonds mark the mean training response, a post hoc reference selected the same way, which exceeds GEARS in three of the four collections. TRANSFAC/JASPAR is the one collection that favours observational inference, and it is also the one built from motif matches, as SCENIC+ regulons are.}
+\label{fig:headtohead}
+\end{figure*}
+
+\subsection*{Recovery of canonical SP1 targets}
+
+The comparison against measured knockout uses a single source of truth, so we
+repeated it against independent prior knowledge. We capped both signatures at
+200 genes and derived both in K562, which makes the test matched for signature
+size and cellular context, and measured enrichment for canonical SP1 targets in
+four curated collections (Figure \ref{fig:headtohead}D and Table
+\ref{tab:canonical}).
+
+GEARS was more enriched than SCENIC+ in three of the four collections. In TRRUST
+v2 the SCENIC+ regulon fell below chance at 0.85-fold while GEARS reached
+2.33-fold ($p = 0.0081$), and the same ordering held in CollecTRI (1.20 against
+3.00) and in ENCODE-ChEA (1.70 against 2.97). That ordering is not evidence that
+the model learned anything about SP1. The mean response of the training
+perturbations, selected the same way and carrying no information about SP1, was
+more enriched than GEARS in TRRUST v2 and ENCODE-ChEA, at 2.54 and 3.39-fold,
+and close to it in CollecTRI, at 2.85. This reference is a post hoc sensitivity analysis.
+
+The fourth collection went the other way and we report it as such. In
+TRANSFAC/JASPAR the SCENIC+ regulon was significantly enriched at 1.44-fold
+($p = 0.0067$), whereas neither GEARS (1.15-fold, $p = 0.21$) nor the mean
+training response (1.24-fold, $p = 0.083$) was. The TRANSFAC/JASPAR set is the
+largest of the four collections at 3,133 targets, and it is a library of
+position weight matrix matches rather than a record of experimentally
+demonstrated regulation. SCENIC+ builds its regulons the same way. The two are
+therefore not fully independent, and we return to this in the Discussion. Taken
+together, enrichment for curated targets does not show that either method
+captures SP1 specifically, and the comparison against the measured knockout
+remains the stronger evidence.
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Enrichment of canonical SP1 targets.} All three signatures are capped at 200 genes and derived in K562, so the comparison is matched for signature size and cell line. They are built differently, because each method yields a different object: for SCENIC+ the signature is the inferred SP1 regulon, and for the perturbation model it is the 200 genes with the largest absolute predicted change. The mean training response is selected the same way from the mean response of the 733 training perturbations, carries no information about SP1, and is a post hoc reference. No signature is restricted by direction, because the reference collections list targets without one. Additional file 4 repeats the comparison of the two methods using downregulated genes only. Fold is observed overlap divided by hypergeometric expectation. Bold marks the largest fold in each row.}
+\label{tab:canonical}
+\small
+\begin{tabular}{lrlrlrl}
+\hline
+ & \multicolumn{2}{c}{SCENIC+ (pilot 5)} & \multicolumn{2}{c}{GEARS (pilot 6)} & \multicolumn{2}{c}{Mean training response} \\
+Source & fold & $p$ & fold & $p$ & fold & $p$ \\
+\hline
+TRRUST v2 & 0.85 & 0.70 & 2.33 & 0.0081 & \textbf{2.54} & 0.0029 \\
+CollecTRI & 1.20 & 0.26 & \textbf{3.00} & $3.2\times10^{-10}$ & 2.85 & $4.0\times10^{-9}$ \\
+ENCODE-ChEA & 1.70 & 0.052 & 2.97 & $8.9\times10^{-6}$ & \textbf{3.39} & $1.8\times10^{-7}$ \\
+TRANSFAC/JASPAR & \textbf{1.44} & 0.0067 & 1.15 & 0.21 & 1.24 & 0.083 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{Figure3.pdf}
+\caption{\textbf{The perturbation-trained model against its two tests, and the drug against the knockout.} All three panels use the measured knockout normalised for library size. (\textbf{A}) Correlation with the measured knockout of GEARS and of the mean response of its training perturbations, which carries no information about SP1, for the primary run and the five replicates, each against the reference built from its own training split. The dashed line is the robustness criterion for the replicates, defined on the unnormalised measurement. (\textbf{B}) Correlation of the primary prediction with each of the 1,962 strong knockouts of the genome-wide screen. A specific prediction would place SP1 beyond the dashed line, in the top 5\%. It ranks 950th. (\textbf{C}) Genes shared among the 100 most downregulated of each signature, each chosen within the 4,573 genes present in all three. The measured knockout (K562) and the response to Plicamycin (A549) share 8, 3.7 times the chance expectation and 3.2 times an expectation matched for baseline expression. The model shares one gene with the drug and 12 with the knockout, 1.3 times the matched expectation. Horizontal lines give the chance expectation and open circles the expectation matched for expression.}
+\label{fig:stability}
+\end{figure*}
+
+\subsection*{Drug response is a partial proxy for transcription factor knockout}
+
+Pilot 1 left an ambiguity. Its negative result could have meant that the
+inferred network was wrong or that Plicamycin is not a clean proxy for SP1 loss,
+and nothing in that pilot distinguished the two. The perturbation-trained model
+of pilot 6 cannot settle it. Among the 100 genes each signature lowers most, it
+shared one with the drug and 12 with the knockout, the latter not significantly
+more than an expectation matched for baseline expression ($p = 0.18$, Figure
+\ref{fig:stability}C). A model that does not predict the knockout better than a
+trivial reference cannot show whether the drug does, so the question has to be
+asked of the two measurements directly.
+
+Over the 4,573 genes present in all three signatures, the 100 genes most
+downregulated by SP1 knockout shared 8 with the 100 most downregulated by
+Plicamycin, 3.7 times the 2.2 expected by chance ($p = 0.0014$) and 3.2 times an
+expectation matched for baseline expression ($p = 0.002$). The overlap held at
+200 genes, both with the significance filter on the drug (18 shared,
+$p = 9 \times 10^{-4}$) and without it (19 shared, $p = 0.001$), which meets the criterion for the drug comparison (Methods). The knockout was measured in
+K562 and the drug in A549, so the comparison also crosses a cell line. The
+shared genes, among them ACTB, ACTG1, GAPDH, HSPB1 and TGFB1, are a small part
+of either response. The genes Plicamycin lowers most across the transcriptome
+are stress-response and interferon-response genes, including FOSB, GBP1, IFI27,
+IFIT2, RHOB and RSAD2.
+
+This is consistent with the pharmacology. Plicamycin, also known as mithramycin
+A, is an aureolic acid antibiotic that binds GC-rich DNA through the minor
+groove and interferes with protein-DNA interactions broadly. On the promoter
+where this was first resolved it occupies both SP1 consensus sites and blocks
+the factor from binding \citep{Blume1991}, which is what made it a plausible
+proxy for SP1 loss to begin with. Compounds of this family do inhibit SP1-driven
+transcription, but they also inhibit SP3 and a wider set of Sp-responsive genes
+\citep{FernandezGuizan2014}, so their target is the GC-rich sequence rather
+than any single factor. The transcriptional footprint that results contains
+part of the response to losing SP1 and a broader effect on stress-response and
+interferon-response genes that the knockout does not share.
+
+\section*{Discussion}\label{s:discussion}
+
+\subsection*{What the six pilots show}
+
+All five observational settings fail, and none of the
+usual explanations accounts for it. Adding chromatin accessibility and motif
+enrichment to promoter proximity changed nothing. Closing the tissue gap did not
+help either, and cross-tissue, matched-tissue and same-line tests all landed in
+much the same place. Statistical power is not the constraint. Every one of the
+negative tests had power above 0.96 to detect a correlation of 0.191, the one
+the perturbation-trained model reached, and the smallest of them would have
+resolved any correlation above 0.142 at conventional power. These are not
+underpowered tests that failed to reach significance. They are well-powered
+tests whose estimates sat at zero or below it. Nor is the inference unstable.
+Across three independent cell lines the CellOracle signatures agree with one
+another at Pearson 0.513 to 0.634, which is what a method reproducing itself
+faithfully looks like.
+
+The most favourable observational test does no better than the others. When
+SCENIC+ was given single-cell transcriptomes and chromatin accessibility from K562
+and evaluated against SP1 knockout measured in K562, its regulon overlapped the
+downregulated genes 0.63 times as often as chance and its correlation with the
+knockout was significantly negative. Matching the cell line across every input
+closed the mismatch the earlier pilots had left open, and the prediction still
+landed slightly on the wrong side of random.
+
+The sixth pilot failed in a different way. Its prediction correlated positively
+with the measured knockout and recovered the most downregulated genes well above
+the hypergeometric expectation, which taken alone reads as success. It did not beat a predictor that
+carries no information about SP1, the mean response of its training
+perturbations, and in none of the six runs did SP1 rank among the 5\% of strong
+knockouts the prediction resembled most. Without those two tests, a correlation of $+0.191$, or of $+0.368$ before the
+measurement was normalised for library size, would have read as a working
+positive control.
+
+\subsection*{Why observational inference fails here}
+
+The explanation appears to be structural rather than technical. These methods
+learn from covariation among genes in a population of cells in which the
+regulator was never deliberately altered. In such data SP1 varies only within
+its physiological range, and that variation is confounded with cell state, cell
+cycle and the many other factors that move transcriptomes around. What the model
+can recover is which genes covary with SP1 under unperturbed conditions. What
+the experiment measures is what happens when SP1 is removed. These are different
+quantities, and the pilots suggest that the first is not a usable estimate of
+the second, at least for a broadly acting factor such as SP1.
+
+Motif evidence does not repair the gap. A binding site indicates that a factor
+can bind a promoter, not that removing the factor changes that gene's
+expression. The size of that gap has been measured directly. Knocking down 59
+transcription factors and intersecting the result with their binding profiles
+showed that a median of 88.9\% of binding events were not accompanied by any
+change in the expression of the bound gene \citep{Cusanovich2014}. Redundancy
+among factors, buffering and indirect effects all break the step from binding to
+functional dependence, and none of them is visible in the expression data from
+which the network is inferred. Where these mechanisms have been accounted for it
+has been by bringing in evidence from outside the transcriptome: factors without
+a redundant paralogue show a fourfold better agreement between the genes they
+bind and the expression of those genes, and protein interaction networks supply
+physical explanations for knockout effects \citep{Gitter2009}. Neither source of
+evidence is available to a method that reads structure off expression alone.
+
+\subsection*{Why perturbation transfer returned a generic response}
+
+The argument above implies that a model trained on measured perturbations should
+do better, because it learns from the quantity of interest. It does so only for
+the perturbations in its training set, however, and for a factor outside that set
+it can only borrow from related genes. GEARS builds the representation of each
+perturbation from a graph of shared Gene Ontology annotations, combining the gene
+with the twenty genes whose annotations overlap its own most
+\citep{Roohani2024}. A post hoc check shows that for SP1 the twenty are other
+DNA-binding factors, among them ETS1, TCF3 and ZNF263, and that only one, HINFP,
+was perturbed in the essential-gene screen at all. In the primary run HINFP was held out for
+testing, so none of the genes through which the model represents SP1 had its
+loss measured in training. HINFP was in training in four of the five
+replicates, and none of the four passed either test. Nor do the six knockouts
+the prediction resembles most share an edge with SP1 in that graph.
+
+With no related measurement to transfer, what the model returned is close to the
+response its training perturbations share, which the prediction tracks at
+$r = 0.76$. Ahlmann-Eltze and colleagues reported a similar result across many
+perturbations. None of the deep learning models they benchmarked on unseen
+perturbations, GEARS among them, consistently outperformed the mean across the
+training perturbations or a linear model, on data that included this
+essential-gene screen, and the predictions of GEARS varied across perturbations
+considerably less than the measurements did \citep{AhlmannEltze2025}. The specificity test
+adds a way to see it in a single prediction. A response shared by many
+knockouts resembles each of them about as much as the one it was asked about,
+and SP1 ranked 950th of the 1,962, near the middle.
+
+Seen together, the two failures are related. Observational inference never sees
+the factor removed, and perturbation transfer sees removal only for the factors in its
+training set, so for a factor outside it both fall back on indirect evidence:
+motifs, accessibility and coexpression in one case, shared annotation in the
+other. In this test neither recovered the specific effect of SP1. Transfer may
+still work for a factor with many of its relatives perturbed in training, a case
+this study could not test.
+
+\subsection*{Drug response is a compound hypothesis}
+
+The Plicamycin result has a consequence that outlives this study. A validation
+of an inferred network against the transcriptional response to an inhibitor
+tests the inference method and the assumption that the drug is equivalent to
+removing the factor, and a negative outcome cannot be assigned to either. We had
+intended pilot 6 to separate the two by holding a predictive model fixed while
+changing the comparator. That control did not work, for a reason that has
+nothing to do with the drug: the model was not predictive beyond a generic
+response. The separation has to come from comparing the measurements
+themselves, and done that way the drug reproduced a small part of the knockout
+and added a large response of its own.
+
+The problem is not particular to this compound. When the nominal targets of ten
+anti-cancer drugs in clinical testing were deleted by CRISPR, the potency of
+every one of them was unchanged, which means their cellular effect was not the
+loss of the protein they were designed to inhibit \citep{Lin2019}. If a drug's
+phenotypic effect need not reflect the loss of its target, there is no reason for
+its transcriptional signature to do so either. Because pharmacological validation is common
+practice, such tests are better reported as joint hypotheses, and paired with a
+genetic perturbation whenever one is available.
+
+\subsection*{Limitations}
+
+The study rests on a single transcription factor. SP1 was chosen because it is
+well annotated and covered by genome-wide Perturb-seq, but it is also
+ubiquitously expressed and broadly acting \citep{Wierstra2008}, which is
+plausibly the least favourable case for observational inference. A factor with a sharper and more
+context-restricted regulon could behave differently, and we cannot exclude this
+on the basis of these data.
+
+The SCENIC+ runs are an adaptation and not the full pipeline. They use bulk
+accessibility peaks from ENCODE rather than per-cell accessibility, they assign
+regions to genes by proximity within 10 kb of the transcription start site, so
+distal enhancers do not enter the regulons, and they cap each regulon at 200
+targets (Methods). Pilot 5 is therefore the most favourable setting we ran, not
+the most favourable one possible. A run with paired single-cell chromatin and the
+enhancer-driven eRegulon step of the package could behave differently, and this
+study does not test it.
+
+Pilot 6 is zero-shot with respect to the factor and not with respect to
+everything else. SP1 was absent from the training perturbations, but
+training and evaluation both come from K562 and from the same laboratory. What
+it tests is generalisation to an unseen factor within a cell type represented in
+training, a weaker requirement than generalisation to an unseen cell type, and
+the model does not meet even that one once it is compared with the mean training
+response. The harder case remains untested here.
+
+One collection of canonical targets, TRANSFAC/JASPAR, favours SCENIC+ over both
+GEARS and the mean training response (Table \ref{tab:canonical}). It is the
+largest of the four and the only one assembled from position weight matrix
+matches, and SCENIC+ builds its regulons from motif enrichment, so predictor and
+reference share an assumption. We report the result rather than setting it
+aside. Across the other three collections the mean training response is about
+as enriched as GEARS, so curated targets cannot tell a specific prediction from a
+generic one here, and we take the comparison against the measured knockout to
+be the stronger evidence.
+
+Two further caveats bear on interpretation. CRISPRi reduces expression rather
+than abolishing it, typically by 90 to 99\% \citep{Gilbert2014}, and for SP1 in
+K562 the reduction is weaker than that: 62\%, less than in 85\% of the strong
+knockouts of the screen, whose median is 82\%. The measured signature therefore
+reflects partial loss of function and may understate the effect of losing the
+factor, for every method scored against it.
+
+And the coefficients depend on how the measured fold-change is computed, a
+choice that belongs to the comparator and not to either method under test. Two
+such choices matter here. One is the normalisation for library size described
+in Methods. Without it the cross-tissue correlations of pilot 3 ran from
+$-0.095$ to $-0.020$ and the anti-correlation of pilot 5 was $r = -0.043$,
+still significant, while the perturbation-trained model and the mean training
+response both looked stronger and stayed close to each other (Results). The
+other is the pseudocount. With $0.01$ instead of $1$ in the normalised
+measurement, the cross-tissue range moved from $[-0.128, +0.003]$ to
+$[-0.109, -0.006]$ and the regulon enrichment of pilot 5 from 0.63 to 0.87, and
+the two versions agreed at Spearman 0.951 over 8,246 genes. Only A549 in pilot 3
+changed sign, from $+0.003$ to $-0.006$, both indistinguishable from zero.
+HepG2/C3A was the only cross-tissue correlation to reach nominal significance,
+under both pseudocounts ($p = 0.012$ and $p = 0.033$), and it did so in the
+negative direction. No conclusion changes under either choice, since the
+anti-correlation of pilot 5 remains significant and the enrichment remains below
+chance. We report normalised values with a unit pseudocount throughout because
+that is the computation every prediction is scored against, which is what makes
+the head-to-head exact. The number of estimators in the simulation is a further
+choice, this one inside the method. On the primary statistic the setting used here is the most
+favourable of the three tested to observational inference, and the conclusion
+holds under all three (Methods).
+
+The perturbation-trained model is also less consistent than a single run
+suggests. Its five replicates correlate with each other at 0.28 to 0.74 and
+share as few as 28 of their 100 most downregulated genes (Results). What is
+stable is the direction and the overall magnitude of the predicted response.
+The specific ranking of genes is not, and any downstream use that depends on
+the identity of individual targets should account for that. Part of the
+disagreement is sampling noise. GEARS 0.1.2 averages each prediction over 300
+control cells drawn with replacement, while the reported change subtracts the
+mean of all control cells, so every prediction carries noise that the mean
+training response does not. In the primary run it accounts for about 17\% of
+the variance of the predicted change. Two post hoc analyses bound its effect.
+Querying the primary model again over all 10,691 control cells raised its
+correlation with the measured knockout from 0.191 to 0.199, against 0.220 for
+the reference, brought its top-100 recovery level with the reference at 20
+genes, and left SP1 998th of the 1,962 strong knockouts. Averaging the six
+runs, which also averages over their training, lifted the correlation to 0.259,
+above the 0.224 of their averaged references (difference $+0.035$, 95\% CI
+$+0.011$ to $+0.060$), but the average still recovered fewer of the 100 most
+downregulated genes than its reference, 19 against 21. Removing the noise from
+a single run is therefore not enough to overtake the reference, and averaging
+runs is enough for the correlation but not for the genes that change most.
+
+Finally, the perturbation side of the comparison covers a single method. GEARS is one architecture among several, and we make no claim that it is the
+best available. Its advantage over simple baselines has been questioned
+\citep{AhlmannEltze2025}, and here it has none over the simplest of them. Our
+result therefore bears on what a perturbation-trained model of this kind
+delivers for an unseen factor, not on the standing of GEARS among perturbation
+models. A model that beat the mean training response on the same two tests
+would change what we conclude about perturbation transfer, not what we conclude
+about observational inference.
+
+\subsection*{Implications}
+
+If regulatory dependence cannot be recovered reliably from observational data,
+measured perturbations are the natural alternative, but this study shows that
+training on them is not enough by itself. A model can transfer only what its
+training perturbations contain, and in the primary run they contained no
+measured loss of any gene through which the model represents SP1. Coverage of
+related factors, and not only of cell types, is then a plausible limit on
+transfer, although this rests on a post hoc check of one factor. A zero-shot prediction therefore deserves one check before it is
+trusted: whether the neighbours of the factor in the model's own representation
+were perturbed in training. The replicates with HINFP in training show that one
+such neighbour is not enough.
+
+It also argues for a change in how a predicted knockout is reported. Agreement
+with curated targets does not establish that a prediction is right, since the
+K562 regulon was enriched for one collection of canonical targets and
+anti-correlated with the measured knockout. Correlation with the measured
+knockout does not establish it either, since the perturbation-trained model
+reached a positive one without placing SP1 among the knockouts its prediction
+resembled most. Where a measured perturbation exists, a prediction should be
+scored against it, against a reference that knows nothing about the factor, and
+against the other perturbations measured alongside it.
+
+\section*{Conclusions}\label{s:conclusions}
+
+Inferring a regulatory network from cells in which the regulator was never
+perturbed does not yield a network that predicts what happens when it is. We
+tested this on one factor across five observational settings of increasing
+favourability, and the most favourable of them, with transcriptome, chromatin and
+validation data all from the same cell line, performed slightly worse than
+chance. Changing the source of the training signal did not recover the specific
+effect either, once the prediction was compared with a trivial reference and
+with the other knockouts in the screen.
+
+Three consequences follow for how this work is done. Inferred networks should
+be reported against measured perturbation wherever one exists, because
+reproducibility across cell lines says nothing about accuracy, and agreement
+with curated targets can coexist with anti-correlation against the measured
+knockout, as it did for the K562 regulon. Predictions scored against a measured
+knockout should in turn be reported against the mean response of the training
+perturbations, against the rank of the factor among the other measured
+knockouts, and against measurements normalised for library size, since without
+those a correlation of $+0.368$ looked like success here and was not. And
+validation against drug response should be read as a joint test of the method
+and of the assumption that the drug stands in for the knockout, since a negative
+result cannot be assigned to either on its own.
+
+We tested one factor, in a small number of cell lines, with two observational
+methods and one perturbation-trained model. Whether the same gap holds for
+factors with sharper and more context-restricted regulons, and whether transfer
+succeeds for a factor with many of its relatives perturbed in training, are the
+obvious next questions, and the data needed to answer both at scale now exist.
+
+\section*{Methods}\label{s:methods}
+
+All parameters below are those used in the runs reported here, read from the
+committed configuration and from the scheduler logs of each job rather than from
+defaults. Scripts, configuration and per-job logs are in the
+repository described under Availability of data and materials.
+
+\subsection*{Data}
+
+Single-cell transcriptomes for pilots 1 to 4 come from the Tahoe-100M
+perturbation atlas \citep{Zhang2025tahoe}, taken from its public release
+(Hugging Face dataset \texttt{tahoebio/Tahoe-100M}, CC0 1.0, snapshot of
+29 March 2026). Cell lines are identified by their Cellosaurus accession
+\citep{Bairoch2018}: A549 (RRID:CVCL\_0023, lung), NCI-H460 (RRID:CVCL\_0459,
+lung), SW480 (RRID:CVCL\_0546, bowel), PANC-1 (RRID:CVCL\_0480, pancreas) and
+HepG2/C3A (RRID:CVCL\_1098, liver). K562
+(RRID:CVCL\_0004) is not present in Tahoe-100M, so for pilot 5 the unperturbed
+baseline was built from the non-targeting control cells of the Replogle
+genome-wide Perturb-seq experiment, giving 75,328 cells.
+
+Chromatin accessibility for SCENIC+ came from ENCODE IDR peak calls
+\citep{ENCODE2012}, one file per cell line: ENCFF795ASF (A549), ENCFF182SSP (PANC-1), ENCFF518WNZ
+(HepG2/C3A) and ENCFF948AFM (K562, 181,000 peaks). For HepG2 the pooled file
+listed in the original annotation is deprecated in ENCODE, so the released
+alternative IDR file was used instead.
+
+Measured SP1 knockout signatures come from two CRISPRi Perturb-seq resources.
+The genome-wide K562 dataset \citep{Replogle2022} (figshare DOI
+10.25452/figshare.plus.20029387, files \texttt{K562\_gwps\_raw\_bulk\_01.h5ad}
+and \texttt{K562\_gwps\_raw\_singlecell\_01.h5ad}) provides the SP1 guide used
+for validation in pilots 3, 5 and 6 and the non-targeting controls used as
+baseline. The pseudo-bulk the authors normalised themselves, distributed in the
+same record as \texttt{K562\_gwps\_normalized\_bulk\_01.h5ad}, was used only to
+validate our own normalisation. The essential-gene K562 dataset from the same study, in the
+preprocessed form distributed with GEARS (\texttt{replogle\_k562\_essential},
+Harvard Dataverse file 7458695), provides the GEARS training set, comprising
+162,246 cells and 1,093 conditions, 1,088 of which the model can use. The 734
+conditions its split assigns to training, 733 perturbations and the control,
+are listed in the repository. SP1
+is absent from the perturbation labels of the training data, which is what makes
+the pilot 6 prediction zero-shot with respect to the factor. We verified this
+against those labels and not against the model's vocabulary of predictable
+genes, which necessarily contains SP1 and would give the opposite impression.
+Pilot 4 uses an independent Perturb-seq experiment in parental HepG2
+\citep{Nadig2025}, GEO accession GSE264667.
+
+Canonical SP1 targets were taken from four collections, and we note how each was
+obtained because they are not equally independent of the methods under test.
+TRRUST v2 \citep{Han2018trrust}, 472 targets, was downloaded from the primary
+resource. CollecTRI \citep{MullerDott2023}, 1,335 targets, was retrieved through
+OmniPath \citep{Turei2021}. The ENCODE-ChEA consensus \citep{Keenan2019}, 707
+targets, and the TRANSFAC/JASPAR position weight matrices, 3,133 targets, were
+both retrieved as Enrichr gene set libraries \citep{Kuleshov2016}, the latter
+being the \texttt{TRANSFAC\_and\_JASPAR\_PWMs} library. That library is
+assembled by scanning position weight matrices over promoter regions
+\citep{Chen2012}, not by curating demonstrated regulation. SCENIC+ also builds
+its regulons from motif enrichment rather than from curated regulation, and we
+return to that dependence in the Discussion. All four collections were
+downloaded on 22 April 2026. These resources are updated in place, so the exact
+files used are archived with the code where their licences allow
+redistribution, and their checksums are listed in the repository in every case.
+Every value that depends on them therefore reproduces against those files, not
+against what the servers hold today.
+The counts reported here are those of the version downloaded, which has been
+rebuilt since it was first described.
+
+\subsection*{GRN inference and in silico knockout}
+
+Counts were normalised to a target sum of $10^{4}$ per cell and log-transformed.
+Feature selection kept the 3,000 most highly variable genes, with SP1 and eight
+other factors of interest forced into the set so that the perturbed factor could
+not be dropped by the filter. Cells were clustered with the Leiden algorithm
+\citep{Traag2019} under modularity at resolution 0.5, as implemented in Scanpy
+\citep{Wolf2018}, and $k$-nearest-neighbour imputation used $k = 30$. The
+global seed was 20260418. Pilot 1 and pilots 2 to 5 ran in separate environments
+and therefore on different versions of Scanpy and of the Leiden implementation,
+both pinned in the repository. Clustering is an upstream preprocessing step and
+none of the reported comparisons depends on the identity of the clusters.
+
+For pilot 1 we used CellOracle \citep{Kamimoto2023}. CellOracle can build its
+candidate network either from cell-type-specific chromatin accessibility or from
+a generic promoter set, and we used the promoter option here because no matched
+scATAC-seq exists for these Tahoe-100M lines. That choice is the weaker of the
+two, and it is one reason the sequence continues with methods that do use
+accessibility. Base networks were built by linking transcription factors to
+genes whose promoters carry the corresponding motif, and the resulting network was
+fitted per cluster before simulating the knockout. Signal propagation used three
+rounds and ridge regularisation with $\alpha = 10$. The simulated knockout sets
+the expression of SP1 to zero and propagates the effect through the fitted
+network, and the reported signature is the per-gene mean shift relative to the
+unperturbed state.
+
+For pilots 2 to 5 we used the modules of SCENIC+
+\citep{BravoGonzalezBlas2023}, version 1.0a2, in an adaptation of its pipeline to
+bulk accessibility. Without per-cell accessibility there is no topic modelling, so
+the candidate regions are the ENCODE peaks of each line, assigned to genes by
+proximity within 10 kb of the transcription start site rather than by
+region-to-gene regression, and filtered by motif enrichment against the cisTarget
+hg38 screen v10 clustered database. Transcription factors are linked to genes
+through the gradient-boosted regression of the package. Each regulon keeps the
+targets with motif support and positive importance, up to the 200 of highest
+importance, in place of the enrichment step that builds eRegulons in the full
+pipeline, and the SP1 regulon reached that cap in all four lines. The perturbation
+is simulated with the per-gene regressors of the package, which are
+gradient-boosted models with 200 estimators, a learning rate of 0.01 and 10\%
+of the features per split, fitted after downsampling to 25,000 cells with every
+control cell retained, which for K562 means all 75,328 controls, and the
+knockout is simulated over three propagation rounds. The number of estimators
+is one twenty-fifth of the library default of 5,000, a choice made for
+compute time. Because the negative result could in principle reflect
+under-trained regressors, pilot 5 was repeated with 1,000 and with 5,000
+estimators, the latter being the library default. The Pearson correlation
+excluding SP1 moved from $-0.056$ to $-0.058$ ($p = 0.001$) and $-0.064$
+($p = 0.0005$), and the rank correlation from $-0.052$ to $-0.039$ and $-0.102$.
+The regulon enrichment was unchanged, because the parameter does not enter
+network inference, and the simulated signatures correlated at 0.99 and 0.98
+with the one reported here. On the Pearson correlation, the primary statistic, both
+runs with more estimators are more negative than the one reported here, so that
+setting is the most favourable of the three to observational
+inference. The rank correlation with 1,000 estimators is less negative than the
+one reported here, and it stays below zero in all three runs (Additional file 2).
+Inference in pilot 5 used only
+the K562 non-targeting control cells described above, so no perturbed cell
+entered the inference.
+
+To limit memory use when scanning drug responses in Tahoe-100M, cells were
+subsampled per drug with the global seed: up to 20,000 DMSO control cells, up to
+500 cells for each non-comparator drug, and no cap for Plicamycin, which is the
+primary comparator. Drugs with fewer than 100 cells were excluded.
+
+\subsection*{Perturbation transfer learning}
+
+GEARS \citep{Roohani2024} was trained on the essential-gene K562 Perturb-seq
+dataset using the
+simulation split with seed 20260422, a hidden size of 64, batch size 32 for
+training and 128 for evaluation, and a learning rate of $10^{-3}$ for 5 epochs.
+Training took 39.8 minutes on a single NVIDIA A100 40GB GPU. The trained model
+was then queried for the single perturbation SP1. GEARS 0.1.2 applies the
+perturbation to 300 control cells drawn at random with replacement and returns
+the mean of their predicted expression over the 5,000 genes retained by the
+dataset. The prediction is the difference between that vector and the observed
+mean of all control cells, so it carries the sampling noise of the 300 cells
+drawn, which the mean training response does not. As a post hoc sensitivity
+analysis, the primary model was queried again from its checkpoint over all
+10,691 control cells, which removes that noise (Limitations).
+
+GEARS represents each perturbation through the graph of shared Gene Ontology
+annotations it downloads by default, in which every gene receives edges from the
+twenty genes whose annotations overlap its own most by Jaccard index, and a
+single graph layer combines their embeddings with the gene's own. As a post hoc analysis, we listed the twenty genes
+through which the model represents SP1 and checked which of them each split
+assigned to training (Discussion).
+
+The training was repeated five times, varying the random seed in the data
+split and in the numpy and torch generators, and evaluated each replicate against the same measured
+knockout. The robustness criterion was that every replicate reach a
+Pearson correlation above 0.25 and a
+top-100 enrichment significant at $p < 0.01$. Replicates were also compared with
+one another, pairwise and on the same two statistics, to separate reproducibility
+of the response from reproducibility of the gene ranking. The outcome is reported
+with the pilot 6 results.
+
+\subsection*{Measured knockout signature and alignment}
+
+The measured effect of SP1 knockout was computed from the per-perturbation
+pseudo-bulk means of the genome-wide screen after normalising each one for
+library size. Every profile, including each of the 585 profiles of
+non-targeting guides, was scaled so that its total equalled the median total of
+those 585, 11,735 UMIs per cell, and the effect is
+$\log_2(\tilde{x}_{\mathrm{SP1}} + 1) - \log_2(\tilde{x}_{\mathrm{NTC}} + 1)$,
+where $\tilde{x}_{\mathrm{NTC}}$ is the unweighted mean of the normalised control
+profiles. The normalisation matters here because cells carrying the SP1 guide
+have a library 10.7\% smaller than the controls, which on its own lowers the
+fold-change of a highly expressed gene by up to 0.16 and leaves a gene near the
+detection limit almost untouched. Without normalisation, a predictor built from
+baseline expression alone, the negative logarithm of the control mean, reached
+$r = 0.45$ against the measured signature, more than the perturbation-trained
+model, and with it $r = 0.11$. The normalised signature also agreed better with
+the pseudo-bulk the authors normalised themselves, at Pearson 0.932 against
+0.861. Every comparison against this knockout uses the normalised version. The unnormalised one is reported as a sensitivity analysis under Limitations.
+
+Predicted and measured vectors are then aligned, by Ensembl identifier for the
+perturbation model and by gene symbol for the observational method, which
+reports symbols, and all correlations are computed on the intersection. The
+alignment loses genes and we report how many. Of the 5,000 genes the
+perturbation model carries, 4,785 have a counterpart in the measured data and
+215 do not, a loss of 4.3\%. One symbol, TBCE, appears twice in the model output
+under two Ensembl identifiers, and both are kept. The observational method
+starts from a different gene set and aligns 3,003 genes, so the two methods
+share 2,391. The head-to-head comparison of overlap against the measured
+knockout is evaluated within each method's own universe, with the chance
+expectation computed from that universe, which is why the two are comparable
+despite differing in size. The comparison against curated collections in Table
+\ref{tab:canonical} is not computed that way. It follows the convention of the
+enrichment tools those collections are distributed with, taking a fixed universe
+of 20,000 genes for both methods, so its folds compare with each other but not
+with those of Table \ref{tab:headtohead}.
+
+A simulated knockout makes SP1 by construction the largest predicted change of
+the observational methods, and SP1 is also among the largest measured changes, so
+we report every correlation twice, with and without SP1. The value excluding SP1 is
+the one that carries information about the rest of the transcriptome, and it is
+the one we interpret.
+
+The unit pseudocount is not incidental either. A smaller one, such as $0.01$,
+inflates the fold-change of genes expressed at low level and widens the
+distribution threefold, and the added variance is concentrated in the genes
+measured least reliably. We report the
+sensitivity of our conclusions to both choices under Limitations.
+
+Pilot 4 is computed differently. Its comparator is the $\log_2$ fold-change that
+Scanpy reports with a Wilcoxon test on single cells normalised for library size,
+which carries a negligible pseudocount. The threshold of $-0.1$ therefore marks
+40.3\% of its 9,623 genes, against 7.1\% in the normalised Replogle measurement,
+so its regulon enrichments do not compare with those of the other pilots. Its
+correlations do not depend on the tail of that distribution: clipping the
+fold-change at $\pm 1$ leaves them at $-0.022$, $-0.006$ and $-0.022$.
+
+The rows of Table \ref{tab:pilots2345} scored against Replogle, which are pilots
+3 and 5, share a single instance of this computation with pilot 6, verified gene
+by gene as reported in Results. Pilot 4 falls outside that check, because its
+comparator comes from a different experiment and a different computation. Table \ref{tab:headtohead} rests on the
+verified comparator, as does every other comparison in this work made against
+the same measured knockout. Table \ref{tab:canonical} does not use it.
+
+A signature means something different in each of these two comparisons. That is
+deliberate. Against a measured knockout (Table
+\ref{tab:headtohead}) direction carries information, so the signature is the
+top-$K$ predicted downregulated genes, scored against the genes measured as most
+downregulated. Against curated collections (Table \ref{tab:canonical}) it does
+not, because those collections record that a factor regulates a gene without
+recording the sign, and SP1 both activates and represses, so the signature there
+is the inferred regulon for SCENIC+ and the 200 genes with the largest absolute
+predicted change for the perturbation model, neither filtered by direction.
+Restricting the latter to downregulated genes changes which genes enter but not
+the ordering between the methods, as Additional file 4 reports. As a post hoc
+reference, the mean training response enters Table \ref{tab:canonical} through
+its 200 genes of largest absolute value, chosen as for the perturbation model.
+
+\subsection*{Trivial reference and specificity}
+
+Two tests decide the interpretation of pilot 6. The trivial reference test compares the prediction with the mean training response. For
+every gene this reference averages, over the 734 conditions of the training
+split, the difference between the mean expression of each condition and that of
+the control, in the expression space of the model. It carries no information
+about SP1. The control is one of the 734 and contributes zero, which scales the
+reference by 733/734 and leaves every correlation unchanged. The statistic is
+the difference between the Pearson correlations of the two predictions with the
+measured knockout over the 4,784 aligned genes other than SP1, with a 95\%
+interval from 10,000 bootstrap resamples of genes. Alongside it we count how
+many of the 100 most downregulated measured genes each prediction places among
+its own 100 most downregulated, with ties broken by gene symbol. GEARS passes
+if the interval lies above zero and it recovers strictly more of those genes
+than the reference. Resampling genes ignores the dependence between them,
+so the interval is narrower than it should be, which favours the model. Table
+\ref{tab:headtohead} repeats that count for the reference at the four thresholds
+of the head-to-head, within the 4,785 genes of the GEARS universe. The test uses $K = 100$, and the other three thresholds are descriptive.
+
+The specificity test asks whether the prediction resembles the SP1 knockout more
+than other knockouts. It ranks the measured SP1 knockout among the perturbations
+of the genome-wide screen with a strong transcriptional phenotype by the
+criteria of its authors: at least 50 genes changed by the Anderson-Darling test,
+at least 25 cells, and a knockdown of at least 30\% or a target not detected.
+These criteria select 1,962 perturbations, against the 1,973 the authors
+report. Similarity is the Pearson correlation between the prediction and each
+measured profile, with the target of each perturbation removed from the gene
+set, computed directly and after partialling out the centroid of the strong
+perturbations other than SP1 and the one scored. It is passed if SP1
+ranks within the top 5\% on both.
+
+Both tests had to be passed by the primary run and by at least four of the
+five replicates, each against its own reference. Their three statistics, one
+for the trivial reference and two for specificity, enter the global family for
+multiple comparisons described below. Everything else reported against the trivial
+reference is a sensitivity analysis that does not decide the outcome, and the post hoc ones are marked as such where they are reported. The mean of all the perturbations of the genome-wide screen, an
+alternative reference that shares its experiment with the measured knockout,
+predicts that knockout at $r = 0.239$, above GEARS. Ranked among all 10,673
+perturbations of the screen instead of only the strong ones, SP1 is 1,253rd,
+outside the top 5\% there too.
+
+The other sensitivity analyses point the same way. SP1
+ranks 602nd of the strong perturbations against the unnormalised knockout and
+897th against the Z-normalised pseudo-bulk of the authors. After removing the trend
+with baseline expression, GEARS correlates with the knockout at $r = 0.142$ (95\% CI
+0.115 to 0.170) and pilot 5 at $r = -0.059$ ($-0.095$ to $-0.023$), and no observational negative turned positive. Against the expectation matched for baseline expression, the
+100 genes predicted by pilot 5 recover none of the measured ones, against 3.6
+expected, and those of GEARS 15, against 10.1.
+
+\subsection*{Statistical analysis}
+
+The negative results that take the form of a correlation against a measured
+knockout were assessed for sensitivity, so that absence of evidence is not read
+as evidence of absence. Pilots 1 and 2 are scored on other quantities and are
+not among them. We do not report observed power, which is a monotone function
+of the $p$ value and adds nothing to it \citep{GoodmanBerlin1994}. Both
+quantities given are independent of the observed effect: the smallest
+correlation each test could have resolved at 80\% power and $\alpha = 0.05$
+two-sided, a function of sample size alone through the Fisher $z$
+transformation, and the power of each test against a reference effect, the
+$r = 0.191$ obtained in pilot 6 by the perturbation-trained model. The smallest
+study, HepG2/C3A
+against Replogle in pilot 3 with $n = 387$, resolves any correlation above
+0.142, and the decisive test in pilot 5 any correlation above 0.051.
+Throughout, $n$ counts the observations entering the test, one fewer than the
+overlap given in Table \ref{tab:pilots2345} because SP1 is excluded. Power to
+detect the reference effect exceeds 0.96 in all seven negative tests.
+Additional file 2 gives the full figures and the reasoning behind the choice of
+reference.
+
+Pilots 3 and 4 each aggregate three cell lines, so we tested whether those
+lines behave consistently before reporting them as a range. Correlations were
+combined on the Fisher $z$ scale and heterogeneity assessed with Cochran's $Q$
+\citep{Cochran1954} and with $I^2$, the proportion of the variation across
+studies that exceeds what sampling alone would produce \citep{Higgins2002}.
+Both statistics were derived for estimates from independent experiments, but the
+lines within a pilot are not independent, since they are scored against a single
+measured knockout. We therefore read them as descriptive rather than
+inferential, and use them only to check that the ranges reported in Results do
+not average over lines that disagree. Pooled estimates are from a random-effects
+model on the same scale.
+
+Overlap between two gene sets of size $K$ within a shared universe was assessed
+with the one-sided hypergeometric test, and enrichment is reported as observed
+overlap divided by its expectation under that distribution. For the head-to-head
+we also report the smallest overlap that would have reached significance, which
+is 7 genes at $K = 100$ and 20 at $K = 200$ for observational inference, against
+the 1 and 3 genes it recovered. The universe for the
+head-to-head is the set of genes measured in the validation experiment and
+present in the prediction. For regulon enrichment the universe is the 8,246
+measured genes, with downregulation defined as a measured $\log_2$ fold-change
+below $-0.1$, a threshold that marks 7.1\% of them in the normalised measurement
+and 23.8\% in the unnormalised one.
+
+Correlations are Pearson and Spearman as indicated, reported with 95\%
+confidence intervals obtained through the Fisher $z$ transformation.
+Enrichments are reported with 95\% intervals from the Poisson approximation to
+the observed overlap. Differential expression in the Nadig experiment and under Plicamycin
+used the Wilcoxon rank-sum test with Benjamini-Hochberg control at a false
+discovery rate of 0.1.
+
+The tests of pilots 1 and 3 to 6, of the head-to-head and of the curated collections
+belong to a single family for the
+purpose of multiple comparison control, and the Benjamini-Hochberg procedure
+\citep{BenjaminiHochberg1995} was applied globally at a false discovery rate of
+0.05 rather than within each pilot. Outside it stay the scoring of pilots 1 and 2
+against their criteria, the comparison of the drug with the knockout,
+which has its own rule below, and the sensitivity and post hoc analyses. The tests are not mutually independent, since
+several are scored against the same measured knockout, but the dependence is
+positive, and under positive dependence the same step-up procedure retains
+control of the false discovery rate \citep{BenjaminiYekutieli2001}. The family
+takes one primary statistic per comparison, the Pearson correlation. Additional
+file 3 justifies that choice, reports the correction under a wider family that
+counts every statistic separately, and gives the outcome for every test.
+
+Every positive claim in that family survives the correction except two, the
+enrichment of GEARS against TRANSFAC/JASPAR and its overlap at $K = 50$, neither
+of which is significant before correction either. Both tests of pilot 6 enter the family through three statistics, and none is
+significant.
+
+For pilot 1, Plicamycin had to rank in the top 10\% of drugs by specificity against
+the non-SP1 drug pool, the overlap between the 100 most downregulated predicted
+genes and the 30 most downregulated measured genes had to reach 30\% at a
+hypergeometric $p$ below 0.01, and at least three of the five top predicted
+targets had to change in the same direction under Plicamycin at an absolute
+$\log_2$ fold-change above 0.1 and FDR below 0.1. A result was counted as
+positive only if all three were met.
+
+Plicamycin is compared with the prediction and the measured knockout over the
+4,573 genes present in all three, choosing each top-$k$ inside that universe. The drug is taken to reproduce part
+of the knockout if their overlap reaches a hypergeometric $p < 0.01$ at
+$k = 100$ and $p < 0.05$ at $k = 200$, with drug genes filtered at an adjusted
+$p < 0.1$, and $p < 0.05$ at $k = 200$ without that filter. A null that
+preserves the distribution of baseline expression is reported alongside. The drug signature comes from A549 and the knockout from K562, so the comparison crosses
+cell lines as well as modalities.
+
+Every figure quoted in the text is regenerated from the primary result files by
+a script that writes them to a single machine-readable record, and a second
+script checks each figure in the manuscript against that record and fails if any
+disagrees.
+
+\subsection*{Use of generative artificial intelligence}
+
+The author used Claude Opus 4 and 5 models (Anthropic), through Claude Code in
+Visual Studio Code and in the Claude desktop application, between April and
+December 2026, to assist with writing, refactoring and running the analysis
+code, with an internal audit of the numerical consistency of the manuscript, and
+with drafting and copy-editing parts of the text. The study was conceived,
+designed and directed by the author, who made every methodological and editorial
+decision and interpreted all results, and every number, table and figure
+reported here is produced by the scripts of the accompanying repository. The
+author reviewed and edited all content and takes full responsibility for it.
+
+\subsection*{Computing environment}
+
+All inference and training ran on the FinisTerrae III supercomputer at CESGA.
+The SCENIC+ runs reported here correspond to scheduler jobs 6576400 (A549),
+6618585 (PANC-1 and HepG2/C3A) and 6699526 (K562, 3 hours 5 minutes, 27 GB peak
+memory), and the GEARS run to job 6696189 on one A100 GPU.
+
+\section*{Additional files}
+
+\noindent\textbf{Additional file 1: success criteria of pilot 1.} The three criteria, the
+comparison pool and how each outcome is read.\\
+\textbf{Additional file 2: sensitivity of the negative tests.} The smallest
+effect each negative correlation test could resolve and its power against the
+reference effect, and the sensitivity of pilot 5 to the number of estimators
+in the simulation (Figure S1, Tables S1 to S3).\\
+\textbf{Additional file 3: global multiple comparison control.} The family of
+tests, the two correction policies and the outcome test by test (Table S4).\\
+\textbf{Additional file 4: direction of the predicted signature.} The
+head-to-head against the curated collections with the perturbation signature
+restricted to downregulated genes (Table S5).
+
+\section*{Declarations}\label{s:declarations}
+
+\subsection*{Ethics approval and consent to participate}
+Not applicable.
+
+\subsection*{Consent for publication}
+Not applicable.
+
+\subsection*{Availability of data and materials}
+
+All analysis code, configuration, per-job logs and the derived result tables are
+available, the code under the MIT licence and the results, figures and
+documentation under CC BY 4.0. The current version is at
+\url{https://github.com/MALL-Lab/GRN-limits_paper}, and the exact version
+underlying this manuscript is archived at Zenodo (release v1.0.0,
+\url{https://doi.org/10.5281/zenodo.24715329}). The
+primary datasets are public and are cited in the Data section. The three
+computing environments used on the cluster are pinned in the repository as exact
+package listings: SCENIC+ under Python 3.11.8, CellOracle 0.20.0 under Python
+3.10.20, and GEARS under Python 3.10.20 with PyTorch 2.1.2 and CUDA 12.1.
+A fourth listing pins the environment that regenerates the manuscript itself,
+which needs only Python 3.12 and five standard scientific packages.
+
+We distinguish two levels of reproducibility, because they are not the same and
+conflating them would overstate what a reader can check. Every number, table and
+figure in this manuscript regenerates from the derived result files in the
+repository with a single command on an ordinary machine. That command ends by
+running a verification script, which confirms that every value quoted in the
+text matches the underlying record, including the values printed inside the
+figures. That covers all of the reported statistics.
+
+The upstream steps do not run from a clean machine. Network inference and model
+training operate on single-cell matrices of several hundred gigabytes that we do
+not redistribute, and they were executed on a specific high-performance
+computing environment with GPU nodes. Reproducing those steps requires
+downloading the public datasets from their original repositories and adapting
+the job scripts to the target system. The scripts, their exact parameters and
+the scheduler logs of every run are included so that this is a matter of compute
+access rather than guesswork.
+
+\subsection*{Competing interests}
+The author declares no competing interests.
+
+\subsection*{Funding}
+
+Grant PID2024-162441OA-I00 funded by MICIU/AEI/10.13039/501100011033 and by
+``ERDF/EU''. This work was also supported by RePo-SUDOE, project reference
+S1/1.1/P0033, co-financed by the Interreg Sudoe Programme through the European
+Regional Development Fund (ERDF). Neither funder had any role in the design of
+the study, in the collection, analysis or interpretation of the data, or in the
+writing of the manuscript.
+
+\subsection*{Authors' contributions}
+
+CFL: conceptualization, methodology, software, data curation, formal
+analysis, validation, visualization, funding acquisition, writing (original
+draft) and writing (review and editing). The author read and approved the
+final manuscript.
+
+\subsection*{Acknowledgements}
+
+This research project was made possible through the access granted by the
+Galician Supercomputing Center (CESGA) to its supercomputing infrastructure.
+
+\section*{References}\label{s:references}
+
+% The style is set by theme/bioRxiv.cls with \bibliographystyle{bxv_abbrvnat}.
+% Declaring it again here makes bibtex stop with "Illegal, another \bibstyle
+% command", so only \bibliography goes here. build_paper.sh copies the .bst to
+% this directory, because bibtex does not look for it inside theme/.
+\bibliography{references}

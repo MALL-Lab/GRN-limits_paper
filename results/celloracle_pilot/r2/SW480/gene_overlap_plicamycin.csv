@@ -1,0 +1,2 @@
+comparator,overlap,expected,enrichment,p_value,universe_size,set_real_size,set_co_size,fraction_recovered,criterion_2_met,overlap_genes
+Plicamycin,1,0.7311399135925557,1.3677272727272727,0.5258431461581462,3009,22,100,0.045454545454545456,False,ITPR2

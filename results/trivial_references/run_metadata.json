@@ -1,0 +1,213 @@
+{
+  "script": "13_trivial_references_and_specificity.py",
+  "smoke": false,
+  "slurm_job_id": "11142722",
+  "slurm_partition": "short",
+  "python": "3.10.20",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "anndata": "0.11.4",
+    "scanpy": "1.11.5",
+    "h5py": "3.16.0"
+  },
+  "start_utc": "2026-10-30T21:52:12.889124+00:00",
+  "end_utc": "2026-10-30T21:54:51.913634+00:00",
+  "large_inputs": {
+    "$STORE2/crispr-validation/replogle_k562_gwps/K562_gwps_raw_bulk_01.h5ad": {
+      "bytes": 374587922,
+      "md5": "4570b53c9d62ff6df281e622f0350060"
+    },
+    "$STORE2/crispr-validation/replogle_k562_gwps/K562_gwps_normalized_bulk_01.h5ad": {
+      "bytes": 374587922,
+      "md5": "a3dfaa94ea8724217f5ecb1e14a5f0c8"
+    },
+    "$STORE2/grn_limits/inputs/gears-data/replogle_k562_essential/perturb_processed.h5ad": {
+      "bytes": 2898717719,
+      "md5": "9b3daf64504ca8cc97af9a8d394b3ca6"
+    },
+    "$STORE2/crispr-validation/nadig_jurkat_hepg2/GSE264667_hepg2_raw_singlecell_01.h5ad": {
+      "bytes": 5614460941,
+      "md5": "dfc676e4186b8c8c173ff14e1194cc8a"
+    }
+  },
+  "small_inputs_sha256_lf": {
+    "$STORE2/grn_limits/inputs/gears_pilot/gears_vs_gwps_aligned_v2.csv": "9f352e5c31a886679c306c9654d3c18f5f70ee3c9ce1886aa4354c239caf569e",
+    "$STORE2/grn_limits/inputs/repo/scenicplus_vs_gwps_aligned.csv": "34fb8e20ef9b1b60ed938fa56af761075e4c8f6831358cc0bf87f26fbe5682fd",
+    "$STORE2/grn_limits/inputs/gears_pilot/sp1_ko_signature_gears.csv": "50adc8e5cfba0319cd93095efba4ba1910113f0ea93c68a82bd8ed1f5872e0ce",
+    "$STORE2/grn_limits/inputs/gears_multiseed/seed_1/sp1_ko_signature_gears.csv": "213ff0976ed564684f5c00efa0c52bf72d3a876933eeac99d28290ef95c7c79a",
+    "$STORE2/grn_limits/inputs/gears_multiseed/seed_2/sp1_ko_signature_gears.csv": "d109ef20c68038815f8871ee27732c4381c2aa8dcd182dfb0252b91730509dea",
+    "$STORE2/grn_limits/inputs/gears_multiseed/seed_3/sp1_ko_signature_gears.csv": "894be55ac63ce9a6be6d172485a9529b94b9acf860508ed2148256e2a05ce4d2",
+    "$STORE2/grn_limits/inputs/gears_multiseed/seed_4/sp1_ko_signature_gears.csv": "9e51dd08211b27a2e4a465baf128fe9f52276a15c64f615c90de804d08cdf63d",
+    "$STORE2/grn_limits/inputs/gears_multiseed/seed_5/sp1_ko_signature_gears.csv": "de251e0540868919312102bed7a15bb1fded6c6f3c0810f46eacb8208064ef10",
+    "$STORE2/grn_limits/inputs/gears-data/replogle_k562_essential/splits/replogle_k562_essential_simulation_20260422_0.75.pkl": "b316c3fd28de392c34961a3017c1baedc1cbcfea2d7ce77868294e71718baa16",
+    "$STORE2/grn_limits/inputs/gears-data/replogle_k562_essential/splits/replogle_k562_essential_simulation_1_0.75.pkl": "d05a0fe13bf24a4892a54ed8840d67c0a8322456e8a7ba50625b3ab0dd6f464c",
+    "$STORE2/grn_limits/inputs/gears-data/replogle_k562_essential/splits/replogle_k562_essential_simulation_2_0.75.pkl": "8d45cbae013986bc3e608440d36d87f1fd79b5316e7426053bf535e983775fef",
+    "$STORE2/grn_limits/inputs/gears-data/replogle_k562_essential/splits/replogle_k562_essential_simulation_3_0.75.pkl": "a361a42e21143d4bad0a1162eac6653eee7834723b74d3cb87efe21c0b6a90a5",
+    "$STORE2/grn_limits/inputs/gears-data/replogle_k562_essential/splits/replogle_k562_essential_simulation_4_0.75.pkl": "62b996008e0cd911f0f2f603ac5f5c7176834169b6b18574c14a2108e8b3e22f",
+    "$STORE2/grn_limits/inputs/gears-data/replogle_k562_essential/splits/replogle_k562_essential_simulation_5_0.75.pkl": "259497d1e6e816a6803b6a6dcaa6b303551a81e0f3c8ddca73a81c93aa621835"
+  },
+  "parameters": {
+    "pseudocount": 1.0,
+    "strong_ad_min": 50,
+    "strong_cells_min": 25,
+    "strong_fold_max": 0.7,
+    "n_perturbations_table": 10673
+  },
+  "controls": {
+    "rows": {
+      "ok": true,
+      "value": 11258
+    },
+    "genes": {
+      "ok": true,
+      "value": 8248
+    },
+    "NTC rows": {
+      "ok": true,
+      "value": 585
+    },
+    "one SP1 row": {
+      "ok": true,
+      "value": [
+        "8306_SP1_P1P2_ENSG00000185591"
+      ]
+    },
+    "pearson_umi_row_sum_unfiltered": {
+      "ok": true,
+      "value": 0.9621036948201128
+    },
+    "raw scale: CV of the row sum > 0.01": {
+      "ok": true,
+      "value": 0.06500246421203881
+    },
+    "KO_pub reproduces the real_log of GEARS (4,785 genes)": {
+      "ok": true,
+      "value": 3.363494882613338e-08
+    },
+    "KO_pub reproduces the real_log of SCENIC+ (3,003 genes)": {
+      "ok": true,
+      "value": 3.363494882613338e-08
+    },
+    "l_ref": {
+      "ok": true,
+      "value": 11734.927214570343
+    },
+    "library_sp1_over_ref": {
+      "ok": true,
+      "value": 0.892573738187439
+    },
+    "strong set": {
+      "ok": true,
+      "value": 1962
+    },
+    "SP1 in the strong set": {
+      "ok": true,
+      "value": true
+    },
+    "normalised bulk with the same rows and genes": {
+      "ok": true,
+      "value": {
+        "rows": true,
+        "genes": true
+      }
+    },
+    "nonfinite_z_set_to_zero": {
+      "ok": true,
+      "value": 6881
+    },
+    "ctrl_mean reproduced (published)": {
+      "ok": true,
+      "value": 2.0648193377326152e-07
+    },
+    "training conditions (published)": {
+      "ok": true,
+      "value": 734
+    },
+    "ctrl_mean reproduced (seed_1)": {
+      "ok": true,
+      "value": 2.0648193377326152e-07
+    },
+    "training conditions (seed_1)": {
+      "ok": true,
+      "value": 734
+    },
+    "ctrl_mean reproduced (seed_2)": {
+      "ok": true,
+      "value": 2.0648193377326152e-07
+    },
+    "training conditions (seed_2)": {
+      "ok": true,
+      "value": 734
+    },
+    "ctrl_mean reproduced (seed_3)": {
+      "ok": true,
+      "value": 2.0648193377326152e-07
+    },
+    "training conditions (seed_3)": {
+      "ok": true,
+      "value": 734
+    },
+    "ctrl_mean reproduced (seed_4)": {
+      "ok": true,
+      "value": 2.0648193377326152e-07
+    },
+    "training conditions (seed_4)": {
+      "ok": true,
+      "value": 734
+    },
+    "ctrl_mean reproduced (seed_5)": {
+      "ok": true,
+      "value": 2.0648193377326152e-07
+    },
+    "training conditions (seed_5)": {
+      "ok": true,
+      "value": 734
+    },
+    "GEARS genes in GWPS by Ensembl": {
+      "ok": true,
+      "value": 4785
+    },
+    "external_validation_pearson_with_z_sp1": {
+      "ok": true,
+      "value": {
+        "norm": {
+          "all_genes": 0.9318127360232408,
+          "gears_universe": 0.9317680924655635
+        },
+        "pub": {
+          "all_genes": 0.8613661861701365,
+          "gears_universe": 0.879008708865308
+        }
+      }
+    },
+    "ntc_cells_hepg2": {
+      "ok": true,
+      "value": 4976
+    }
+  },
+  "vectors": [
+    "gears_published",
+    "gears_seed_1",
+    "gears_seed_2",
+    "gears_seed_3",
+    "gears_seed_4",
+    "gears_seed_5",
+    "mbtrain_published",
+    "mbtrain_seed_1",
+    "mbtrain_seed_2",
+    "mbtrain_seed_3",
+    "mbtrain_seed_4",
+    "mbtrain_seed_5",
+    "eb",
+    "scenicplus"
+  ],
+  "outputs_sha256": {
+    "gears_space_per_gene.csv": "847e4d4c346ded6c33734a5ee50931ca3d5515fc0006cf9d5e1ad5c4451397e3",
+    "hepg2_per_gene.csv": "2911c93c7c4697167528da0f47abd0891c44715b7d79e09f4911ac0035212d6b",
+    "k562_per_gene.csv": "4508b2af3a3ce8d3eb6965e61c8a8c22b7cc7db5f95fac4d370ae4417ffe9519",
+    "specificity_per_perturbation.csv.gz": "fae90ca378f3f4e311c7e22e348ac0deaef61a6847ad732bcba76959e49e1806",
+    "training_conditions.csv": "b186f98a9234b33b583b18bf9fe70d908713fccdff346240fd6c93288f182381"
+  }
+}

@@ -1,0 +1,701 @@
+cell_line_id,cell_name,organ,tf,best_drug,n_cells,pattern,viable
+CVCL_0023,A549,Lung,SP1,Plicamycin,6564,plicamycin,True
+CVCL_0023,A549,Lung,TP53,,0,,False
+CVCL_0023,A549,Lung,MYC,APTO-253,6147,apto-253,True
+CVCL_0023,A549,Lung,E2F1,Ribociclib,6615,ribociclib,True
+CVCL_0023,A549,Lung,CTNNB1,,0,,False
+CVCL_0023,A549,Lung,HIF1A,Topotecan (hydrochloride),11607,topotecan,True
+CVCL_0023,A549,Lung,STAT3,,0,,False
+CVCL_0023,A549,Lung,NFKB,Bortezomib,3723,bortezomib,True
+CVCL_0023,A549,Lung,ESR1,Fulvestrant,7574,fulvestrant,True
+CVCL_0023,A549,Lung,AR,Bicalutamide,7554,bicalutamide,True
+CVCL_0023,A549,Lung,HDAC,Tucidinostat,8752,tucidinostat,True
+CVCL_0023,A549,Lung,BRD4,,0,,False
+CVCL_0023,A549,Lung,KLF5,ML264,6290,ml264,True
+CVCL_0023,A549,Lung,FOXM1,,0,,False
+CVCL_0028,AN3 CA,Uterus,SP1,Plicamycin,1354,plicamycin,True
+CVCL_0028,AN3 CA,Uterus,TP53,,0,,False
+CVCL_0028,AN3 CA,Uterus,MYC,APTO-253,1754,apto-253,True
+CVCL_0028,AN3 CA,Uterus,E2F1,Abemaciclib,1566,abemaciclib,True
+CVCL_0028,AN3 CA,Uterus,CTNNB1,,0,,False
+CVCL_0028,AN3 CA,Uterus,HIF1A,Topotecan (hydrochloride),2483,topotecan,True
+CVCL_0028,AN3 CA,Uterus,STAT3,,0,,False
+CVCL_0028,AN3 CA,Uterus,NFKB,Bortezomib,497,bortezomib,True
+CVCL_0028,AN3 CA,Uterus,ESR1,Fulvestrant,1608,fulvestrant,True
+CVCL_0028,AN3 CA,Uterus,AR,Bicalutamide,2113,bicalutamide,True
+CVCL_0028,AN3 CA,Uterus,HDAC,Tucidinostat,2249,tucidinostat,True
+CVCL_0028,AN3 CA,Uterus,BRD4,,0,,False
+CVCL_0028,AN3 CA,Uterus,KLF5,ML264,1033,ml264,True
+CVCL_0028,AN3 CA,Uterus,FOXM1,,0,,False
+CVCL_0069,SK-MEL-2,Skin,SP1,Plicamycin,5118,plicamycin,True
+CVCL_0069,SK-MEL-2,Skin,TP53,,0,,False
+CVCL_0069,SK-MEL-2,Skin,MYC,APTO-253,3447,apto-253,True
+CVCL_0069,SK-MEL-2,Skin,E2F1,Ribociclib,5049,ribociclib,True
+CVCL_0069,SK-MEL-2,Skin,CTNNB1,,0,,False
+CVCL_0069,SK-MEL-2,Skin,HIF1A,Topotecan (hydrochloride),8619,topotecan,True
+CVCL_0069,SK-MEL-2,Skin,STAT3,,0,,False
+CVCL_0069,SK-MEL-2,Skin,NFKB,Bortezomib,1132,bortezomib,True
+CVCL_0069,SK-MEL-2,Skin,ESR1,Fulvestrant,4885,fulvestrant,True
+CVCL_0069,SK-MEL-2,Skin,AR,Bicalutamide,5244,bicalutamide,True
+CVCL_0069,SK-MEL-2,Skin,HDAC,Tucidinostat,3882,tucidinostat,True
+CVCL_0069,SK-MEL-2,Skin,BRD4,,0,,False
+CVCL_0069,SK-MEL-2,Skin,KLF5,ML264,2658,ml264,True
+CVCL_0069,SK-MEL-2,Skin,FOXM1,,0,,False
+CVCL_0099,SNU-1,Esophagus/Stomach,SP1,Plicamycin,4701,plicamycin,True
+CVCL_0099,SNU-1,Esophagus/Stomach,TP53,,0,,False
+CVCL_0099,SNU-1,Esophagus/Stomach,MYC,APTO-253,1899,apto-253,True
+CVCL_0099,SNU-1,Esophagus/Stomach,E2F1,Ribociclib,4001,ribociclib,True
+CVCL_0099,SNU-1,Esophagus/Stomach,CTNNB1,,0,,False
+CVCL_0099,SNU-1,Esophagus/Stomach,HIF1A,Topotecan (hydrochloride),7307,topotecan,True
+CVCL_0099,SNU-1,Esophagus/Stomach,STAT3,,0,,False
+CVCL_0099,SNU-1,Esophagus/Stomach,NFKB,Bortezomib,1205,bortezomib,True
+CVCL_0099,SNU-1,Esophagus/Stomach,ESR1,Fulvestrant,4754,fulvestrant,True
+CVCL_0099,SNU-1,Esophagus/Stomach,AR,Bicalutamide,6117,bicalutamide,True
+CVCL_0099,SNU-1,Esophagus/Stomach,HDAC,Panobinostat,5052,panobinostat,True
+CVCL_0099,SNU-1,Esophagus/Stomach,BRD4,,0,,False
+CVCL_0099,SNU-1,Esophagus/Stomach,KLF5,ML264,1775,ml264,True
+CVCL_0099,SNU-1,Esophagus/Stomach,FOXM1,,0,,False
+CVCL_0131,A-172,CNS/Brain,SP1,Plicamycin,5294,plicamycin,True
+CVCL_0131,A-172,CNS/Brain,TP53,,0,,False
+CVCL_0131,A-172,CNS/Brain,MYC,APTO-253,6275,apto-253,True
+CVCL_0131,A-172,CNS/Brain,E2F1,Ribociclib,5553,ribociclib,True
+CVCL_0131,A-172,CNS/Brain,CTNNB1,,0,,False
+CVCL_0131,A-172,CNS/Brain,HIF1A,Topotecan (hydrochloride),8990,topotecan,True
+CVCL_0131,A-172,CNS/Brain,STAT3,,0,,False
+CVCL_0131,A-172,CNS/Brain,NFKB,Bortezomib,3425,bortezomib,True
+CVCL_0131,A-172,CNS/Brain,ESR1,Fulvestrant,5800,fulvestrant,True
+CVCL_0131,A-172,CNS/Brain,AR,Bicalutamide,6167,bicalutamide,True
+CVCL_0131,A-172,CNS/Brain,HDAC,Tucidinostat,8437,tucidinostat,True
+CVCL_0131,A-172,CNS/Brain,BRD4,,0,,False
+CVCL_0131,A-172,CNS/Brain,KLF5,ML264,5638,ml264,True
+CVCL_0131,A-172,CNS/Brain,FOXM1,,0,,False
+CVCL_0152,AsPC-1,Pancreas,SP1,Plicamycin,4982,plicamycin,True
+CVCL_0152,AsPC-1,Pancreas,TP53,,0,,False
+CVCL_0152,AsPC-1,Pancreas,MYC,APTO-253,6181,apto-253,True
+CVCL_0152,AsPC-1,Pancreas,E2F1,Abemaciclib,5785,abemaciclib,True
+CVCL_0152,AsPC-1,Pancreas,CTNNB1,,0,,False
+CVCL_0152,AsPC-1,Pancreas,HIF1A,Topotecan (hydrochloride),8943,topotecan,True
+CVCL_0152,AsPC-1,Pancreas,STAT3,,0,,False
+CVCL_0152,AsPC-1,Pancreas,NFKB,Bortezomib,5011,bortezomib,True
+CVCL_0152,AsPC-1,Pancreas,ESR1,Fulvestrant,5626,fulvestrant,True
+CVCL_0152,AsPC-1,Pancreas,AR,Bicalutamide,5325,bicalutamide,True
+CVCL_0152,AsPC-1,Pancreas,HDAC,Tucidinostat,8785,tucidinostat,True
+CVCL_0152,AsPC-1,Pancreas,BRD4,,0,,False
+CVCL_0152,AsPC-1,Pancreas,KLF5,ML264,6689,ml264,True
+CVCL_0152,AsPC-1,Pancreas,FOXM1,,0,,False
+CVCL_0179,BT-474,Breast,SP1,Plicamycin,3094,plicamycin,True
+CVCL_0179,BT-474,Breast,TP53,,0,,False
+CVCL_0179,BT-474,Breast,MYC,APTO-253,3437,apto-253,True
+CVCL_0179,BT-474,Breast,E2F1,Ribociclib,3141,ribociclib,True
+CVCL_0179,BT-474,Breast,CTNNB1,,0,,False
+CVCL_0179,BT-474,Breast,HIF1A,Topotecan (hydrochloride),5835,topotecan,True
+CVCL_0179,BT-474,Breast,STAT3,,0,,False
+CVCL_0179,BT-474,Breast,NFKB,Bortezomib,2257,bortezomib,True
+CVCL_0179,BT-474,Breast,ESR1,Fulvestrant,2971,fulvestrant,True
+CVCL_0179,BT-474,Breast,AR,Bicalutamide,3284,bicalutamide,True
+CVCL_0179,BT-474,Breast,HDAC,Tucidinostat,4250,tucidinostat,True
+CVCL_0179,BT-474,Breast,BRD4,,0,,False
+CVCL_0179,BT-474,Breast,KLF5,ML264,2731,ml264,True
+CVCL_0179,BT-474,Breast,FOXM1,,0,,False
+CVCL_0218,COLO 205,Bowel,SP1,Plicamycin,3862,plicamycin,True
+CVCL_0218,COLO 205,Bowel,TP53,,0,,False
+CVCL_0218,COLO 205,Bowel,MYC,APTO-253,3893,apto-253,True
+CVCL_0218,COLO 205,Bowel,E2F1,Ribociclib,3880,ribociclib,True
+CVCL_0218,COLO 205,Bowel,CTNNB1,,0,,False
+CVCL_0218,COLO 205,Bowel,HIF1A,Topotecan (hydrochloride),7143,topotecan,True
+CVCL_0218,COLO 205,Bowel,STAT3,,0,,False
+CVCL_0218,COLO 205,Bowel,NFKB,Bortezomib,2968,bortezomib,True
+CVCL_0218,COLO 205,Bowel,ESR1,Fulvestrant,4551,fulvestrant,True
+CVCL_0218,COLO 205,Bowel,AR,Bicalutamide,4234,bicalutamide,True
+CVCL_0218,COLO 205,Bowel,HDAC,Tucidinostat,3756,tucidinostat,True
+CVCL_0218,COLO 205,Bowel,BRD4,,0,,False
+CVCL_0218,COLO 205,Bowel,KLF5,ML264,3935,ml264,True
+CVCL_0218,COLO 205,Bowel,FOXM1,,0,,False
+CVCL_0292,HCT15,Bowel,SP1,Plicamycin,4768,plicamycin,True
+CVCL_0292,HCT15,Bowel,TP53,,0,,False
+CVCL_0292,HCT15,Bowel,MYC,APTO-253,3315,apto-253,True
+CVCL_0292,HCT15,Bowel,E2F1,Ribociclib,4742,ribociclib,True
+CVCL_0292,HCT15,Bowel,CTNNB1,,0,,False
+CVCL_0292,HCT15,Bowel,HIF1A,Topotecan (hydrochloride),8602,topotecan,True
+CVCL_0292,HCT15,Bowel,STAT3,,0,,False
+CVCL_0292,HCT15,Bowel,NFKB,Bortezomib,2574,bortezomib,True
+CVCL_0292,HCT15,Bowel,ESR1,Fulvestrant,4863,fulvestrant,True
+CVCL_0292,HCT15,Bowel,AR,Bicalutamide,5315,bicalutamide,True
+CVCL_0292,HCT15,Bowel,HDAC,Panobinostat,5746,panobinostat,True
+CVCL_0292,HCT15,Bowel,BRD4,,0,,False
+CVCL_0292,HCT15,Bowel,KLF5,ML264,2839,ml264,True
+CVCL_0292,HCT15,Bowel,FOXM1,,0,,False
+CVCL_0293,HEC-1-A,Uterus,SP1,Plicamycin,5662,plicamycin,True
+CVCL_0293,HEC-1-A,Uterus,TP53,,0,,False
+CVCL_0293,HEC-1-A,Uterus,MYC,APTO-253,7216,apto-253,True
+CVCL_0293,HEC-1-A,Uterus,E2F1,Abemaciclib,7150,abemaciclib,True
+CVCL_0293,HEC-1-A,Uterus,CTNNB1,,0,,False
+CVCL_0293,HEC-1-A,Uterus,HIF1A,Topotecan (hydrochloride),10102,topotecan,True
+CVCL_0293,HEC-1-A,Uterus,STAT3,,0,,False
+CVCL_0293,HEC-1-A,Uterus,NFKB,Bortezomib,5172,bortezomib,True
+CVCL_0293,HEC-1-A,Uterus,ESR1,Fulvestrant,7096,fulvestrant,True
+CVCL_0293,HEC-1-A,Uterus,AR,Abiraterone acetate,5891,abiraterone,True
+CVCL_0293,HEC-1-A,Uterus,HDAC,Tucidinostat,9023,tucidinostat,True
+CVCL_0293,HEC-1-A,Uterus,BRD4,,0,,False
+CVCL_0293,HEC-1-A,Uterus,KLF5,ML264,7699,ml264,True
+CVCL_0293,HEC-1-A,Uterus,FOXM1,,0,,False
+CVCL_0320,HT-29,Bowel,SP1,Plicamycin,5491,plicamycin,True
+CVCL_0320,HT-29,Bowel,TP53,,0,,False
+CVCL_0320,HT-29,Bowel,MYC,APTO-253,5427,apto-253,True
+CVCL_0320,HT-29,Bowel,E2F1,Ribociclib,5453,ribociclib,True
+CVCL_0320,HT-29,Bowel,CTNNB1,,0,,False
+CVCL_0320,HT-29,Bowel,HIF1A,Topotecan (hydrochloride),10039,topotecan,True
+CVCL_0320,HT-29,Bowel,STAT3,,0,,False
+CVCL_0320,HT-29,Bowel,NFKB,Bortezomib,3485,bortezomib,True
+CVCL_0320,HT-29,Bowel,ESR1,Fulvestrant,6211,fulvestrant,True
+CVCL_0320,HT-29,Bowel,AR,Darolutamide,6150,darolutamide,True
+CVCL_0320,HT-29,Bowel,HDAC,Tucidinostat,6536,tucidinostat,True
+CVCL_0320,HT-29,Bowel,BRD4,,0,,False
+CVCL_0320,HT-29,Bowel,KLF5,ML264,5678,ml264,True
+CVCL_0320,HT-29,Bowel,FOXM1,,0,,False
+CVCL_0332,HS-578T,Breast,SP1,Plicamycin,4911,plicamycin,True
+CVCL_0332,HS-578T,Breast,TP53,,0,,False
+CVCL_0332,HS-578T,Breast,MYC,APTO-253,3411,apto-253,True
+CVCL_0332,HS-578T,Breast,E2F1,Ribociclib,5393,ribociclib,True
+CVCL_0332,HS-578T,Breast,CTNNB1,,0,,False
+CVCL_0332,HS-578T,Breast,HIF1A,Topotecan (hydrochloride),8419,topotecan,True
+CVCL_0332,HS-578T,Breast,STAT3,,0,,False
+CVCL_0332,HS-578T,Breast,NFKB,Bortezomib,1571,bortezomib,True
+CVCL_0332,HS-578T,Breast,ESR1,Fulvestrant,6617,fulvestrant,True
+CVCL_0332,HS-578T,Breast,AR,Darolutamide,6750,darolutamide,True
+CVCL_0332,HS-578T,Breast,HDAC,Tucidinostat,4586,tucidinostat,True
+CVCL_0332,HS-578T,Breast,BRD4,,0,,False
+CVCL_0332,HS-578T,Breast,KLF5,ML264,3286,ml264,True
+CVCL_0332,HS-578T,Breast,FOXM1,,0,,False
+CVCL_0334,Hs 766T,Pancreas,SP1,Plicamycin,9750,plicamycin,True
+CVCL_0334,Hs 766T,Pancreas,TP53,,0,,False
+CVCL_0334,Hs 766T,Pancreas,MYC,APTO-253,2480,apto-253,True
+CVCL_0334,Hs 766T,Pancreas,E2F1,Ribociclib,10911,ribociclib,True
+CVCL_0334,Hs 766T,Pancreas,CTNNB1,,0,,False
+CVCL_0334,Hs 766T,Pancreas,HIF1A,Topotecan (hydrochloride),16900,topotecan,True
+CVCL_0334,Hs 766T,Pancreas,STAT3,,0,,False
+CVCL_0334,Hs 766T,Pancreas,NFKB,Bortezomib,1634,bortezomib,True
+CVCL_0334,Hs 766T,Pancreas,ESR1,Fulvestrant,12944,fulvestrant,True
+CVCL_0334,Hs 766T,Pancreas,AR,Bicalutamide,12606,bicalutamide,True
+CVCL_0334,Hs 766T,Pancreas,HDAC,Panobinostat,10960,panobinostat,True
+CVCL_0334,Hs 766T,Pancreas,BRD4,,0,,False
+CVCL_0334,Hs 766T,Pancreas,KLF5,ML264,2465,ml264,True
+CVCL_0334,Hs 766T,Pancreas,FOXM1,,0,,False
+CVCL_0359,J82,Bladder/Urinary Tract,SP1,Plicamycin,5887,plicamycin,True
+CVCL_0359,J82,Bladder/Urinary Tract,TP53,,0,,False
+CVCL_0359,J82,Bladder/Urinary Tract,MYC,APTO-253,5286,apto-253,True
+CVCL_0359,J82,Bladder/Urinary Tract,E2F1,Ribociclib,6969,ribociclib,True
+CVCL_0359,J82,Bladder/Urinary Tract,CTNNB1,,0,,False
+CVCL_0359,J82,Bladder/Urinary Tract,HIF1A,Topotecan (hydrochloride),10033,topotecan,True
+CVCL_0359,J82,Bladder/Urinary Tract,STAT3,,0,,False
+CVCL_0359,J82,Bladder/Urinary Tract,NFKB,Bortezomib,2311,bortezomib,True
+CVCL_0359,J82,Bladder/Urinary Tract,ESR1,Fulvestrant,7353,fulvestrant,True
+CVCL_0359,J82,Bladder/Urinary Tract,AR,Bicalutamide,7616,bicalutamide,True
+CVCL_0359,J82,Bladder/Urinary Tract,HDAC,Tucidinostat,8261,tucidinostat,True
+CVCL_0359,J82,Bladder/Urinary Tract,BRD4,,0,,False
+CVCL_0359,J82,Bladder/Urinary Tract,KLF5,ML264,4001,ml264,True
+CVCL_0359,J82,Bladder/Urinary Tract,FOXM1,,0,,False
+CVCL_0366,SNU-423,Liver,SP1,Plicamycin,3209,plicamycin,True
+CVCL_0366,SNU-423,Liver,TP53,,0,,False
+CVCL_0366,SNU-423,Liver,MYC,APTO-253,3985,apto-253,True
+CVCL_0366,SNU-423,Liver,E2F1,Ribociclib,4249,ribociclib,True
+CVCL_0366,SNU-423,Liver,CTNNB1,,0,,False
+CVCL_0366,SNU-423,Liver,HIF1A,Topotecan (hydrochloride),5736,topotecan,True
+CVCL_0366,SNU-423,Liver,STAT3,,0,,False
+CVCL_0366,SNU-423,Liver,NFKB,Bortezomib,1696,bortezomib,True
+CVCL_0366,SNU-423,Liver,ESR1,Fulvestrant,4807,fulvestrant,True
+CVCL_0366,SNU-423,Liver,AR,Bicalutamide,4782,bicalutamide,True
+CVCL_0366,SNU-423,Liver,HDAC,Tucidinostat,5611,tucidinostat,True
+CVCL_0366,SNU-423,Liver,BRD4,,0,,False
+CVCL_0366,SNU-423,Liver,KLF5,ML264,3222,ml264,True
+CVCL_0366,SNU-423,Liver,FOXM1,,0,,False
+CVCL_0371,KATO III,Esophagus/Stomach,SP1,Plicamycin,5602,plicamycin,True
+CVCL_0371,KATO III,Esophagus/Stomach,TP53,,0,,False
+CVCL_0371,KATO III,Esophagus/Stomach,MYC,APTO-253,5388,apto-253,True
+CVCL_0371,KATO III,Esophagus/Stomach,E2F1,Ribociclib,5782,ribociclib,True
+CVCL_0371,KATO III,Esophagus/Stomach,CTNNB1,,0,,False
+CVCL_0371,KATO III,Esophagus/Stomach,HIF1A,Topotecan (hydrochloride),10360,topotecan,True
+CVCL_0371,KATO III,Esophagus/Stomach,STAT3,,0,,False
+CVCL_0371,KATO III,Esophagus/Stomach,NFKB,Bortezomib,3386,bortezomib,True
+CVCL_0371,KATO III,Esophagus/Stomach,ESR1,Fulvestrant,6339,fulvestrant,True
+CVCL_0371,KATO III,Esophagus/Stomach,AR,Darolutamide,5979,darolutamide,True
+CVCL_0371,KATO III,Esophagus/Stomach,HDAC,Tucidinostat,6336,tucidinostat,True
+CVCL_0371,KATO III,Esophagus/Stomach,BRD4,,0,,False
+CVCL_0371,KATO III,Esophagus/Stomach,KLF5,ML264,6144,ml264,True
+CVCL_0371,KATO III,Esophagus/Stomach,FOXM1,,0,,False
+CVCL_0397,LS 180,Bowel,SP1,Plicamycin,4444,plicamycin,True
+CVCL_0397,LS 180,Bowel,TP53,,0,,False
+CVCL_0397,LS 180,Bowel,MYC,APTO-253,4806,apto-253,True
+CVCL_0397,LS 180,Bowel,E2F1,Ribociclib,4856,ribociclib,True
+CVCL_0397,LS 180,Bowel,CTNNB1,,0,,False
+CVCL_0397,LS 180,Bowel,HIF1A,Topotecan (hydrochloride),8178,topotecan,True
+CVCL_0397,LS 180,Bowel,STAT3,,0,,False
+CVCL_0397,LS 180,Bowel,NFKB,Bortezomib,3194,bortezomib,True
+CVCL_0397,LS 180,Bowel,ESR1,Fulvestrant,5781,fulvestrant,True
+CVCL_0397,LS 180,Bowel,AR,Darolutamide,5254,darolutamide,True
+CVCL_0397,LS 180,Bowel,HDAC,Tucidinostat,5619,tucidinostat,True
+CVCL_0397,LS 180,Bowel,BRD4,,0,,False
+CVCL_0397,LS 180,Bowel,KLF5,ML264,5470,ml264,True
+CVCL_0397,LS 180,Bowel,FOXM1,,0,,False
+CVCL_0399,LoVo,Bowel,SP1,Plicamycin,7415,plicamycin,True
+CVCL_0399,LoVo,Bowel,TP53,,0,,False
+CVCL_0399,LoVo,Bowel,MYC,APTO-253,8361,apto-253,True
+CVCL_0399,LoVo,Bowel,E2F1,Abemaciclib,8649,abemaciclib,True
+CVCL_0399,LoVo,Bowel,CTNNB1,,0,,False
+CVCL_0399,LoVo,Bowel,HIF1A,Topotecan (hydrochloride),12828,topotecan,True
+CVCL_0399,LoVo,Bowel,STAT3,,0,,False
+CVCL_0399,LoVo,Bowel,NFKB,Bortezomib,5779,bortezomib,True
+CVCL_0399,LoVo,Bowel,ESR1,Fulvestrant,8371,fulvestrant,True
+CVCL_0399,LoVo,Bowel,AR,Abiraterone acetate,7295,abiraterone,True
+CVCL_0399,LoVo,Bowel,HDAC,Tucidinostat,10212,tucidinostat,True
+CVCL_0399,LoVo,Bowel,BRD4,,0,,False
+CVCL_0399,LoVo,Bowel,KLF5,ML264,8796,ml264,True
+CVCL_0399,LoVo,Bowel,FOXM1,,0,,False
+CVCL_0428,MIA PaCa-2,Pancreas,SP1,Plicamycin,8422,plicamycin,True
+CVCL_0428,MIA PaCa-2,Pancreas,TP53,,0,,False
+CVCL_0428,MIA PaCa-2,Pancreas,MYC,APTO-253,2544,apto-253,True
+CVCL_0428,MIA PaCa-2,Pancreas,E2F1,Ribociclib,9701,ribociclib,True
+CVCL_0428,MIA PaCa-2,Pancreas,CTNNB1,,0,,False
+CVCL_0428,MIA PaCa-2,Pancreas,HIF1A,Topotecan (hydrochloride),14808,topotecan,True
+CVCL_0428,MIA PaCa-2,Pancreas,STAT3,,0,,False
+CVCL_0428,MIA PaCa-2,Pancreas,NFKB,Bortezomib,1891,bortezomib,True
+CVCL_0428,MIA PaCa-2,Pancreas,ESR1,Fulvestrant,10392,fulvestrant,True
+CVCL_0428,MIA PaCa-2,Pancreas,AR,Darolutamide,11244,darolutamide,True
+CVCL_0428,MIA PaCa-2,Pancreas,HDAC,Panobinostat,9008,panobinostat,True
+CVCL_0428,MIA PaCa-2,Pancreas,BRD4,,0,,False
+CVCL_0428,MIA PaCa-2,Pancreas,KLF5,ML264,2477,ml264,True
+CVCL_0428,MIA PaCa-2,Pancreas,FOXM1,,0,,False
+CVCL_0459,NCI-H460,Lung,SP1,Plicamycin,15193,plicamycin,True
+CVCL_0459,NCI-H460,Lung,TP53,,0,,False
+CVCL_0459,NCI-H460,Lung,MYC,APTO-253,12631,apto-253,True
+CVCL_0459,NCI-H460,Lung,E2F1,Ribociclib,16532,ribociclib,True
+CVCL_0459,NCI-H460,Lung,CTNNB1,,0,,False
+CVCL_0459,NCI-H460,Lung,HIF1A,Topotecan (hydrochloride),27368,topotecan,True
+CVCL_0459,NCI-H460,Lung,STAT3,,0,,False
+CVCL_0459,NCI-H460,Lung,NFKB,Bortezomib,7274,bortezomib,True
+CVCL_0459,NCI-H460,Lung,ESR1,Fulvestrant,23836,fulvestrant,True
+CVCL_0459,NCI-H460,Lung,AR,Bicalutamide,22664,bicalutamide,True
+CVCL_0459,NCI-H460,Lung,HDAC,Panobinostat,18787,panobinostat,True
+CVCL_0459,NCI-H460,Lung,BRD4,,0,,False
+CVCL_0459,NCI-H460,Lung,KLF5,ML264,13201,ml264,True
+CVCL_0459,NCI-H460,Lung,FOXM1,,0,,False
+CVCL_0480,PANC-1,Pancreas,SP1,Plicamycin,12708,plicamycin,True
+CVCL_0480,PANC-1,Pancreas,TP53,,0,,False
+CVCL_0480,PANC-1,Pancreas,MYC,APTO-253,6570,apto-253,True
+CVCL_0480,PANC-1,Pancreas,E2F1,Ribociclib,13908,ribociclib,True
+CVCL_0480,PANC-1,Pancreas,CTNNB1,,0,,False
+CVCL_0480,PANC-1,Pancreas,HIF1A,Topotecan (hydrochloride),21911,topotecan,True
+CVCL_0480,PANC-1,Pancreas,STAT3,,0,,False
+CVCL_0480,PANC-1,Pancreas,NFKB,Bortezomib,3466,bortezomib,True
+CVCL_0480,PANC-1,Pancreas,ESR1,Fulvestrant,16039,fulvestrant,True
+CVCL_0480,PANC-1,Pancreas,AR,Darolutamide,15680,darolutamide,True
+CVCL_0480,PANC-1,Pancreas,HDAC,Panobinostat,12155,panobinostat,True
+CVCL_0480,PANC-1,Pancreas,BRD4,,0,,False
+CVCL_0480,PANC-1,Pancreas,KLF5,ML264,6526,ml264,True
+CVCL_0480,PANC-1,Pancreas,FOXM1,,0,,False
+CVCL_0504,RKO,Bowel,SP1,Plicamycin,5225,plicamycin,True
+CVCL_0504,RKO,Bowel,TP53,,0,,False
+CVCL_0504,RKO,Bowel,MYC,APTO-253,5707,apto-253,True
+CVCL_0504,RKO,Bowel,E2F1,Ribociclib,5311,ribociclib,True
+CVCL_0504,RKO,Bowel,CTNNB1,,0,,False
+CVCL_0504,RKO,Bowel,HIF1A,Topotecan (hydrochloride),9228,topotecan,True
+CVCL_0504,RKO,Bowel,STAT3,,0,,False
+CVCL_0504,RKO,Bowel,NFKB,Bortezomib,3290,bortezomib,True
+CVCL_0504,RKO,Bowel,ESR1,Fulvestrant,6628,fulvestrant,True
+CVCL_0504,RKO,Bowel,AR,Bicalutamide,6958,bicalutamide,True
+CVCL_0504,RKO,Bowel,HDAC,Tucidinostat,7201,tucidinostat,True
+CVCL_0504,RKO,Bowel,BRD4,,0,,False
+CVCL_0504,RKO,Bowel,KLF5,ML264,4885,ml264,True
+CVCL_0504,RKO,Bowel,FOXM1,,0,,False
+CVCL_0546,SW480,Bowel,SP1,Plicamycin,16863,plicamycin,True
+CVCL_0546,SW480,Bowel,TP53,,0,,False
+CVCL_0546,SW480,Bowel,MYC,APTO-253,13167,apto-253,True
+CVCL_0546,SW480,Bowel,E2F1,Ribociclib,17286,ribociclib,True
+CVCL_0546,SW480,Bowel,CTNNB1,,0,,False
+CVCL_0546,SW480,Bowel,HIF1A,Topotecan (hydrochloride),32266,topotecan,True
+CVCL_0546,SW480,Bowel,STAT3,,0,,False
+CVCL_0546,SW480,Bowel,NFKB,Bortezomib,7995,bortezomib,True
+CVCL_0546,SW480,Bowel,ESR1,Fulvestrant,19995,fulvestrant,True
+CVCL_0546,SW480,Bowel,AR,Bicalutamide,19616,bicalutamide,True
+CVCL_0546,SW480,Bowel,HDAC,Panobinostat,16834,panobinostat,True
+CVCL_0546,SW480,Bowel,BRD4,,0,,False
+CVCL_0546,SW480,Bowel,KLF5,ML264,13322,ml264,True
+CVCL_0546,SW480,Bowel,FOXM1,,0,,False
+CVCL_1055,A-427,Lung,SP1,Plicamycin,4149,plicamycin,True
+CVCL_1055,A-427,Lung,TP53,,0,,False
+CVCL_1055,A-427,Lung,MYC,APTO-253,3136,apto-253,True
+CVCL_1055,A-427,Lung,E2F1,Ribociclib,3902,ribociclib,True
+CVCL_1055,A-427,Lung,CTNNB1,,0,,False
+CVCL_1055,A-427,Lung,HIF1A,Topotecan (hydrochloride),6677,topotecan,True
+CVCL_1055,A-427,Lung,STAT3,,0,,False
+CVCL_1055,A-427,Lung,NFKB,Bortezomib,1494,bortezomib,True
+CVCL_1055,A-427,Lung,ESR1,Fulvestrant,3703,fulvestrant,True
+CVCL_1055,A-427,Lung,AR,Bicalutamide,4113,bicalutamide,True
+CVCL_1055,A-427,Lung,HDAC,Tucidinostat,4553,tucidinostat,True
+CVCL_1055,A-427,Lung,BRD4,,0,,False
+CVCL_1055,A-427,Lung,KLF5,ML264,2479,ml264,True
+CVCL_1055,A-427,Lung,FOXM1,,0,,False
+CVCL_1056,A498,Kidney,SP1,Plicamycin,7703,plicamycin,True
+CVCL_1056,A498,Kidney,TP53,,0,,False
+CVCL_1056,A498,Kidney,MYC,APTO-253,4990,apto-253,True
+CVCL_1056,A498,Kidney,E2F1,Ribociclib,9088,ribociclib,True
+CVCL_1056,A498,Kidney,CTNNB1,,0,,False
+CVCL_1056,A498,Kidney,HIF1A,Topotecan (hydrochloride),12312,topotecan,True
+CVCL_1056,A498,Kidney,STAT3,,0,,False
+CVCL_1056,A498,Kidney,NFKB,Bortezomib,2239,bortezomib,True
+CVCL_1056,A498,Kidney,ESR1,Fulvestrant,10288,fulvestrant,True
+CVCL_1056,A498,Kidney,AR,Darolutamide,10495,darolutamide,True
+CVCL_1056,A498,Kidney,HDAC,Tucidinostat,7951,tucidinostat,True
+CVCL_1056,A498,Kidney,BRD4,,0,,False
+CVCL_1056,A498,Kidney,KLF5,ML264,4561,ml264,True
+CVCL_1056,A498,Kidney,FOXM1,,0,,False
+CVCL_1094,C-33 A,Cervix,SP1,Plicamycin,4434,plicamycin,True
+CVCL_1094,C-33 A,Cervix,TP53,,0,,False
+CVCL_1094,C-33 A,Cervix,MYC,APTO-253,3589,apto-253,True
+CVCL_1094,C-33 A,Cervix,E2F1,Abemaciclib,4017,abemaciclib,True
+CVCL_1094,C-33 A,Cervix,CTNNB1,,0,,False
+CVCL_1094,C-33 A,Cervix,HIF1A,Topotecan (hydrochloride),7337,topotecan,True
+CVCL_1094,C-33 A,Cervix,STAT3,,0,,False
+CVCL_1094,C-33 A,Cervix,NFKB,Bortezomib,2384,bortezomib,True
+CVCL_1094,C-33 A,Cervix,ESR1,Fulvestrant,4354,fulvestrant,True
+CVCL_1094,C-33 A,Cervix,AR,Bicalutamide,5118,bicalutamide,True
+CVCL_1094,C-33 A,Cervix,HDAC,Tucidinostat,4236,tucidinostat,True
+CVCL_1094,C-33 A,Cervix,BRD4,,0,,False
+CVCL_1094,C-33 A,Cervix,KLF5,ML264,3080,ml264,True
+CVCL_1094,C-33 A,Cervix,FOXM1,,0,,False
+CVCL_1097,C32,Skin,SP1,Plicamycin,4675,plicamycin,True
+CVCL_1097,C32,Skin,TP53,,0,,False
+CVCL_1097,C32,Skin,MYC,APTO-253,5145,apto-253,True
+CVCL_1097,C32,Skin,E2F1,Ribociclib,5116,ribociclib,True
+CVCL_1097,C32,Skin,CTNNB1,,0,,False
+CVCL_1097,C32,Skin,HIF1A,Topotecan (hydrochloride),8135,topotecan,True
+CVCL_1097,C32,Skin,STAT3,,0,,False
+CVCL_1097,C32,Skin,NFKB,Bortezomib,2808,bortezomib,True
+CVCL_1097,C32,Skin,ESR1,Fulvestrant,6476,fulvestrant,True
+CVCL_1097,C32,Skin,AR,Bicalutamide,6095,bicalutamide,True
+CVCL_1097,C32,Skin,HDAC,Tucidinostat,6271,tucidinostat,True
+CVCL_1097,C32,Skin,BRD4,,0,,False
+CVCL_1097,C32,Skin,KLF5,ML264,5177,ml264,True
+CVCL_1097,C32,Skin,FOXM1,,0,,False
+CVCL_1098,HepG2/C3A,Liver,SP1,Plicamycin,2267,plicamycin,True
+CVCL_1098,HepG2/C3A,Liver,TP53,,0,,False
+CVCL_1098,HepG2/C3A,Liver,MYC,APTO-253,3981,apto-253,True
+CVCL_1098,HepG2/C3A,Liver,E2F1,Abemaciclib,3557,abemaciclib,True
+CVCL_1098,HepG2/C3A,Liver,CTNNB1,,0,,False
+CVCL_1098,HepG2/C3A,Liver,HIF1A,Topotecan (hydrochloride),4056,topotecan,True
+CVCL_1098,HepG2/C3A,Liver,STAT3,,0,,False
+CVCL_1098,HepG2/C3A,Liver,NFKB,Bortezomib,2047,bortezomib,True
+CVCL_1098,HepG2/C3A,Liver,ESR1,Fulvestrant,2896,fulvestrant,True
+CVCL_1098,HepG2/C3A,Liver,AR,Bicalutamide,3900,bicalutamide,True
+CVCL_1098,HepG2/C3A,Liver,HDAC,Tucidinostat,4842,tucidinostat,True
+CVCL_1098,HepG2/C3A,Liver,BRD4,,0,,False
+CVCL_1098,HepG2/C3A,Liver,KLF5,ML264,3404,ml264,True
+CVCL_1098,HepG2/C3A,Liver,FOXM1,,0,,False
+CVCL_1119,CFPAC-1,Pancreas,SP1,Plicamycin,7353,plicamycin,True
+CVCL_1119,CFPAC-1,Pancreas,TP53,,0,,False
+CVCL_1119,CFPAC-1,Pancreas,MYC,APTO-253,5231,apto-253,True
+CVCL_1119,CFPAC-1,Pancreas,E2F1,Ribociclib,7698,ribociclib,True
+CVCL_1119,CFPAC-1,Pancreas,CTNNB1,,0,,False
+CVCL_1119,CFPAC-1,Pancreas,HIF1A,Topotecan (hydrochloride),12229,topotecan,True
+CVCL_1119,CFPAC-1,Pancreas,STAT3,,0,,False
+CVCL_1119,CFPAC-1,Pancreas,NFKB,Bortezomib,2855,bortezomib,True
+CVCL_1119,CFPAC-1,Pancreas,ESR1,Fulvestrant,6965,fulvestrant,True
+CVCL_1119,CFPAC-1,Pancreas,AR,Abiraterone acetate,7285,abiraterone,True
+CVCL_1119,CFPAC-1,Pancreas,HDAC,Panobinostat,6812,panobinostat,True
+CVCL_1119,CFPAC-1,Pancreas,BRD4,,0,,False
+CVCL_1119,CFPAC-1,Pancreas,KLF5,ML264,4918,ml264,True
+CVCL_1119,CFPAC-1,Pancreas,FOXM1,,0,,False
+CVCL_1125,CHP-212,Peripheral Nervous System,SP1,Plicamycin,1918,plicamycin,True
+CVCL_1125,CHP-212,Peripheral Nervous System,TP53,,0,,False
+CVCL_1125,CHP-212,Peripheral Nervous System,MYC,APTO-253,1209,apto-253,True
+CVCL_1125,CHP-212,Peripheral Nervous System,E2F1,Ribociclib,1912,ribociclib,True
+CVCL_1125,CHP-212,Peripheral Nervous System,CTNNB1,,0,,False
+CVCL_1125,CHP-212,Peripheral Nervous System,HIF1A,Topotecan (hydrochloride),3183,topotecan,True
+CVCL_1125,CHP-212,Peripheral Nervous System,STAT3,,0,,False
+CVCL_1125,CHP-212,Peripheral Nervous System,NFKB,Bortezomib,442,bortezomib,True
+CVCL_1125,CHP-212,Peripheral Nervous System,ESR1,Fulvestrant,2005,fulvestrant,True
+CVCL_1125,CHP-212,Peripheral Nervous System,AR,Bicalutamide,2084,bicalutamide,True
+CVCL_1125,CHP-212,Peripheral Nervous System,HDAC,Panobinostat,2496,panobinostat,True
+CVCL_1125,CHP-212,Peripheral Nervous System,BRD4,,0,,False
+CVCL_1125,CHP-212,Peripheral Nervous System,KLF5,ML264,1168,ml264,True
+CVCL_1125,CHP-212,Peripheral Nervous System,FOXM1,,0,,False
+CVCL_1239,H4,CNS/Brain,SP1,Plicamycin,3090,plicamycin,True
+CVCL_1239,H4,CNS/Brain,TP53,,0,,False
+CVCL_1239,H4,CNS/Brain,MYC,APTO-253,2025,apto-253,True
+CVCL_1239,H4,CNS/Brain,E2F1,Ribociclib,3112,ribociclib,True
+CVCL_1239,H4,CNS/Brain,CTNNB1,,0,,False
+CVCL_1239,H4,CNS/Brain,HIF1A,Topotecan (hydrochloride),4486,topotecan,True
+CVCL_1239,H4,CNS/Brain,STAT3,,0,,False
+CVCL_1239,H4,CNS/Brain,NFKB,Bortezomib,847,bortezomib,True
+CVCL_1239,H4,CNS/Brain,ESR1,Fulvestrant,4153,fulvestrant,True
+CVCL_1239,H4,CNS/Brain,AR,Bicalutamide,4808,bicalutamide,True
+CVCL_1239,H4,CNS/Brain,HDAC,Tucidinostat,2383,tucidinostat,True
+CVCL_1239,H4,CNS/Brain,BRD4,,0,,False
+CVCL_1239,H4,CNS/Brain,KLF5,ML264,2106,ml264,True
+CVCL_1239,H4,CNS/Brain,FOXM1,,0,,False
+CVCL_1285,HOP62,Lung,SP1,Plicamycin,8655,plicamycin,True
+CVCL_1285,HOP62,Lung,TP53,,0,,False
+CVCL_1285,HOP62,Lung,MYC,APTO-253,6986,apto-253,True
+CVCL_1285,HOP62,Lung,E2F1,Ribociclib,10186,ribociclib,True
+CVCL_1285,HOP62,Lung,CTNNB1,,0,,False
+CVCL_1285,HOP62,Lung,HIF1A,Topotecan (hydrochloride),15241,topotecan,True
+CVCL_1285,HOP62,Lung,STAT3,,0,,False
+CVCL_1285,HOP62,Lung,NFKB,Bortezomib,4092,bortezomib,True
+CVCL_1285,HOP62,Lung,ESR1,Fulvestrant,11642,fulvestrant,True
+CVCL_1285,HOP62,Lung,AR,Bicalutamide,11638,bicalutamide,True
+CVCL_1285,HOP62,Lung,HDAC,Panobinostat,8893,panobinostat,True
+CVCL_1285,HOP62,Lung,BRD4,,0,,False
+CVCL_1285,HOP62,Lung,KLF5,ML264,6677,ml264,True
+CVCL_1285,HOP62,Lung,FOXM1,,0,,False
+CVCL_1381,LOX-IMVI,Skin,SP1,Plicamycin,6102,plicamycin,True
+CVCL_1381,LOX-IMVI,Skin,TP53,,0,,False
+CVCL_1381,LOX-IMVI,Skin,MYC,APTO-253,4824,apto-253,True
+CVCL_1381,LOX-IMVI,Skin,E2F1,Ribociclib,6168,ribociclib,True
+CVCL_1381,LOX-IMVI,Skin,CTNNB1,,0,,False
+CVCL_1381,LOX-IMVI,Skin,HIF1A,Topotecan (hydrochloride),9842,topotecan,True
+CVCL_1381,LOX-IMVI,Skin,STAT3,,0,,False
+CVCL_1381,LOX-IMVI,Skin,NFKB,Bortezomib,2819,bortezomib,True
+CVCL_1381,LOX-IMVI,Skin,ESR1,Fulvestrant,6867,fulvestrant,True
+CVCL_1381,LOX-IMVI,Skin,AR,Bicalutamide,7780,bicalutamide,True
+CVCL_1381,LOX-IMVI,Skin,HDAC,Tucidinostat,6612,tucidinostat,True
+CVCL_1381,LOX-IMVI,Skin,BRD4,,0,,False
+CVCL_1381,LOX-IMVI,Skin,KLF5,ML264,4252,ml264,True
+CVCL_1381,LOX-IMVI,Skin,FOXM1,,0,,False
+CVCL_1478,NCI-H1573,Lung,SP1,Plicamycin,5095,plicamycin,True
+CVCL_1478,NCI-H1573,Lung,TP53,,0,,False
+CVCL_1478,NCI-H1573,Lung,MYC,APTO-253,4385,apto-253,True
+CVCL_1478,NCI-H1573,Lung,E2F1,Ribociclib,5471,ribociclib,True
+CVCL_1478,NCI-H1573,Lung,CTNNB1,,0,,False
+CVCL_1478,NCI-H1573,Lung,HIF1A,Topotecan (hydrochloride),9080,topotecan,True
+CVCL_1478,NCI-H1573,Lung,STAT3,,0,,False
+CVCL_1478,NCI-H1573,Lung,NFKB,Bortezomib,3155,bortezomib,True
+CVCL_1478,NCI-H1573,Lung,ESR1,Fulvestrant,6052,fulvestrant,True
+CVCL_1478,NCI-H1573,Lung,AR,Bicalutamide,5594,bicalutamide,True
+CVCL_1478,NCI-H1573,Lung,HDAC,Tucidinostat,5970,tucidinostat,True
+CVCL_1478,NCI-H1573,Lung,BRD4,,0,,False
+CVCL_1478,NCI-H1573,Lung,KLF5,ML264,5103,ml264,True
+CVCL_1478,NCI-H1573,Lung,FOXM1,,0,,False
+CVCL_1495,NCI-H1792,Lung,SP1,Plicamycin,5430,plicamycin,True
+CVCL_1495,NCI-H1792,Lung,TP53,,0,,False
+CVCL_1495,NCI-H1792,Lung,MYC,APTO-253,3909,apto-253,True
+CVCL_1495,NCI-H1792,Lung,E2F1,Ribociclib,6243,ribociclib,True
+CVCL_1495,NCI-H1792,Lung,CTNNB1,,0,,False
+CVCL_1495,NCI-H1792,Lung,HIF1A,Topotecan (hydrochloride),9402,topotecan,True
+CVCL_1495,NCI-H1792,Lung,STAT3,,0,,False
+CVCL_1495,NCI-H1792,Lung,NFKB,Bortezomib,1908,bortezomib,True
+CVCL_1495,NCI-H1792,Lung,ESR1,Fulvestrant,6192,fulvestrant,True
+CVCL_1495,NCI-H1792,Lung,AR,Darolutamide,6372,darolutamide,True
+CVCL_1495,NCI-H1792,Lung,HDAC,Tucidinostat,5434,tucidinostat,True
+CVCL_1495,NCI-H1792,Lung,BRD4,,0,,False
+CVCL_1495,NCI-H1792,Lung,KLF5,ML264,3956,ml264,True
+CVCL_1495,NCI-H1792,Lung,FOXM1,,0,,False
+CVCL_1517,NCI-H2030,Lung,SP1,Plicamycin,3262,plicamycin,True
+CVCL_1517,NCI-H2030,Lung,TP53,,0,,False
+CVCL_1517,NCI-H2030,Lung,MYC,APTO-253,6144,apto-253,True
+CVCL_1517,NCI-H2030,Lung,E2F1,Abemaciclib,5488,abemaciclib,True
+CVCL_1517,NCI-H2030,Lung,CTNNB1,,0,,False
+CVCL_1517,NCI-H2030,Lung,HIF1A,Topotecan (hydrochloride),5425,topotecan,True
+CVCL_1517,NCI-H2030,Lung,STAT3,,0,,False
+CVCL_1517,NCI-H2030,Lung,NFKB,Bortezomib,3121,bortezomib,True
+CVCL_1517,NCI-H2030,Lung,ESR1,Fulvestrant,4616,fulvestrant,True
+CVCL_1517,NCI-H2030,Lung,AR,Darolutamide,4854,darolutamide,True
+CVCL_1517,NCI-H2030,Lung,HDAC,Tucidinostat,8104,tucidinostat,True
+CVCL_1517,NCI-H2030,Lung,BRD4,,0,,False
+CVCL_1517,NCI-H2030,Lung,KLF5,ML264,6858,ml264,True
+CVCL_1517,NCI-H2030,Lung,FOXM1,,0,,False
+CVCL_1531,NCI-H2122,Lung,SP1,Plicamycin,78,plicamycin,False
+CVCL_1531,NCI-H2122,Lung,TP53,,0,,False
+CVCL_1531,NCI-H2122,Lung,MYC,APTO-253,82,apto-253,False
+CVCL_1531,NCI-H2122,Lung,E2F1,Dinaciclib,79,dinaciclib,False
+CVCL_1531,NCI-H2122,Lung,CTNNB1,,0,,False
+CVCL_1531,NCI-H2122,Lung,HIF1A,Topotecan (hydrochloride),119,topotecan,True
+CVCL_1531,NCI-H2122,Lung,STAT3,,0,,False
+CVCL_1531,NCI-H2122,Lung,NFKB,Bortezomib,68,bortezomib,False
+CVCL_1531,NCI-H2122,Lung,ESR1,Fulvestrant,49,fulvestrant,False
+CVCL_1531,NCI-H2122,Lung,AR,Darolutamide,94,darolutamide,False
+CVCL_1531,NCI-H2122,Lung,HDAC,Tucidinostat,112,tucidinostat,True
+CVCL_1531,NCI-H2122,Lung,BRD4,,0,,False
+CVCL_1531,NCI-H2122,Lung,KLF5,ML264,80,ml264,False
+CVCL_1531,NCI-H2122,Lung,FOXM1,,0,,False
+CVCL_1547,NCI-H23,Lung,SP1,Plicamycin,4243,plicamycin,True
+CVCL_1547,NCI-H23,Lung,TP53,,0,,False
+CVCL_1547,NCI-H23,Lung,MYC,APTO-253,4644,apto-253,True
+CVCL_1547,NCI-H23,Lung,E2F1,Ribociclib,4692,ribociclib,True
+CVCL_1547,NCI-H23,Lung,CTNNB1,,0,,False
+CVCL_1547,NCI-H23,Lung,HIF1A,Topotecan (hydrochloride),7419,topotecan,True
+CVCL_1547,NCI-H23,Lung,STAT3,,0,,False
+CVCL_1547,NCI-H23,Lung,NFKB,Bortezomib,2417,bortezomib,True
+CVCL_1547,NCI-H23,Lung,ESR1,Fulvestrant,5588,fulvestrant,True
+CVCL_1547,NCI-H23,Lung,AR,Bicalutamide,5411,bicalutamide,True
+CVCL_1547,NCI-H23,Lung,HDAC,Tucidinostat,6043,tucidinostat,True
+CVCL_1547,NCI-H23,Lung,BRD4,,0,,False
+CVCL_1547,NCI-H23,Lung,KLF5,ML264,4081,ml264,True
+CVCL_1547,NCI-H23,Lung,FOXM1,,0,,False
+CVCL_1550,NCI-H2347,Lung,SP1,Plicamycin,5789,plicamycin,True
+CVCL_1550,NCI-H2347,Lung,TP53,,0,,False
+CVCL_1550,NCI-H2347,Lung,MYC,APTO-253,5666,apto-253,True
+CVCL_1550,NCI-H2347,Lung,E2F1,Ribociclib,6409,ribociclib,True
+CVCL_1550,NCI-H2347,Lung,CTNNB1,,0,,False
+CVCL_1550,NCI-H2347,Lung,HIF1A,Topotecan (hydrochloride),9654,topotecan,True
+CVCL_1550,NCI-H2347,Lung,STAT3,,0,,False
+CVCL_1550,NCI-H2347,Lung,NFKB,Bortezomib,4127,bortezomib,True
+CVCL_1550,NCI-H2347,Lung,ESR1,Fulvestrant,5714,fulvestrant,True
+CVCL_1550,NCI-H2347,Lung,AR,Abiraterone acetate,5960,abiraterone,True
+CVCL_1550,NCI-H2347,Lung,HDAC,Tucidinostat,6946,tucidinostat,True
+CVCL_1550,NCI-H2347,Lung,BRD4,,0,,False
+CVCL_1550,NCI-H2347,Lung,KLF5,ML264,5876,ml264,True
+CVCL_1550,NCI-H2347,Lung,FOXM1,,0,,False
+CVCL_1571,NCI-H596,Lung,SP1,Plicamycin,45,plicamycin,False
+CVCL_1571,NCI-H596,Lung,TP53,,0,,False
+CVCL_1571,NCI-H596,Lung,MYC,APTO-253,40,apto-253,False
+CVCL_1571,NCI-H596,Lung,E2F1,Dinaciclib,49,dinaciclib,False
+CVCL_1571,NCI-H596,Lung,CTNNB1,,0,,False
+CVCL_1571,NCI-H596,Lung,HIF1A,Topotecan (hydrochloride),75,topotecan,False
+CVCL_1571,NCI-H596,Lung,STAT3,,0,,False
+CVCL_1571,NCI-H596,Lung,NFKB,Bortezomib,45,bortezomib,False
+CVCL_1571,NCI-H596,Lung,ESR1,Fulvestrant,48,fulvestrant,False
+CVCL_1571,NCI-H596,Lung,AR,Darolutamide,74,darolutamide,False
+CVCL_1571,NCI-H596,Lung,HDAC,Tucidinostat,71,tucidinostat,False
+CVCL_1571,NCI-H596,Lung,BRD4,,0,,False
+CVCL_1571,NCI-H596,Lung,KLF5,ML264,49,ml264,False
+CVCL_1571,NCI-H596,Lung,FOXM1,,0,,False
+CVCL_1577,NCI-H661,Lung,SP1,Plicamycin,401,plicamycin,True
+CVCL_1577,NCI-H661,Lung,TP53,,0,,False
+CVCL_1577,NCI-H661,Lung,MYC,APTO-253,223,apto-253,True
+CVCL_1577,NCI-H661,Lung,E2F1,Ribociclib,403,ribociclib,True
+CVCL_1577,NCI-H661,Lung,CTNNB1,,0,,False
+CVCL_1577,NCI-H661,Lung,HIF1A,Topotecan (hydrochloride),753,topotecan,True
+CVCL_1577,NCI-H661,Lung,STAT3,,0,,False
+CVCL_1577,NCI-H661,Lung,NFKB,Bortezomib,142,bortezomib,True
+CVCL_1577,NCI-H661,Lung,ESR1,Fulvestrant,353,fulvestrant,True
+CVCL_1577,NCI-H661,Lung,AR,Bicalutamide,427,bicalutamide,True
+CVCL_1577,NCI-H661,Lung,HDAC,Tucidinostat,338,tucidinostat,True
+CVCL_1577,NCI-H661,Lung,BRD4,,0,,False
+CVCL_1577,NCI-H661,Lung,KLF5,ML264,216,ml264,True
+CVCL_1577,NCI-H661,Lung,FOXM1,,0,,False
+CVCL_1635,Panc 03.27,Pancreas,SP1,Plicamycin,4982,plicamycin,True
+CVCL_1635,Panc 03.27,Pancreas,TP53,,0,,False
+CVCL_1635,Panc 03.27,Pancreas,MYC,APTO-253,4071,apto-253,True
+CVCL_1635,Panc 03.27,Pancreas,E2F1,Ribociclib,5139,ribociclib,True
+CVCL_1635,Panc 03.27,Pancreas,CTNNB1,,0,,False
+CVCL_1635,Panc 03.27,Pancreas,HIF1A,Topotecan (hydrochloride),8350,topotecan,True
+CVCL_1635,Panc 03.27,Pancreas,STAT3,,0,,False
+CVCL_1635,Panc 03.27,Pancreas,NFKB,Bortezomib,2340,bortezomib,True
+CVCL_1635,Panc 03.27,Pancreas,ESR1,Fulvestrant,5138,fulvestrant,True
+CVCL_1635,Panc 03.27,Pancreas,AR,Abiraterone acetate,5034,abiraterone,True
+CVCL_1635,Panc 03.27,Pancreas,HDAC,Tucidinostat,4648,tucidinostat,True
+CVCL_1635,Panc 03.27,Pancreas,BRD4,,0,,False
+CVCL_1635,Panc 03.27,Pancreas,KLF5,ML264,4153,ml264,True
+CVCL_1635,Panc 03.27,Pancreas,FOXM1,,0,,False
+CVCL_1666,RPMI-7951,Skin,SP1,Plicamycin,4530,plicamycin,True
+CVCL_1666,RPMI-7951,Skin,TP53,,0,,False
+CVCL_1666,RPMI-7951,Skin,MYC,APTO-253,3938,apto-253,True
+CVCL_1666,RPMI-7951,Skin,E2F1,Ribociclib,4363,ribociclib,True
+CVCL_1666,RPMI-7951,Skin,CTNNB1,,0,,False
+CVCL_1666,RPMI-7951,Skin,HIF1A,Topotecan (hydrochloride),7557,topotecan,True
+CVCL_1666,RPMI-7951,Skin,STAT3,,0,,False
+CVCL_1666,RPMI-7951,Skin,NFKB,Bortezomib,1887,bortezomib,True
+CVCL_1666,RPMI-7951,Skin,ESR1,Fulvestrant,5186,fulvestrant,True
+CVCL_1666,RPMI-7951,Skin,AR,Bicalutamide,5583,bicalutamide,True
+CVCL_1666,RPMI-7951,Skin,HDAC,Tucidinostat,4206,tucidinostat,True
+CVCL_1666,RPMI-7951,Skin,BRD4,,0,,False
+CVCL_1666,RPMI-7951,Skin,KLF5,ML264,4149,ml264,True
+CVCL_1666,RPMI-7951,Skin,FOXM1,,0,,False
+CVCL_1693,SHP-77,Lung,SP1,Plicamycin,9269,plicamycin,True
+CVCL_1693,SHP-77,Lung,TP53,,0,,False
+CVCL_1693,SHP-77,Lung,MYC,APTO-253,3146,apto-253,True
+CVCL_1693,SHP-77,Lung,E2F1,Ribociclib,7635,ribociclib,True
+CVCL_1693,SHP-77,Lung,CTNNB1,,0,,False
+CVCL_1693,SHP-77,Lung,HIF1A,Topotecan (hydrochloride),16744,topotecan,True
+CVCL_1693,SHP-77,Lung,STAT3,,0,,False
+CVCL_1693,SHP-77,Lung,NFKB,Bortezomib,1540,bortezomib,True
+CVCL_1693,SHP-77,Lung,ESR1,Fulvestrant,9563,fulvestrant,True
+CVCL_1693,SHP-77,Lung,AR,Bicalutamide,11009,bicalutamide,True
+CVCL_1693,SHP-77,Lung,HDAC,Panobinostat,8557,panobinostat,True
+CVCL_1693,SHP-77,Lung,BRD4,,0,,False
+CVCL_1693,SHP-77,Lung,KLF5,ML264,2241,ml264,True
+CVCL_1693,SHP-77,Lung,FOXM1,,0,,False
+CVCL_1715,SW 1088,CNS/Brain,SP1,Plicamycin,189,plicamycin,True
+CVCL_1715,SW 1088,CNS/Brain,TP53,,0,,False
+CVCL_1715,SW 1088,CNS/Brain,MYC,APTO-253,604,apto-253,True
+CVCL_1715,SW 1088,CNS/Brain,E2F1,palbociclib,532,palbociclib,True
+CVCL_1715,SW 1088,CNS/Brain,CTNNB1,,0,,False
+CVCL_1715,SW 1088,CNS/Brain,HIF1A,Topotecan (hydrochloride),321,topotecan,True
+CVCL_1715,SW 1088,CNS/Brain,STAT3,,0,,False
+CVCL_1715,SW 1088,CNS/Brain,NFKB,Bortezomib,310,bortezomib,True
+CVCL_1715,SW 1088,CNS/Brain,ESR1,Fulvestrant,364,fulvestrant,True
+CVCL_1715,SW 1088,CNS/Brain,AR,Darolutamide,299,darolutamide,True
+CVCL_1715,SW 1088,CNS/Brain,HDAC,Tucidinostat,494,tucidinostat,True
+CVCL_1715,SW 1088,CNS/Brain,BRD4,,0,,False
+CVCL_1715,SW 1088,CNS/Brain,KLF5,ML264,664,ml264,True
+CVCL_1715,SW 1088,CNS/Brain,FOXM1,,0,,False
+CVCL_1716,SW 1271,Lung,SP1,Plicamycin,488,plicamycin,True
+CVCL_1716,SW 1271,Lung,TP53,,0,,False
+CVCL_1716,SW 1271,Lung,MYC,APTO-253,551,apto-253,True
+CVCL_1716,SW 1271,Lung,E2F1,Ribociclib,563,ribociclib,True
+CVCL_1716,SW 1271,Lung,CTNNB1,,0,,False
+CVCL_1716,SW 1271,Lung,HIF1A,Topotecan (hydrochloride),896,topotecan,True
+CVCL_1716,SW 1271,Lung,STAT3,,0,,False
+CVCL_1716,SW 1271,Lung,NFKB,Bortezomib,318,bortezomib,True
+CVCL_1716,SW 1271,Lung,ESR1,Fulvestrant,595,fulvestrant,True
+CVCL_1716,SW 1271,Lung,AR,Bicalutamide,570,bicalutamide,True
+CVCL_1716,SW 1271,Lung,HDAC,Tucidinostat,713,tucidinostat,True
+CVCL_1716,SW 1271,Lung,BRD4,,0,,False
+CVCL_1716,SW 1271,Lung,KLF5,ML264,534,ml264,True
+CVCL_1716,SW 1271,Lung,FOXM1,,0,,False
+CVCL_1717,SW1417,Bowel,SP1,Plicamycin,4904,plicamycin,True
+CVCL_1717,SW1417,Bowel,TP53,,0,,False
+CVCL_1717,SW1417,Bowel,MYC,APTO-253,4599,apto-253,True
+CVCL_1717,SW1417,Bowel,E2F1,Ribociclib,5007,ribociclib,True
+CVCL_1717,SW1417,Bowel,CTNNB1,,0,,False
+CVCL_1717,SW1417,Bowel,HIF1A,Topotecan (hydrochloride),8781,topotecan,True
+CVCL_1717,SW1417,Bowel,STAT3,,0,,False
+CVCL_1717,SW1417,Bowel,NFKB,Bortezomib,3178,bortezomib,True
+CVCL_1717,SW1417,Bowel,ESR1,Fulvestrant,5552,fulvestrant,True
+CVCL_1717,SW1417,Bowel,AR,Abiraterone acetate,5176,abiraterone,True
+CVCL_1717,SW1417,Bowel,HDAC,Tucidinostat,5904,tucidinostat,True
+CVCL_1717,SW1417,Bowel,BRD4,,0,,False
+CVCL_1717,SW1417,Bowel,KLF5,ML264,4835,ml264,True
+CVCL_1717,SW1417,Bowel,FOXM1,,0,,False
+CVCL_1724,SW48,Bowel,SP1,Plicamycin,2340,plicamycin,True
+CVCL_1724,SW48,Bowel,TP53,,0,,False
+CVCL_1724,SW48,Bowel,MYC,APTO-253,2384,apto-253,True
+CVCL_1724,SW48,Bowel,E2F1,Abemaciclib,2428,abemaciclib,True
+CVCL_1724,SW48,Bowel,CTNNB1,,0,,False
+CVCL_1724,SW48,Bowel,HIF1A,Topotecan (hydrochloride),4407,topotecan,True
+CVCL_1724,SW48,Bowel,STAT3,,0,,False
+CVCL_1724,SW48,Bowel,NFKB,Bortezomib,1492,bortezomib,True
+CVCL_1724,SW48,Bowel,ESR1,Fulvestrant,2854,fulvestrant,True
+CVCL_1724,SW48,Bowel,AR,Bicalutamide,2793,bicalutamide,True
+CVCL_1724,SW48,Bowel,HDAC,Tucidinostat,2984,tucidinostat,True
+CVCL_1724,SW48,Bowel,BRD4,,0,,False
+CVCL_1724,SW48,Bowel,KLF5,ML264,2614,ml264,True
+CVCL_1724,SW48,Bowel,FOXM1,,0,,False
+CVCL_1731,SW 900,Lung,SP1,Plicamycin,4715,plicamycin,True
+CVCL_1731,SW 900,Lung,TP53,,0,,False
+CVCL_1731,SW 900,Lung,MYC,APTO-253,3686,apto-253,True
+CVCL_1731,SW 900,Lung,E2F1,Ribociclib,4986,ribociclib,True
+CVCL_1731,SW 900,Lung,CTNNB1,,0,,False
+CVCL_1731,SW 900,Lung,HIF1A,Topotecan (hydrochloride),8106,topotecan,True
+CVCL_1731,SW 900,Lung,STAT3,,0,,False
+CVCL_1731,SW 900,Lung,NFKB,Bortezomib,2072,bortezomib,True
+CVCL_1731,SW 900,Lung,ESR1,Fulvestrant,6300,fulvestrant,True
+CVCL_1731,SW 900,Lung,AR,Bicalutamide,6012,bicalutamide,True
+CVCL_1731,SW 900,Lung,HDAC,Tucidinostat,4616,tucidinostat,True
+CVCL_1731,SW 900,Lung,BRD4,,0,,False
+CVCL_1731,SW 900,Lung,KLF5,ML264,3904,ml264,True
+CVCL_1731,SW 900,Lung,FOXM1,,0,,False
+CVCL_C466,hTERT-HPNE,Pancreas,SP1,Plicamycin,3787,plicamycin,True
+CVCL_C466,hTERT-HPNE,Pancreas,TP53,,0,,False
+CVCL_C466,hTERT-HPNE,Pancreas,MYC,APTO-253,5000,apto-253,True
+CVCL_C466,hTERT-HPNE,Pancreas,E2F1,Abemaciclib,4600,abemaciclib,True
+CVCL_C466,hTERT-HPNE,Pancreas,CTNNB1,,0,,False
+CVCL_C466,hTERT-HPNE,Pancreas,HIF1A,Topotecan (hydrochloride),5677,topotecan,True
+CVCL_C466,hTERT-HPNE,Pancreas,STAT3,,0,,False
+CVCL_C466,hTERT-HPNE,Pancreas,NFKB,Bortezomib,2865,bortezomib,True
+CVCL_C466,hTERT-HPNE,Pancreas,ESR1,Fulvestrant,5673,fulvestrant,True
+CVCL_C466,hTERT-HPNE,Pancreas,AR,Bicalutamide,5810,bicalutamide,True
+CVCL_C466,hTERT-HPNE,Pancreas,HDAC,Tucidinostat,5470,tucidinostat,True
+CVCL_C466,hTERT-HPNE,Pancreas,BRD4,,0,,False
+CVCL_C466,hTERT-HPNE,Pancreas,KLF5,ML264,5182,ml264,True
+CVCL_C466,hTERT-HPNE,Pancreas,FOXM1,,0,,False

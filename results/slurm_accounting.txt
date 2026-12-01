@@ -1,0 +1,51 @@
+SLURM accounting, on FinisTerrae III at CESGA, of the main jobs behind the
+files in results/. The first table is the output of
+
+    sacct -j 6576400,6618585,6699526,6696189,8956321,9644979 \
+          --format=JobID%16,JobName%22,Partition,Start,Elapsed,MaxRSS,AllocCPUS,State
+
+MaxRSS is recorded in the .batch step. For the K562 job, 6699526, 28070424K is
+26.8 GiB, the "27 GB peak memory" given in Methods, and 03:04:59 is the
+"3 hours 5 minutes".
+
+           JobID                JobName  Partition               Start    Elapsed     MaxRSS  AllocCPUS      State
+---------------- ---------------------- ---------- ------------------- ---------- ---------- ---------- ----------
+         6576400   scplus_official_A549     medium 2026-04-24T20:51:30   02:25:54                    16  COMPLETED
+   6576400.batch                  batch            2026-04-24T20:51:30   02:25:54  22562048K         16  COMPLETED
+       6618585_0    scplus_official_arr     medium 2026-04-26T17:34:10   00:39:55                    16  COMPLETED
+ 6618585_0.batch                  batch            2026-04-26T17:34:10   00:39:55  25439716K         16  COMPLETED
+       6618585_1    scplus_official_arr     medium 2026-04-26T17:34:10   00:29:44                    16  COMPLETED
+ 6618585_1.batch                  batch            2026-04-26T17:34:10   00:29:44  23079832K         16  COMPLETED
+         6696189             gears_full      short 2026-04-29T12:42:07   00:51:55                    32  COMPLETED
+   6696189.batch                  batch            2026-04-29T12:42:07   00:51:55  30232008K         32  COMPLETED
+         6699526   scplus_official_K562     medium 2026-04-29T14:29:06   03:04:59                    16  COMPLETED
+   6699526.batch                  batch            2026-04-29T14:29:06   03:04:59  28070424K         16  COMPLETED
+       8956321_0           gt_canonical      short 2026-08-10T14:00:07   00:00:29                     8  COMPLETED
+ 8956321_0.batch                  batch            2026-08-10T14:00:07   00:00:29       664K          8  COMPLETED
+       8956321_1           gt_canonical      short 2026-08-10T14:00:07   00:00:57                     8  COMPLETED
+ 8956321_1.batch                  batch            2026-08-10T14:00:07   00:00:57   1335988K          8  COMPLETED
+         9644979           nadig_enrich      short 2026-09-08T15:31:07   00:03:24                     8  COMPLETED
+   9644979.batch                  batch            2026-09-08T15:31:07   00:03:24   4406476K          8  COMPLETED
+
+Sweep of the number of estimators in the pilot 5 simulation (K562). 9676967_0
+and 9676967_1 retrain the simulation with 1,000 and 5,000 estimators, and
+9695951_0 evaluates the run with 1,000:
+
+       9676967_0   gbm_sens (n=1000)        long  2026-09-10T17:44      11:49:31  30527524K         16  COMPLETED
+       9676967_1   gbm_sens (n=5000)        long  2026-09-10T17:40    2-02:10:20  41605824K         16  COMPLETED
+       9695951_0   gbm_sens_eval (n=1000)  short  2026-09-11T14:07      00:04:51                     4  COMPLETED
+
+Trivial reference and specificity of pilot 6, cluster part
+(scripts/gears/13_trivial_references_and_specificity.py). 11142722 wrote the
+files in results/trivial_references/:
+
+        11142722           trivial_refs      short 2026-10-30T22:52:08   00:03:02                     4  COMPLETED
+  11142722.batch                  batch            2026-10-30T22:52:08   00:03:02  11122620K          4  COMPLETED
+
+Post hoc sensitivity analyses of pilot 6
+(scripts/gears/15_noisefree_and_canonical_reference.py): the prediction of the
+primary run without the sampling noise of its 300 control cells, and the mean
+training response in Table 5:
+
+        11151840        noisefree_canon      short 2026-10-31T20:24:41   00:05:27                     8  COMPLETED
+  11151840.batch                  batch            2026-10-31T20:24:41   00:05:27  18677848K          8  COMPLETED

@@ -1,0 +1,25 @@
+%% Neither network inference nor perturbation transfer predicts the specific effect
+%% of a transcription factor knockout. Choose the output by commenting out one of
+%% the next two lines:
+%%   twocolumn -> preprint, typeset as a finished article. The nologo option
+%%                drops the bioRxiv mark from the footers
+%%   submit    -> journal submission, with line numbers and double spacing
+\documentclass[twocolumn,nologo]{theme/bioRxiv}
+% \documentclass[submit]{theme/bioRxiv}
+
+%% sans-serif body text
+\renewcommand\familydefault{\sfdefault}
+
+\sisetup{range-units = single,
+        separate-uncertainty = true,
+        multi-part-units = single,
+        range-phrase = --}
+\usepackage{multirow}
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\include{01_Article_MainText}
+\include{02_Article_Supplementary}
+
+\end{document}

@@ -1,0 +1,99 @@
+{
+  "script": "15_noisefree_and_canonical_reference.py",
+  "slurm_job_id": "11151840",
+  "python": "3.10.20",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "torch": "2.1.2+cu121",
+    "torch-geometric": "2.4.0",
+    "cell-gears": "0.1.2",
+    "anndata": "0.11.4"
+  },
+  "start_utc": "2026-10-31T19:24:51.093866+00:00",
+  "end_utc": "2026-10-31T19:30:01.565024+00:00",
+  "inputs_sha256": {
+    "$STORE2/grn_limits/inputs/gears_pilot/model_checkpoint/model.pt": "6b6cd425c74ec0fdbbebb54981b3511bd73b9ec46de407de0db321cb36843fa7",
+    "$STORE2/grn_limits/inputs/gears_pilot/model_checkpoint/config.pkl": "7326a836cc3019f718c27e1e516ea296c4a3569c29d3c45ea49a7ab5a3eeeed5",
+    "$STORE2/grn_limits/inputs/gears_pilot/sp1_ko_signature_gears.csv": "50adc8e5cfba0319cd93095efba4ba1910113f0ea93c68a82bd8ed1f5872e0ce",
+    "$STORE2/grn_limits/results/trivial_references/gears_space_per_gene.csv": "847e4d4c346ded6c33734a5ee50931ca3d5515fc0006cf9d5e1ad5c4451397e3",
+    "$STORE2/grn_limits/inputs/repo/overlap_gears_vs_canonical.tsv": "73408dcd30e58183cc58a2e96e962b799664b209b5053653b83cd77690d2afe9"
+  },
+  "parameters": {
+    "split_seed": 20260422,
+    "canonical_universe": 20000,
+    "top": 200,
+    "batch": 300,
+    "device": "cpu"
+  },
+  "controls": {
+    "ctrl_mean of the published run": {
+      "ok": true,
+      "value": 2.0648193377326152e-07
+    },
+    "sampling_noise": {
+      "ok": true,
+      "value": {
+        "control_cells": 10691,
+        "pearson_published_noisefree": 0.90886943528464,
+        "mean_z2_published_vs_noisefree": 1.0049039406964735,
+        "genes_with_finite_z": 5000
+      }
+    },
+    "the function of script 13 reproduces the published specificity": {
+      "ok": true,
+      "value": {
+        "raw": 4.995132507623623e-08,
+        "centred": 4.995771357707568e-08
+      }
+    },
+    "snapshot trrust_rawdata.human.tsv": {
+      "ok": true,
+      "value": "9b909319ccc8e365"
+    },
+    "snapshot collectri_sp1.tsv": {
+      "ok": true,
+      "value": "ff45d4aa9febcda8"
+    },
+    "snapshot enrichr_ENCODE_ChEA.txt": {
+      "ok": true,
+      "value": "299fc1e69914e544"
+    },
+    "snapshot enrichr_TRANSFAC_JASPAR.txt": {
+      "ok": true,
+      "value": "f99290936d879b15"
+    },
+    "collection sizes": {
+      "ok": true,
+      "value": {
+        "TRRUST_v2": 472,
+        "CollecTRI": 1335,
+        "ENCODE_ChEA": 707,
+        "TRANSFAC_JASPAR": 3133
+      }
+    },
+    "the published top-200 reproduces Table 5": {
+      "ok": true,
+      "value": {
+        "computed": {
+          "TRRUST_v2": 11,
+          "CollecTRI": 40,
+          "ENCODE_ChEA": 21,
+          "TRANSFAC_JASPAR": 36
+        },
+        "published": {
+          "TRRUST_v2": 11,
+          "CollecTRI": 40,
+          "ENCODE_ChEA": 21,
+          "TRANSFAC_JASPAR": 36
+        }
+      }
+    }
+  },
+  "outputs_sha256": {
+    "gears_published_noisefree.csv": "87fbb47b3caaf1f7c7b3d0c0bcf45d8b3a7f423a26580ecad1e0347deaf81fe7",
+    "specificity_noisefree.csv": "20503c2a3b0590acecc566a4d41b49bbdc46eafe45dadb7612b87ec7c1d2e842",
+    "canonical_trivial_reference.tsv": "e56cec88f888296e61ea91dc802dcb02d82f19b2c818098776811a37bc5aad1d"
+  }
+}

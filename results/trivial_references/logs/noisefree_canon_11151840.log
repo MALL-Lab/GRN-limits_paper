@@ -1,0 +1,59 @@
+slurmstepd: info: Setting TMPDIR to /scratch/11151840. Previous errors about TMPDIR can be discarded
+=== c201-44 job 11151840 commit 765062bd5172d2bf27d0c7e9ac71f31c3d54199e sucio 0 ===
+2026-10-31T20:24:44+01:00
+[1] GEARS: datos, split y checkpoint publicado
+here1
+  [OK] ctrl_mean de la ejecucion publicada: 2.0648193377326152e-07
+  {'celulas_control': 10691, 'pearson_publicada_sin_ruido': 0.90886943528464, 'media_z2_publicada_frente_a_sin_ruido': 1.0049039406964735, 'genes_con_z_finito': 5000}
+[2] Especificidad entre las perturbaciones fuertes
+  [OK] la funcion del 13 reproduce la especificidad publicada: {'crudo': 4.995132507623623e-08, 'centrado': 4.995771357707568e-08}
+[3] Dianas canonicas
+  [OK] snapshot trrust_rawdata.human.tsv: 9b909319ccc8e365
+  [OK] snapshot collectri_sp1.tsv: ff45d4aa9febcda8
+  [OK] snapshot enrichr_ENCODE_ChEA.txt: 299fc1e69914e544
+  [OK] snapshot enrichr_TRANSFAC_JASPAR.txt: f99290936d879b15
+  [OK] tamano de las colecciones: {'TRRUST_v2': 472, 'CollecTRI': 1335, 'ENCODE_ChEA': 707, 'TRANSFAC_JASPAR': 3133}
+  [OK] el top-200 publicado reproduce la Tabla 5: {'aqui': {'TRRUST_v2': 11, 'CollecTRI': 40, 'ENCODE_ChEA': 21, 'TRANSFAC_JASPAR': 36}, 'publicado': {'TRRUST_v2': 11, 'CollecTRI': 40, 'ENCODE_ChEA': 21, 'TRANSFAC_JASPAR': 36}}
+        signature          source  signature_size  canonical_size  overlap  expected_random  fold_vs_random  hypergeom_p
+  gears_published       TRRUST_v2             200             472       11             4.72        2.330508 8.130553e-03
+  gears_published       CollecTRI             200            1335       40            13.35        2.996255 3.211486e-10
+  gears_published     ENCODE_ChEA             200             707       21             7.07        2.970297 8.899146e-06
+  gears_published TRANSFAC_JASPAR             200            3133       36            31.33        1.149058 2.052870e-01
+  gears_noisefree       TRRUST_v2             200             472       12             4.72        2.542373 2.924929e-03
+  gears_noisefree       CollecTRI             200            1335       39            13.35        2.921348 1.152729e-09
+  gears_noisefree     ENCODE_ChEA             200             707       19             7.07        2.687412 9.278548e-05
+  gears_noisefree TRANSFAC_JASPAR             200            3133       34            31.33        1.085222 3.292081e-01
+mbtrain_published       TRRUST_v2             200             472       12             4.72        2.542373 2.924929e-03
+mbtrain_published       CollecTRI             200            1335       38            13.35        2.846442 4.008867e-09
+mbtrain_published     ENCODE_ChEA             200             707       24             7.07        3.394625 1.804164e-07
+mbtrain_published TRANSFAC_JASPAR             200            3133       39            31.33        1.244813 8.323693e-02
+[fin]
+exit code: 0
+2026-10-31T20:30:08+01:00
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 11151840)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 11151840
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:23:48
+CPU Efficiency: 54.59% of 00:43:36 core-walltime
+Job Wall-clock time: 00:05:27
+Memory Utilized: 17.81 GB
+Memory Efficiency: 27.83% of 64.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

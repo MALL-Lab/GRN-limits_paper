@@ -1,0 +1,60 @@
+slurmstepd: info: Setting TMPDIR to /scratch/9644979. Previous errors about TMPDIR can be discarded
+=== nadig_enrich en c202-8 ===
+inicio: 2026-09-08T15:31:12+02:00
+scanpy 1.8.2 | scipy 1.12.0 | pandas 1.5.0
+Cargando Nadig HepG2 (5.6 GB): $STORE2/crispr-validation/nadig_jurkat_hepg2/GSE264667_hepg2_raw_singlecell_01.h5ad
+  shape completo: (145473, 9624)
+  celulas SP1=78  NT=4976
+  tabla DE: (9623, 5), significativos FDR<0.1: 119
+
+======================================================================
+CONTROL DE REGRESION: reproducir lo que el pilot 4 ya publica
+======================================================================
+  HEPG2C3A  n 634 vs 634 OK, Pearson -0.0233 vs -0.0230 OK
+  A549      n 692 vs 692 OK, Pearson +0.0070 vs +0.0070 OK
+  PANC1     n 852 vs 852 OK, Pearson -0.0213 vs -0.0210 OK
+
+======================================================================
+ENRIQUECIMIENTO DEL REGULON contra Nadig (umbral log2FC < -0.1)
+======================================================================
+  HEPG2C3A  regulon=  54  down= 3880  overlap= 28  esperado=21.77  fold=1.29  p=0.0566
+  A549      regulon=  78  down= 3880  overlap= 38  esperado=31.45  fold=1.21  p=0.0812
+  PANC1     regulon=  76  down= 3880  overlap= 36  esperado=30.64  fold=1.17  p=0.1275
+
+Escrito: $LUSTRE/grn_limits/scenic_plus/nadig_regulon_enrichment.tsv
+
+======================================================================
+CONTRASTE CON EL VALOR PUBLICADO (fila del pilot 4 de la Tabla 2)
+======================================================================
+  legacy (informe 2026-08-07): overlap=1  esperado=0.4  p=0.33
+  recalculado ahora          : overlap=28  esperado=21.77  p=0.0566
+  NO reproduce: hay que decidir cual va a la tabla
+Escrito: $LUSTRE/grn_limits/scenic_plus/nadig_regulon_enrichment_summary.md
+fin: 2026-09-08T15:34:31+02:00
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 9644979)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 9644979
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:00:23
+CPU Efficiency: 1.41% of 00:27:12 core-walltime
+Job Wall-clock time: 00:03:24
+Memory Utilized: 4.20 GB
+Memory Efficiency: 4.38% of 96.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

@@ -1,0 +1,2 @@
+drug,pearson,pearson_p_emp,pearson_q,top_pct_vs_non_sp1,percentile_vs_non_sp1,n_non_sp1_pool,n_higher_or_equal,criterion_1_met,criterion_1_ambiguous
+Plicamycin,0.0800462442557297,0.001,0.001303448275862,0.5367847411444142,0.4632152588555858,367,197,False,False

@@ -1,0 +1,2 @@
+regulon_size	down_observed	overlap	expected_random	fold_vs_random	hypergeom_p	down_threshold_log2fc	universe	line	ground_truth
+200	1961	27	47.562454523405286	0.5676746557878634	0.9999127638622348	-0.1	8246	K562	canonical

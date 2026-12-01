@@ -1,0 +1,4 @@
+	pearson_r_noSP1	pearson_r_noSP1	spearman_rho_noSP1	spearman_rho_noSP1	n_common	n_common
+ground_truth	canonical	legacy	canonical	legacy	canonical	legacy
+line						
+K562	-0.06368100017026794	-0.052153525702827434	-0.19712871369658366	-0.09612434826231613	3003.0	3003.0

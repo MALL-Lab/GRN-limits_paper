@@ -1,0 +1,388 @@
+slurmstepd: info: Setting TMPDIR to /scratch/6576400. Previous errors about TMPDIR can be discarded
+============================================================
+SCENIC+ OFFICIAL pipeline: A549
+SLURM job: 6576400, host: c211-28, started: 2026-04-24T20:51:33+02:00
+Python: $STORE2/conda/scenicplus/bin/python
+scenicplus: 1.0a2
+n_cpu: 16, mem: 98304 MB
+============================================================
+Master h5ad ausente, regenerando con paso 01...
+
+------------------------------------------------------------
+STEP: 01_extract_a549 (2026-04-24T20:51:34+02:00)
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    A549
+  TARGET_CELL_LINE:  CVCL_0023 (Lung)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+Dataset fingerprint (gene_metadata.parquet sha256 prefix): d6104d1ca570d948
+Gene vocabulary: 62710 genes
+
+Pass 1: counting CVCL_0023 cells per drug across 3388 parquets...
+  200/3388 scanned, 200 with target line, 95 drugs seen
+  400/3388 scanned, 400 with target line, 95 drugs seen
+  600/3388 scanned, 600 with target line, 95 drugs seen
+  800/3388 scanned, 800 with target line, 187 drugs seen
+  1000/3388 scanned, 1000 with target line, 187 drugs seen
+  1200/3388 scanned, 1200 with target line, 187 drugs seen
+  1400/3388 scanned, 1400 with target line, 280 drugs seen
+  1600/3388 scanned, 1600 with target line, 280 drugs seen
+  1800/3388 scanned, 1800 with target line, 280 drugs seen
+  2000/3388 scanned, 2000 with target line, 280 drugs seen
+  2200/3388 scanned, 2200 with target line, 280 drugs seen
+  2400/3388 scanned, 2400 with target line, 303 drugs seen
+  2600/3388 scanned, 2600 with target line, 303 drugs seen
+  2800/3388 scanned, 2800 with target line, 380 drugs seen
+  3000/3388 scanned, 3000 with target line, 380 drugs seen
+  3200/3388 scanned, 3200 with target line, 380 drugs seen
+
+Pass 1 done: 3388 parquets contain CVCL_0023, 380 distinct drug labels
+
+Keep criteria met:
+  DMSO labels kept:       2 (65802 cells)
+  Plicamycin labels kept: 1 (6564 cells)
+  Other drugs (n>=100):   377
+  Total drugs to extract: 380
+
+Subsample caps (Bernoulli, seed=20260418):
+  DMSO: 20000, Plicamycin: None, other: 500
+  Expected cells after subsample: ~220731
+
+Pass 2: extracting cells + building sparse matrix (streaming) for CVCL_0023...
+  Pre-allocating CSR buffers for up to 220731 cells x 6000 nnz each (~15.9 GB)
+  50/3388 processed, 2989 cells, 3241014 nnz
+  100/3388 processed, 6046 cells, 7082992 nnz
+  150/3388 processed, 9053 cells, 11171759 nnz
+  200/3388 processed, 12003 cells, 15201288 nnz
+  250/3388 processed, 14989 cells, 19193153 nnz
+  300/3388 processed, 17875 cells, 22550420 nnz
+  350/3388 processed, 20765 cells, 26007337 nnz
+  400/3388 processed, 23579 cells, 29245291 nnz
+  450/3388 processed, 26469 cells, 32322091 nnz
+  500/3388 processed, 29293 cells, 36443649 nnz
+  550/3388 processed, 32146 cells, 40635053 nnz
+  600/3388 processed, 35147 cells, 45008383 nnz
+  650/3388 processed, 38002 cells, 49162250 nnz
+  700/3388 processed, 40902 cells, 53492691 nnz
+  750/3388 processed, 44944 cells, 58119574 nnz
+  800/3388 processed, 49292 cells, 63055184 nnz
+  850/3388 processed, 53596 cells, 67889078 nnz
+  900/3388 processed, 57796 cells, 72882777 nnz
+  950/3388 processed, 61363 cells, 77442110 nnz
+  1000/3388 processed, 64849 cells, 82038431 nnz
+  1050/3388 processed, 68487 cells, 86849698 nnz
+  1100/3388 processed, 72066 cells, 91483371 nnz
+  1150/3388 processed, 75690 cells, 96385658 nnz
+  1200/3388 processed, 79257 cells, 100729095 nnz
+  1250/3388 processed, 82816 cells, 104719438 nnz
+  1300/3388 processed, 86287 cells, 108743907 nnz
+  1350/3388 processed, 89830 cells, 113016308 nnz
+  1400/3388 processed, 93191 cells, 117587631 nnz
+  1450/3388 processed, 95920 cells, 121000334 nnz
+  1500/3388 processed, 98745 cells, 124588642 nnz
+  1550/3388 processed, 101491 cells, 128055905 nnz
+  1600/3388 processed, 104223 cells, 131638975 nnz
+  1650/3388 processed, 107046 cells, 135130602 nnz
+  1700/3388 processed, 110169 cells, 138897367 nnz
+  1750/3388 processed, 113180 cells, 142513843 nnz
+  1800/3388 processed, 116300 cells, 146235450 nnz
+  1850/3388 processed, 119445 cells, 149996915 nnz
+  1900/3388 processed, 122552 cells, 153687496 nnz
+  1950/3388 processed, 125416 cells, 157530066 nnz
+  2000/3388 processed, 128241 cells, 161616474 nnz
+  2050/3388 processed, 130971 cells, 165433768 nnz
+  2100/3388 processed, 133671 cells, 169212932 nnz
+  2150/3388 processed, 136371 cells, 173088827 nnz
+  2200/3388 processed, 139071 cells, 176693489 nnz
+  2250/3388 processed, 141852 cells, 180307581 nnz
+  2300/3388 processed, 144967 cells, 184472475 nnz
+  2350/3388 processed, 148306 cells, 188761166 nnz
+  2400/3388 processed, 151614 cells, 193017706 nnz
+  2450/3388 processed, 154958 cells, 197492442 nnz
+  2500/3388 processed, 158201 cells, 201879963 nnz
+  2550/3388 processed, 161491 cells, 206241177 nnz
+  2600/3388 processed, 164380 cells, 209951878 nnz
+  2650/3388 processed, 166957 cells, 213501865 nnz
+  2700/3388 processed, 169617 cells, 217176687 nnz
+  2750/3388 processed, 172341 cells, 220928873 nnz
+  2800/3388 processed, 175503 cells, 225230518 nnz
+  2850/3388 processed, 179429 cells, 230566060 nnz
+  2900/3388 processed, 183396 cells, 235974098 nnz
+  2950/3388 processed, 187409 cells, 241334634 nnz
+  3000/3388 processed, 191193 cells, 246914585 nnz
+  3050/3388 processed, 194981 cells, 252495875 nnz
+  3100/3388 processed, 198734 cells, 257840399 nnz
+  3150/3388 processed, 202555 cells, 263318951 nnz
+  3200/3388 processed, 206342 cells, 269259002 nnz
+  3250/3388 processed, 210118 cells, 274245372 nnz
+  3300/3388 processed, 213979 cells, 278348053 nnz
+  3350/3388 processed, 217774 cells, 282355914 nnz
+
+Pass 2 done: 220564 cells extracted, 285653959 total nnz
+
+Assembling CSR matrix...
+  Sparse matrix: (220564, 62710), nnz=285653959 (2.07% density)
+  Unmapped tokens encountered: 220564
+
+Raw expression stats (pre-normalization):
+  max: 1053.000
+  mean (nonzero): 1.522
+  median (nonzero): 1.000
+  Row sum (total counts per cell): min=700.0 median=1708.0 max=17483.0
+
+Preprocessing: filter, normalize, log1p, HVG, PCA, UMAP, leiden...
+  Scale check passed: max=7.664
+
+Final AnnData: (220564, 33967)
+  DMSO cells:       25620
+  Plicamycin cells: 6564
+  Unique drugs:     380
+  Leiden clusters:  5
+
+Per-drug counts saved to $LUSTRE/grn_limits/per_drug_counts.csv
+
+Master h5ad saved to $LUSTRE/grn_limits/tahoe_CVCL_0023_master.h5ad
+  File size: 4745.0 MB
+
+Done.
+STEP 01_extract_a549 DONE at 2026-04-24T22:46:29+02:00
+
+------------------------------------------------------------
+STEP: 02_scenic_plus_official (2026-04-24T22:46:29+02:00)
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    A549
+  TARGET_CELL_LINE:  CVCL_0023 (Lung)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+
+======================================================================
+[t=0.0s] Step 1: Load scRNA + HVG selection
+======================================================================
+Loading scRNA master from $LUSTRE/grn_limits/tahoe_CVCL_0023_master.h5ad...
+  Shape: (220564, 33967)
+  Layers: ['counts_raw']
+  DMSO: 25620, Plicamycin: 6564
+  Using counts_raw layer
+
+Selecting 3000 HVGs...
+  HVG flavor used: seurat_v3
+  Forced 9 TFs into HVG: SP1, KLF5, TP53, SRSF2, SPI1, HIF1A, KLF8, E2F1, DNMT3A
+  Genes after HVG filter: 3009
+  Normalized + log1p. X range: [0.00, 8.80]
+  Downsampled to 25620 cells (all 25620 controls kept)
+  df_EXP shape: (25620, 3009)
+
+======================================================================
+[t=17.2s] Step 2: Load bulk ATAC consensus
+======================================================================
+  Consensus regions after merge: 58232
+
+======================================================================
+[t=17.5s] Step 3: Region-to-gene (proximal +/-10kb TSS)
+======================================================================
+  Region-to-gene pairs (+/-10kb): 32476 regions
+
+======================================================================
+[t=18.2s] Step 4: pycistarget motif enrichment
+======================================================================
+2026-04-24 22:47:00,713 cisTarget    INFO     Reading cisTarget database
+  cisTargetDatabase loaded
+2026-04-24 22:56:28,887 cisTarget    INFO     Running cisTarget for A549_consensus which has 111007 regions
+2026-04-24 22:57:07,261 cisTarget    INFO     Annotating motifs for A549_consensus
+2026-04-24 22:57:19,124 cisTarget    INFO     Getting cistromes for A549_consensus
+  motif_enrichment shape: (141, 8)
+  Cistromes: 244 TFs
+  SP1 cistrome: 22099 regions
+  TFs with motif-proximal genes: 244
+  SP1 motif-proximal genes: 22866
+
+======================================================================
+[t=647.0s] Step 5: TF-to-gene GBM regression (arboreto GBM via scenicplus.TF_to_gene)
+======================================================================
+  TFs for GBM regression: 34
+  n_cpu: 16  temp_dir: /scratch/6576400/scplus_tf2g_A549
+2026-04-24 22:57:43,098 TF2G         INFO     Calculating TF-to-gene importance
+2026-04-24 22:58:57,986 TF2G         INFO     Adding correlation coefficients to adjacencies.
+2026-04-24 22:58:58,975 TF2G         INFO     Warning: adding TFs as their own target to adjecencies matrix. Importance values will be max + 1e-05
+  GBM done in 76.0s
+  TF-to-gene shape: (84787, 5)
+  columns: ['TF', 'target', 'importance', 'regulation', 'rho']
+     TF           target  importance  regulation       rho
+0  ATF3  ENSG00000289524    0.053948           0 -0.002187
+1  ATF3             ARSG    0.184470           0 -0.004130
+2  ATF3             PLAT    0.184463           0  0.009062
+3  ATF3           IQGAP2    0.439826           0  0.001354
+4  ATF3  ENSG00000253693    0.439868           0  0.004228
+  Saved: $LUSTRE/grn_limits/scenic_plus/tf2g_official_A549.tsv
+
+======================================================================
+[t=744.4s] Step 6: Build eRegulons
+======================================================================
+  tf2g column mapping: TF=TF, target=target, importance=importance, rho=rho
+  eRegulons with >=5 motif-filtered targets: 29
+
+  === SP1 eRegulon (OFFICIAL) ===
+  n_targets: 200
+  importance range: [0.8753, 9.3031]
+  Top 15 by importance:
+         target  importance  motif_hit       rho
+           LGR5    9.303145       True  0.007566
+           PLAT    8.687019       True -0.002816
+ENSG00000283573    8.382868       True  0.010681
+          MROH9    6.095452       True  0.000582
+      OSTM1-AS1    5.874582       True  0.007874
+         THEM7P    5.015230       True -0.000734
+          FGF14    4.690008       True  0.007614
+          EPHA6    4.323868       True -0.002351
+           H1-2    4.205318       True  0.027029
+ENSG00000229262    3.588487       True  0.003406
+ENSG00000246090    3.546001       True  0.006328
+          PDE2A    3.526190       True  0.004118
+          TESK2    3.424266       True  0.011839
+         ZBTB16    3.119888       True  0.012491
+         GPR156    2.999163       True  0.009447
+  Saved eRegulons table: $LUSTRE/grn_limits/scenic_plus/eregulons_official_A549.tsv
+
+======================================================================
+[t=744.8s] Step 7: Simulate SP1 KO
+======================================================================
+  Target genes with at least one TF regulator: 1541
+  Training GBM gene expression models...
+  Trained 1541 regressors in 920.6s
+  Control cells for simulation: 25620
+  Running simulate_perturbation (n_iter=3)...
+  Simulation done in 165.9s. shape: (25620, 3009)
+
+  Signature saved: $LUSTRE/grn_limits/scenic_plus/sp1_ko_signature_scenicplus_official.csv
+  shape: (3009, 2)
+  Up (>0.01): 0  Down (<-0.01): 37
+  SP1 delta: -0.4348
+  Top 10 DOWN:
+   gene  delta_mean
+    SP1   -0.434773
+   MDM2   -0.040169
+   GBE1   -0.030388
+PRELID2   -0.027714
+  PTGR1   -0.025282
+ TXNRD1   -0.022960
+  APOL2   -0.022462
+ LARGE1   -0.021954
+  LAMB3   -0.021139
+  PPM1D   -0.021057
+
+  Top 10 UP:
+    gene  delta_mean
+  FBXL17    0.002241
+  IGFBP7    0.002293
+   ANXA4    0.003174
+   NR5A2    0.003350
+    OAS3    0.003775
+   BICC1    0.003969
+    PLD1    0.005077
+ARHGAP26    0.005786
+ARHGAP42    0.007072
+    IFI6    0.007281
+
+======================================================================
+[t=1832.7s] Step 8: Overlap test vs canonical SP1
+======================================================================
+  SCENIC+ official SP1 regulon: 200 targets
+
+  --- TRRUST v2 ---
+    TRRUST SP1 canonical targets: 472
+
+  --- CollecTRI ---
+    decoupler.get_collectri failed: No module named 'decoupler'
+    CollecTRI SP1 targets (via omnipath API): 1335
+
+  --- ENCODE+ChEA consensus (Enrichr) ---
+    ENCODE+ChEA SP1 consensus targets: 707
+
+  --- TRANSFAC and JASPAR PWMs (Enrichr) ---
+    TRANSFAC+JASPAR SP1 targets: 3133
+
+  === OVERLAP RESULTS ===
+    TRRUST_v2: overlap=13/472 (2.8% of canonical), fold=2.75x, p=9.71e-04
+    CollecTRI: overlap=28/1335 (2.1% of canonical), fold=2.10x, p=1.59e-04
+    ENCODE_ChEA: overlap=1/707 (0.1% of canonical), fold=0.14x, p=9.99e-01
+    TRANSFAC_JASPAR: overlap=31/3133 (1.0% of canonical), fold=0.99x, p=5.56e-01
+
+  Saved overlap test: $LUSTRE/grn_limits/scenic_plus/overlap_test_official_A549.tsv
+
+  === TOP-20 OVERLAP RESULTS ===
+    TRRUST_v2 (top20): overlap=1/472 (0.2% of canonical), fold=2.12x, p=3.80e-01
+    CollecTRI (top20): overlap=1/1335 (0.1% of canonical), fold=0.75x, p=7.49e-01
+    ENCODE_ChEA (top20): overlap=0/707 (0.0% of canonical), fold=0.00x, p=1.00e+00
+    TRANSFAC_JASPAR (top20): overlap=2/3133 (0.1% of canonical), fold=0.64x, p=8.44e-01
+  Saved top-20 overlap: $LUSTRE/grn_limits/scenic_plus/overlap_test_official_A549_top20.tsv
+
+======================================================================
+[t=1843.5s] Step 9: Save pickle
+======================================================================
+  Saved pickle: $LUSTRE/grn_limits/scenic_plus/scplus_obj_official_A549.pkl
+
+======================================================================
+DONE (A549) in 1843.6s (30.7 min)
+======================================================================
+STEP 02_scenic_plus_official DONE at 2026-04-24T23:17:23+02:00
+
+============================================================
+SCENIC+ OFFICIAL A549 DONE at 2026-04-24T23:17:23+02:00
+============================================================
+-rw-r--r-- 1 <user> ulc 186K Apr 24 22:58 $LUSTRE/grn_limits/scenic_plus/eregulons_official_A549.tsv
+-rw-r--r-- 1 <user> ulc  453 Apr 24 23:17 $LUSTRE/grn_limits/scenic_plus/overlap_test_official_A549_top20.tsv
+-rw-r--r-- 1 <user> ulc  490 Apr 24 23:17 $LUSTRE/grn_limits/scenic_plus/overlap_test_official_A549.tsv
+-rw-r--r-- 1 <user> ulc 190K Apr 24 23:17 $LUSTRE/grn_limits/scenic_plus/scplus_obj_official_A549.pkl
+-rw-r--r-- 1 <user> ulc  53K Apr 24 23:17 $LUSTRE/grn_limits/scenic_plus/sp1_ko_signature_scenicplus_official.csv
+-rw-r--r-- 1 <user> ulc 4.7M Apr 24 22:58 $LUSTRE/grn_limits/scenic_plus/tf2g_official_A549.tsv
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 6576400)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 6576400
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 02:38:28
+CPU Efficiency: 6.79% of 1-14:54:24 core-walltime
+Job Wall-clock time: 02:25:54
+Memory Utilized: 21.52 GB
+Memory Efficiency: 22.41% of 96.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

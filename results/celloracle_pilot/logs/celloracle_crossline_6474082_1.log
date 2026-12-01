@@ -1,0 +1,570 @@
+slurmstepd: info: Setting TMPDIR to /scratch/6474082. Previous errors about TMPDIR can be discarded
+============================================================
+RONDA 2 task 1: SW480
+SLURM job: 6474082, host: c202-7, started: 2026-04-19T12:18:21+02:00
+OUT_DIR: $LUSTRE/grn_limits/r2/SW480
+CellOracle: 0.20.0
+============================================================
+
+------------------------------------------------------------
+STEP (SW480): 01_extract
+Started: 2026-04-19T12:19:57+02:00
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    SW480
+  TARGET_CELL_LINE:  CVCL_0546 (Bowel)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/SW480
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+Dataset fingerprint (gene_metadata.parquet sha256 prefix): d6104d1ca570d948
+Gene vocabulary: 62710 genes
+
+Pass 1: counting CVCL_0546 cells per drug across 3388 parquets...
+  200/3388 scanned, 200 with target line, 95 drugs seen
+  400/3388 scanned, 400 with target line, 95 drugs seen
+  600/3388 scanned, 600 with target line, 95 drugs seen
+  800/3388 scanned, 800 with target line, 187 drugs seen
+  1000/3388 scanned, 1000 with target line, 187 drugs seen
+  1200/3388 scanned, 1200 with target line, 187 drugs seen
+  1400/3388 scanned, 1400 with target line, 280 drugs seen
+  1600/3388 scanned, 1600 with target line, 280 drugs seen
+  1800/3388 scanned, 1800 with target line, 280 drugs seen
+  2000/3388 scanned, 2000 with target line, 280 drugs seen
+  2200/3388 scanned, 2200 with target line, 280 drugs seen
+  2400/3388 scanned, 2400 with target line, 303 drugs seen
+  2600/3388 scanned, 2600 with target line, 303 drugs seen
+  2800/3388 scanned, 2800 with target line, 380 drugs seen
+  3000/3388 scanned, 3000 with target line, 380 drugs seen
+  3200/3388 scanned, 3200 with target line, 380 drugs seen
+
+Pass 1 done: 3388 parquets contain CVCL_0546, 380 distinct drug labels
+
+Keep criteria met:
+  DMSO labels kept:       2 (157258 cells)
+  Plicamycin labels kept: 1 (16863 cells)
+  Other drugs (n>=100):   377
+  Total drugs to extract: 380
+
+Subsample caps (Bernoulli, seed=20260418):
+  DMSO: 20000, Plicamycin: None, other: 500
+  Expected cells after subsample: ~243397
+
+Pass 2: extracting cells + building sparse matrix (streaming) for CVCL_0546...
+  Pre-allocating CSR buffers for up to 243397 cells x 6000 nnz each (~17.5 GB)
+  50/3388 processed, 2785 cells, 3167933 nnz
+  100/3388 processed, 5626 cells, 6824659 nnz
+  150/3388 processed, 8585 cells, 10910995 nnz
+  200/3388 processed, 11558 cells, 14990216 nnz
+  250/3388 processed, 14397 cells, 18749432 nnz
+  300/3388 processed, 16844 cells, 21816901 nnz
+  350/3388 processed, 19336 cells, 24964726 nnz
+  400/3388 processed, 21699 cells, 27876621 nnz
+  450/3388 processed, 23942 cells, 30530616 nnz
+  500/3388 processed, 26826 cells, 34743315 nnz
+  550/3388 processed, 29698 cells, 38943185 nnz
+  600/3388 processed, 32625 cells, 43320345 nnz
+  650/3388 processed, 35525 cells, 47662988 nnz
+  700/3388 processed, 38507 cells, 52134685 nnz
+  750/3388 processed, 43190 cells, 58056852 nnz
+  800/3388 processed, 48098 cells, 64253913 nnz
+  850/3388 processed, 53006 cells, 70318244 nnz
+  900/3388 processed, 58001 cells, 76886995 nnz
+  950/3388 processed, 62723 cells, 83179079 nnz
+  1000/3388 processed, 67493 cells, 89668711 nnz
+  1050/3388 processed, 72250 cells, 96164999 nnz
+  1100/3388 processed, 77109 cells, 102642966 nnz
+  1150/3388 processed, 81981 cells, 109508679 nnz
+  1200/3388 processed, 86645 cells, 115499319 nnz
+  1250/3388 processed, 90936 cells, 120614293 nnz
+  1300/3388 processed, 95162 cells, 125734531 nnz
+  1350/3388 processed, 99470 cells, 131147835 nnz
+  1400/3388 processed, 103487 cells, 136735547 nnz
+  1450/3388 processed, 106509 cells, 140591006 nnz
+  1500/3388 processed, 109482 cells, 144447421 nnz
+  1550/3388 processed, 112461 cells, 148345336 nnz
+  1600/3388 processed, 115556 cells, 152517463 nnz
+  1650/3388 processed, 118474 cells, 156214185 nnz
+  1700/3388 processed, 121443 cells, 159974600 nnz
+  1750/3388 processed, 124322 cells, 163509144 nnz
+  1800/3388 processed, 127152 cells, 167098395 nnz
+  1850/3388 processed, 129982 cells, 170686255 nnz
+  1900/3388 processed, 132847 cells, 174293706 nnz
+  1950/3388 processed, 135621 cells, 178146419 nnz
+  2000/3388 processed, 138453 cells, 182308311 nnz
+  2050/3388 processed, 141285 cells, 186354978 nnz
+  2100/3388 processed, 144156 cells, 190494970 nnz
+  2150/3388 processed, 147060 cells, 194721313 nnz
+  2200/3388 processed, 149928 cells, 198644364 nnz
+  2250/3388 processed, 152775 cells, 202495420 nnz
+  2300/3388 processed, 156848 cells, 208210101 nnz
+  2350/3388 processed, 161984 cells, 215257559 nnz
+  2400/3388 processed, 167277 cells, 222435631 nnz
+  2450/3388 processed, 172489 cells, 229837315 nnz
+  2500/3388 processed, 177777 cells, 237571775 nnz
+  2550/3388 processed, 182923 cells, 244803651 nnz
+  2600/3388 processed, 186326 cells, 249304380 nnz
+  2650/3388 processed, 189192 cells, 253228690 nnz
+  2700/3388 processed, 192068 cells, 257213022 nnz
+  2750/3388 processed, 195046 cells, 261340535 nnz
+  2800/3388 processed, 198453 cells, 265917624 nnz
+  2850/3388 processed, 202613 cells, 271529224 nnz
+  2900/3388 processed, 206791 cells, 277140249 nnz
+  2950/3388 processed, 210860 cells, 282508218 nnz
+  3000/3388 processed, 214831 cells, 288266848 nnz
+  3050/3388 processed, 218509 cells, 293544198 nnz
+  3100/3388 processed, 222293 cells, 298754101 nnz
+  3150/3388 processed, 226028 cells, 303992377 nnz
+  3200/3388 processed, 229799 cells, 309667609 nnz
+  3250/3388 processed, 233349 cells, 314377029 nnz
+  3300/3388 processed, 236575 cells, 317929178 nnz
+  3350/3388 processed, 239748 cells, 321435704 nnz
+
+Pass 2 done: 242344 cells extracted, 324579619 total nnz
+
+Assembling CSR matrix...
+  Sparse matrix: (242344, 62710), nnz=324579619 (2.14% density)
+  Unmapped tokens encountered: 242344
+
+Raw expression stats (pre-normalization):
+  max: 2028.000
+  mean (nonzero): 1.467
+  median (nonzero): 1.000
+  Row sum (total counts per cell): min=700.0 median=1600.0 max=19228.0
+
+Preprocessing: filter, normalize, log1p, HVG, PCA, UMAP, leiden...
+  Scale check passed: max=7.893
+
+Final AnnData: (242344, 34997)
+  DMSO cells:       37910
+  Plicamycin cells: 16863
+  Unique drugs:     380
+  Leiden clusters:  7
+
+Per-drug counts saved to $LUSTRE/grn_limits/r2/SW480/per_drug_counts.csv
+
+Master h5ad saved to $LUSTRE/grn_limits/r2/SW480/tahoe_CVCL_0546_master.h5ad
+  File size: 5373.7 MB
+
+Done.
+STEP 01_extract DONE at 2026-04-19T13:54:53+02:00
+
+------------------------------------------------------------
+STEP (SW480): 02_infer_grn
+Started: 2026-04-19T13:54:53+02:00
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    SW480
+  TARGET_CELL_LINE:  CVCL_0546 (Bowel)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/SW480
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+
+Loading $LUSTRE/grn_limits/r2/SW480/tahoe_CVCL_0546_master.h5ad...
+  Shape: (242344, 34997)
+  Clusters: 7
+
+Building promoter-based base GRN...
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+  Base GRN: 37003 peaks x 1094 TFs
+  After filtering to dataset genes: 28888 peaks
+Selecting highly variable genes...
+  Forced 9 TFs into HVG: SP1, KLF5, TP53, SRSF2, SPI1, HIF1A, KLF8, E2F1, DNMT3A
+  Genes after HVG filter: 3009
+  Base GRN after HVG filter: 2428 peaks
+
+Re-initializing CellOracle with HVG data...
+Performing PCA...
+KNN imputation...
+
+GRN inference complete.
+  Clusters with GRN: 7
+    Cluster 0: 29224 significant edges
+    Cluster 1: 29224 significant edges
+    Cluster 2: 29224 significant edges
+    Cluster 3: 29224 significant edges
+    Cluster 4: 29224 significant edges
+    Cluster 5: 29224 significant edges
+    Cluster 6: 29224 significant edges
+
+Preparing GRN for simulation...
+Simulating SP1 knockout...
+  Perturbation simulation complete.
+  Simulated expression saved to $LUSTRE/grn_limits/r2/SW480/perturbation_SP1_KO_simulated.csv.gz
+
+  Available obsm keys: ['X_pca', 'X_umap']
+  Available layers: ['counts_raw', 'raw_count', 'normalized_count', 'imputed_count', 'simulation_input', 'simulated_count', 'delta_X']
+
+Oracle object saved to $LUSTRE/grn_limits/r2/SW480/oracle_CVCL_0546.celloracle.oracle
+Links saved to $LUSTRE/grn_limits/r2/SW480/links_CVCL_0546.celloracle.links
+
+Done!
+STEP 02_infer_grn DONE at 2026-04-19T15:26:54+02:00
+
+------------------------------------------------------------
+STEP (SW480): 03_validate_perturbation
+Started: 2026-04-19T15:26:54+02:00
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    SW480
+  TARGET_CELL_LINE:  CVCL_0546 (Bowel)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/SW480
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+
+Loading oracle object from $LUSTRE/grn_limits/r2/SW480/oracle_CVCL_0546.celloracle.oracle...
+  Oracle adata: (242344, 3009)
+  Layers available: ['counts_raw', 'raw_count', 'normalized_count', 'imputed_count', 'simulation_input', 'simulated_count', 'delta_X']
+
+SP1 KO signature: 3009 genes
+  up   (delta > +0.01): 19
+  down (delta < -0.01): 348
+  top 5 down:   gene  delta_mean
+   SP1   -0.222065
+   KIZ   -0.162365
+ AHNAK   -0.141405
+  ANLN   -0.127762
+DIAPH3   -0.126974
+  top 5 up:     gene  delta_mean
+SHISA9    0.027817
+TSPAN5    0.030147
+ CCND1    0.034820
+  NAV2    0.036725
+  HES1    0.039809
+
+Signature saved to $LUSTRE/grn_limits/r2/SW480/sp1_ko_signature.csv
+
+Loading master h5ad from $LUSTRE/grn_limits/r2/SW480/tahoe_CVCL_0546_master.h5ad...
+  Shape: (242344, 34997)
+  Layers: ['counts_raw']
+  DMSO cells: 37910
+  Plicamycin cells: 16863
+
+Genes shared (CellOracle x master h5ad): 3009
+
+Computing per-drug deltas (n >= 100)...
+  Eligible drugs (non-DMSO, n >= 100): 378
+  Excluded low-power drugs reported in low_power_drugs.csv: 0
+
+Running permutation tests (N=1000, seed=20260418)...
+  20/378 drugs processed
+  40/378 drugs processed
+  60/378 drugs processed
+  80/378 drugs processed
+  100/378 drugs processed
+  120/378 drugs processed
+  140/378 drugs processed
+  160/378 drugs processed
+  180/378 drugs processed
+  200/378 drugs processed
+  220/378 drugs processed
+  240/378 drugs processed
+  260/378 drugs processed
+  280/378 drugs processed
+  300/378 drugs processed
+  320/378 drugs processed
+  340/378 drugs processed
+  360/378 drugs processed
+
+Applying BH global FDR (alpha=0.1)...
+
+Results saved to $LUSTRE/grn_limits/r2/SW480/sp1_ko_vs_real_drugs.csv
+
+======================================================================
+SUMMARY: SP1 KO vs 378 drugs (n>=100)
+======================================================================
+  Mean Pearson:     +0.0300
+  Median Pearson:   +0.0305
+  Fraction r > 0:   57.94%
+  Drugs with q<0.1 (Pearson): 316
+
+Top 10 by Pearson (most similar to SP1 KO):
+  Dinaciclib                          r=+0.4299 q=0.00e+00 n=501
+  PH-797804                           r=+0.3699 q=0.00e+00 n=491
+  GSK1059615                          r=+0.3650 q=0.00e+00 n=484
+  Ipatasertib                         r=+0.3354 q=0.00e+00 n=483
+  Pemigatinib                         r=+0.3254 q=0.00e+00 n=491
+  Futibatinib                         r=+0.3079 q=0.00e+00 n=508
+  TAK-901                             r=+0.3041 q=0.00e+00 n=491
+  Tomivosertib                        r=+0.2809 q=0.00e+00 n=479
+  Bentamapimod                        r=+0.2793 q=0.00e+00 n=539
+  Vandetanib                          r=+0.2749 q=0.00e+00 n=470
+
+Bottom 10 by Pearson (most opposite):
+  Anethole trithione                  r=-0.1998 q=0.00e+00 n=477
+  Daidzin                             r=-0.2014 q=0.00e+00 n=502
+  Bicalutamide                        r=-0.2069 q=0.00e+00 n=477
+  Methyl aminolevulinate (hydrochloride) r=-0.2079 q=0.00e+00 n=508
+  Aspirin                             r=-0.2146 q=0.00e+00 n=478
+  olaparib                            r=-0.2155 q=0.00e+00 n=481
+  Pentagastrin                        r=-0.2175 q=0.00e+00 n=487
+  Paclitaxel                          r=-0.2293 q=0.00e+00 n=501
+  Vemurafenib                         r=-0.2302 q=0.00e+00 n=511
+  Tirabrutinib                        r=-0.2725 q=0.00e+00 n=529
+
+======================================================================
+PRIMARY COMPARATOR: Plicamycin (SP1 inhibitor)
+======================================================================
+  Plicamycin: r=-0.1717 perm_p=0.0000 q=0.00e+00 n=16863
+
+Plicamycin comparison saved to $LUSTRE/grn_limits/r2/SW480/sp1_ko_vs_plicamycin.csv
+
+Done.
+STEP 03_validate_perturbation DONE at 2026-04-19T15:37:58+02:00
+
+------------------------------------------------------------
+STEP (SW480): drug_annotation
+Started: 2026-04-19T15:37:58+02:00
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    SW480
+  TARGET_CELL_LINE:  CVCL_0546 (Bowel)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/SW480
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+
+Loading $LUSTRE/grn_limits/r2/SW480/tahoe_CVCL_0546_master.h5ad...
+  Shape: (242344, 34997)
+  Unique drugs in master: 380
+
+======================================================================
+DRUG ANNOTATION SUMMARY
+======================================================================
+  direct                   :   1 drugs,   16863 cells
+  indirect_other           :   7 drugs,    3480 cells
+  indirect_MDM2_p53        :   3 drugs,    1475 cells
+  control                  :   2 drugs,   37910 cells
+  none                     : 367 drugs,  182616 cells
+
+  SP1-related drugs: 11
+  Non-SP1 pool size: 367
+
+Annotation saved to $LUSTRE/grn_limits/r2/SW480/drug_annotation.csv
+
+Done.
+STEP drug_annotation DONE at 2026-04-19T15:38:07+02:00
+
+------------------------------------------------------------
+STEP (SW480): 05_gene_overlap
+Started: 2026-04-19T15:38:07+02:00
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    SW480
+  TARGET_CELL_LINE:  CVCL_0546 (Bowel)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/SW480
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+
+Loading $LUSTRE/grn_limits/r2/SW480/tahoe_CVCL_0546_master.h5ad...
+  Shape: (242344, 34997)
+  Plicamycin cells: 16863
+  DMSO cells: 37910
+
+Running Wilcoxon DE Plicamycin (16863) vs DMSO (37910)...
+  Full DE table saved to $LUSTRE/grn_limits/r2/SW480/plicamycin_de.csv
+
+  Plicamycin significantly downregulated (FDR<0.1, logfc<0): 347
+  Top 30 selected: 30 (may be fewer if DE yields less)
+  Genes with padj<0.1 AND logfc<-0.1: 317
+
+Loading CellOracle signature from $LUSTRE/grn_limits/r2/SW480/sp1_ko_signature.csv...
+  Top 100 CellOracle downregulated: 100
+
+Shared gene universe: 3009
+  Real drug top-down in universe:  22
+  CellOracle top-down in universe: 100
+
+======================================================================
+GENE-SET OVERLAP (Criterion 2)
+======================================================================
+  Overlap:          1/22 (fraction recovered = 4.55%)
+  Expected (null):  0.73
+  Enrichment:       1.37x
+  Hypergeom p:      5.26e-01
+  Threshold:        fraction >= 0.3 AND p < 0.01
+  Criterion 2 met:  False
+
+  Overlapping genes: ITPR2
+
+Result saved to $LUSTRE/grn_limits/r2/SW480/gene_overlap_plicamycin.csv
+
+Done.
+STEP 05_gene_overlap DONE at 2026-04-19T15:40:37+02:00
+
+------------------------------------------------------------
+STEP (SW480): 06_specificity
+Started: 2026-04-19T15:40:37+02:00
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    SW480
+  TARGET_CELL_LINE:  CVCL_0546 (Bowel)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/SW480
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+
+Loading drug vs KO correlations from $LUSTRE/grn_limits/r2/SW480/sp1_ko_vs_real_drugs.csv...
+  Drugs: 378
+Loading drug annotations from $LUSTRE/grn_limits/r2/SW480/drug_annotation.csv...
+  Drugs annotated: 380
+
+Merged annotations summary:
+none                 367
+indirect_other         7
+indirect_MDM2_p53      3
+direct                 1
+
+Non-SP1 drug pool size: 367
+
+======================================================================
+CRITERION 1: SPECIFICITY OF PLICAMYCIN vs NON-SP1 POOL
+======================================================================
+
+  Plicamycin
+    r = -0.1717, perm_p = 0.0000
+    Rank vs non-SP1 pool (n=367): top 95.1% (percentile 4.9%)
+    Threshold top <= 10% (ambiguous zone 10%-20%)
+    Criterion 1: NOT_MET
+
+Full ranking saved to $LUSTRE/grn_limits/r2/SW480/specificity_ranking.csv
+Plicamycin specificity saved to $LUSTRE/grn_limits/r2/SW480/specificity_plicamycin.csv
+
+Done.
+STEP 06_specificity DONE at 2026-04-19T15:40:38+02:00
+
+------------------------------------------------------------
+STEP (SW480): 07_verdict
+Started: 2026-04-19T15:40:38+02:00
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    SW480
+  TARGET_CELL_LINE:  CVCL_0546 (Bowel)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/SW480
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+Top 5 CellOracle downregulated targets: ['SP1', 'KIZ', 'AHNAK', 'ANLN', 'DIAPH3']
+
+Verdict written to $LUSTRE/grn_limits/r2/SW480/verdict.md
+
+======================================================================
+GLOBAL DECISION: NEGATIVE
+======================================================================
+  Criterion 1 (specificity): NOT MET
+  Criterion 2 (gene overlap): NOT MET
+  Criterion 3 (top-5 reproducibility): NOT MET
+
+Done.
+STEP 07_verdict DONE at 2026-04-19T15:40:38+02:00
+
+============================================================
+RONDA 2 task 1 (SW480) COMPLETE
+Finished: 2026-04-19T15:40:38+02:00
+============================================================
+-rw-r--r-- 1 <user> ulc  28K Apr 19 15:38 $LUSTRE/grn_limits/r2/SW480/drug_annotation.csv
+-rw-r--r-- 1 <user> ulc  251 Apr 19 15:40 $LUSTRE/grn_limits/r2/SW480/gene_overlap_plicamycin.csv
+-rw-r--r-- 1 <user> ulc   13 Apr 19 15:31 $LUSTRE/grn_limits/r2/SW480/low_power_drugs.csv
+-rw-r--r-- 1 <user> ulc 7.2K Apr 19 13:54 $LUSTRE/grn_limits/r2/SW480/per_drug_counts.csv
+-rw-r--r-- 1 <user> ulc 2.0M Apr 19 15:40 $LUSTRE/grn_limits/r2/SW480/plicamycin_de.csv
+-rw-r--r-- 1 <user> ulc  71K Apr 19 15:29 $LUSTRE/grn_limits/r2/SW480/sp1_ko_signature.csv
+-rw-r--r-- 1 <user> ulc  196 Apr 19 15:37 $LUSTRE/grn_limits/r2/SW480/sp1_ko_vs_plicamycin.csv
+-rw-r--r-- 1 <user> ulc  38K Apr 19 15:37 $LUSTRE/grn_limits/r2/SW480/sp1_ko_vs_real_drugs.csv
+-rw-r--r-- 1 <user> ulc  248 Apr 19 15:40 $LUSTRE/grn_limits/r2/SW480/specificity_plicamycin.csv
+-rw-r--r-- 1 <user> ulc  44K Apr 19 15:40 $LUSTRE/grn_limits/r2/SW480/specificity_ranking.csv
+-rw-r--r-- 1 <user> ulc 5.1G Apr 19 13:54 $LUSTRE/grn_limits/r2/SW480/tahoe_CVCL_0546_master.h5ad
+-rw-r--r-- 1 <user> ulc 1.9K Apr 19 15:40 $LUSTRE/grn_limits/r2/SW480/verdict.md
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 6474082)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 6474082
+Array Job ID: 6474082_1
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 04:11:55
+CPU Efficiency: 15.56% of 1-02:58:40 core-walltime
+Job Wall-clock time: 03:22:20
+Memory Utilized: 66.44 GB
+Memory Efficiency: 69.21% of 96.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

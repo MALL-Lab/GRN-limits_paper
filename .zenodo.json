@@ -1,0 +1,76 @@
+{
+  "title": "GRN-limits: analysis code and results of 'Neither network inference nor perturbation transfer predicts the specific effect of a transcription factor knockout'",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
+  "description": "<p>Code, derived results and manuscript sources of the manuscript <em>Neither network inference nor perturbation transfer predicts the specific effect of a transcription factor knockout</em> (Fernandez-Lozano). The study holds gene regulatory network inference from observational single-cell data (CellOracle and an adaptation of SCENIC+) and a perturbation-trained model (GEARS) to the same standard, the measured CRISPRi knockout of SP1 in the same cells. Every number, table and figure of the manuscript regenerates from the derived results with one command. No input data are included.</p>",
+  "creators": [
+    {
+      "name": "Fernandez-Lozano, Carlos",
+      "orcid": "0000-0003-0413-5677",
+      "affiliation": "Department of Computer Science and Information Technologies, Universidade da Coruña, A Coruña, Spain, and Institute of Biomedical Research of A Coruña (INIBIC), A Coruña University Hospital (CHUAC), A Coruña, Spain"
+    }
+  ],
+  "keywords": [
+    "gene regulatory networks",
+    "Perturb-seq",
+    "transcription factor knockout",
+    "benchmarking",
+    "transfer learning",
+    "CellOracle",
+    "SCENIC+",
+    "GEARS"
+  ],
+  "notes": "Licences: code (the Python, shell and SLURM job scripts in scripts/ and paper/build_paper.sh) under MIT. Results, figures, manuscript sources and documentation under CC BY 4.0. The LaTeX class and styles in paper/latex/theme/ and the curated collections in snapshots/ are third-party material under their own licences, see THIRD_PARTY_NOTICES.md. Funding: grant PID2024-162441OA-I00 funded by MICIU/AEI/10.13039/501100011033 and by ERDF/EU, and RePo-SUDOE (S1/1.1/P0033), co-financed by the Interreg Sudoe Programme through the European Regional Development Fund (ERDF). This research project was made possible through the access granted by the Galician Supercomputing Center (CESGA) to its supercomputing infrastructure.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/MALL-Lab/GRN-limits_paper/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.25452/figshare.plus.20029387",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264667",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/tahoebio/Tahoe-100M",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1101/2025.02.20.639398",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://dataverse.harvard.edu/api/access/datafile/7458695",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1093/nar/gkx1013",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/nar/gkad841",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ]
+}

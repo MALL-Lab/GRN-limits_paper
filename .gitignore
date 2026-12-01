@@ -1,0 +1,50 @@
+# Primary data, not redistributed (see docs/DATA.md)
+*.h5ad
+*.h5mu
+*.loom
+*.mtx
+*.pkl
+*.rds
+data/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+
+# Exception: the SLURM logs of the pilots are part of the record of each run
+!results/**/*.log
+!results/**/*.err
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+missfont.log
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# System
+.DS_Store
+Thumbs.db
+
+# .bst copied by build_paper.sh from theme/ (bibtex does not look there)
+paper/latex/bxv_abbrvnat.bst
+
+# The figures are written by scripts/make_figures.py from the JSON records, and
+# are versioned because compiling the manuscript needs them.
+
+# PDFs of the cited references, not versioned (publishers' rights and size)
+papers/*.pdf
+
+# Intermediate PDF of the compilation. The output is paper/manuscript.pdf
+paper/latex/00_Article_Merge.pdf
+
+# Cache of the third-party curated collections (TRRUST, CollecTRI, Enrichr).
+# The redistributable ones are versioned in snapshots/.
+.cache/

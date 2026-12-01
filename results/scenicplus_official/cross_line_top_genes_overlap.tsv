@@ -1,0 +1,9 @@
+comparison	direction	top_n	overlap_count	overlap_genes
+all3	down	30	1	SP1
+A549_vs_PANC1	down	30	1	SP1
+A549_vs_HEPG2C3A	down	30	4	MDM2,POLH,PRELID2,SP1
+PANC1_vs_HEPG2C3A	down	30	1	SP1
+all3	up	30	0	
+A549_vs_PANC1	up	30	0	
+A549_vs_HEPG2C3A	up	30	0	
+PANC1_vs_HEPG2C3A	up	30	0	

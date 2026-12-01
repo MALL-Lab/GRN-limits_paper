@@ -1,0 +1,430 @@
+cesga/2020 unloaded
+        Preparing the environment for use of the sistema software stack.
+        Please rebuild modules cache: module --ignore-cache avail
+     
+cesga/system loaded
+miniconda3/22.11.1-1 loaded
+
+The following have been reloaded with a version change:
+  1) cesga/2020 => cesga/system
+
+Found local copy...
+Found local copy...
+These perturbations are not in the GO graph and their perturbation can thus not be predicted
+['C7orf26+ctrl' 'C14orf178+ctrl' 'RPS10-NUDT3+ctrl' 'SEM1+ctrl' 'FAU+ctrl']
+Local copy of pyg dataset is detected. Loading...
+Done!
+Creating new splits....
+Saving new splits at $LUSTRE/gears-data/replogle_k562_essential/splits/replogle_k562_essential_simulation_1_0.75.pkl
+Simulation split test composition:
+combo_seen0:0
+combo_seen1:0
+combo_seen2:0
+unseen_single:272
+Done!
+Creating dataloaders....
+Done!
+Found local copy...
+Start Training...
+Epoch 1 Step 1 Train Loss: 0.5469
+Epoch 1 Step 51 Train Loss: 0.5607
+Epoch 1 Step 101 Train Loss: 0.6251
+Epoch 1 Step 151 Train Loss: 0.6128
+Epoch 1 Step 201 Train Loss: 0.5653
+Epoch 1 Step 251 Train Loss: 0.6367
+Epoch 1 Step 301 Train Loss: 0.5959
+Epoch 1 Step 351 Train Loss: 0.5685
+Epoch 1 Step 401 Train Loss: 0.6423
+Epoch 1 Step 451 Train Loss: 0.5775
+Epoch 1 Step 501 Train Loss: 0.5736
+Epoch 1 Step 551 Train Loss: 0.6227
+Epoch 1 Step 601 Train Loss: 0.5490
+Epoch 1 Step 651 Train Loss: 0.5716
+Epoch 1 Step 701 Train Loss: 0.6005
+Epoch 1 Step 751 Train Loss: 0.6145
+Epoch 1 Step 801 Train Loss: 0.5982
+Epoch 1 Step 851 Train Loss: 0.6207
+Epoch 1 Step 901 Train Loss: 0.5890
+Epoch 1 Step 951 Train Loss: 0.6497
+Epoch 1 Step 1001 Train Loss: 0.6513
+Epoch 1 Step 1051 Train Loss: 0.5451
+Epoch 1 Step 1101 Train Loss: 0.6074
+Epoch 1 Step 1151 Train Loss: 0.5501
+Epoch 1 Step 1201 Train Loss: 0.6318
+Epoch 1 Step 1251 Train Loss: 0.5920
+Epoch 1 Step 1301 Train Loss: 0.5882
+Epoch 1 Step 1351 Train Loss: 0.5562
+Epoch 1 Step 1401 Train Loss: 0.5664
+Epoch 1 Step 1451 Train Loss: 0.6390
+Epoch 1 Step 1501 Train Loss: 0.6413
+Epoch 1 Step 1551 Train Loss: 0.5852
+Epoch 1 Step 1601 Train Loss: 0.5946
+Epoch 1 Step 1651 Train Loss: 0.5591
+Epoch 1 Step 1701 Train Loss: 0.5894
+Epoch 1 Step 1751 Train Loss: 0.4853
+Epoch 1 Step 1801 Train Loss: 0.5767
+Epoch 1 Step 1851 Train Loss: 0.5510
+Epoch 1 Step 1901 Train Loss: 0.6098
+Epoch 1 Step 1951 Train Loss: 0.5055
+Epoch 1 Step 2001 Train Loss: 0.6434
+Epoch 1 Step 2051 Train Loss: 0.5554
+Epoch 1 Step 2101 Train Loss: 0.5401
+Epoch 1 Step 2151 Train Loss: 0.5623
+Epoch 1 Step 2201 Train Loss: 0.5968
+Epoch 1 Step 2251 Train Loss: 0.5687
+Epoch 1 Step 2301 Train Loss: 0.5439
+Epoch 1 Step 2351 Train Loss: 0.5875
+Epoch 1 Step 2401 Train Loss: 0.6014
+Epoch 1 Step 2451 Train Loss: 0.5524
+Epoch 1 Step 2501 Train Loss: 0.5273
+Epoch 1 Step 2551 Train Loss: 0.6094
+Epoch 1 Step 2601 Train Loss: 0.5502
+Epoch 1 Step 2651 Train Loss: 0.5448
+Epoch 1 Step 2701 Train Loss: 0.5218
+Epoch 1 Step 2751 Train Loss: 0.6084
+Epoch 1 Step 2801 Train Loss: 0.5995
+Epoch 1 Step 2851 Train Loss: 0.6367
+Epoch 1 Step 2901 Train Loss: 0.6549
+Epoch 1 Step 2951 Train Loss: 0.5624
+Epoch 1 Step 3001 Train Loss: 0.5594
+Epoch 1 Step 3051 Train Loss: 0.5423
+Epoch 1 Step 3101 Train Loss: 0.5231
+Epoch 1 Step 3151 Train Loss: 0.5411
+Epoch 1 Step 3201 Train Loss: 0.5827
+Epoch 1 Step 3251 Train Loss: 0.5388
+Epoch 1 Step 3301 Train Loss: 0.5460
+Epoch 1 Step 3351 Train Loss: 0.6205
+Epoch 1 Step 3401 Train Loss: 0.5211
+Epoch 1 Step 3451 Train Loss: 0.5516
+Epoch 1 Step 3501 Train Loss: 0.5274
+Epoch 1: Train Overall MSE: 0.0080 Validation Overall MSE: 0.0078. 
+Train Top 20 DE MSE: 0.1463 Validation Top 20 DE MSE: 0.1419. 
+Epoch 2 Step 1 Train Loss: 0.5635
+Epoch 2 Step 51 Train Loss: 0.6287
+Epoch 2 Step 101 Train Loss: 0.5736
+Epoch 2 Step 151 Train Loss: 0.5804
+Epoch 2 Step 201 Train Loss: 0.5578
+Epoch 2 Step 251 Train Loss: 0.5697
+Epoch 2 Step 301 Train Loss: 0.6109
+Epoch 2 Step 351 Train Loss: 0.5315
+Epoch 2 Step 401 Train Loss: 0.5443
+Epoch 2 Step 451 Train Loss: 0.5870
+Epoch 2 Step 501 Train Loss: 0.5961
+Epoch 2 Step 551 Train Loss: 0.5897
+Epoch 2 Step 601 Train Loss: 0.6390
+Epoch 2 Step 651 Train Loss: 0.5850
+Epoch 2 Step 701 Train Loss: 0.5955
+Epoch 2 Step 751 Train Loss: 0.6382
+Epoch 2 Step 801 Train Loss: 0.6012
+Epoch 2 Step 851 Train Loss: 0.5870
+Epoch 2 Step 901 Train Loss: 0.5806
+Epoch 2 Step 951 Train Loss: 0.6398
+Epoch 2 Step 1001 Train Loss: 0.6175
+Epoch 2 Step 1051 Train Loss: 0.5482
+Epoch 2 Step 1101 Train Loss: 0.5724
+Epoch 2 Step 1151 Train Loss: 0.6013
+Epoch 2 Step 1201 Train Loss: 0.5466
+Epoch 2 Step 1251 Train Loss: 0.6506
+Epoch 2 Step 1301 Train Loss: 0.6213
+Epoch 2 Step 1351 Train Loss: 0.6643
+Epoch 2 Step 1401 Train Loss: 0.6324
+Epoch 2 Step 1451 Train Loss: 0.5652
+Epoch 2 Step 1501 Train Loss: 0.5548
+Epoch 2 Step 1551 Train Loss: 0.6416
+Epoch 2 Step 1601 Train Loss: 0.6602
+Epoch 2 Step 1651 Train Loss: 0.5876
+Epoch 2 Step 1701 Train Loss: 0.5815
+Epoch 2 Step 1751 Train Loss: 0.6088
+Epoch 2 Step 1801 Train Loss: 0.5915
+Epoch 2 Step 1851 Train Loss: 0.6137
+Epoch 2 Step 1901 Train Loss: 0.5566
+Epoch 2 Step 1951 Train Loss: 0.5424
+Epoch 2 Step 2001 Train Loss: 0.5828
+Epoch 2 Step 2051 Train Loss: 0.6399
+Epoch 2 Step 2101 Train Loss: 0.6335
+Epoch 2 Step 2151 Train Loss: 0.5491
+Epoch 2 Step 2201 Train Loss: 0.5974
+Epoch 2 Step 2251 Train Loss: 0.5339
+Epoch 2 Step 2301 Train Loss: 0.6113
+Epoch 2 Step 2351 Train Loss: 0.6248
+Epoch 2 Step 2401 Train Loss: 0.5822
+Epoch 2 Step 2451 Train Loss: 0.6234
+Epoch 2 Step 2501 Train Loss: 0.5575
+Epoch 2 Step 2551 Train Loss: 0.5297
+Epoch 2 Step 2601 Train Loss: 0.6522
+Epoch 2 Step 2651 Train Loss: 0.5830
+Epoch 2 Step 2701 Train Loss: 0.5321
+Epoch 2 Step 2751 Train Loss: 0.5672
+Epoch 2 Step 2801 Train Loss: 0.5580
+Epoch 2 Step 2851 Train Loss: 0.5908
+Epoch 2 Step 2901 Train Loss: 0.5388
+Epoch 2 Step 2951 Train Loss: 0.6083
+Epoch 2 Step 3001 Train Loss: 0.6707
+Epoch 2 Step 3051 Train Loss: 0.6189
+Epoch 2 Step 3101 Train Loss: 0.5745
+Epoch 2 Step 3151 Train Loss: 0.6744
+Epoch 2 Step 3201 Train Loss: 0.5535
+Epoch 2 Step 3251 Train Loss: 0.6411
+Epoch 2 Step 3301 Train Loss: 0.6800
+Epoch 2 Step 3351 Train Loss: 0.5078
+Epoch 2 Step 3401 Train Loss: 0.5552
+Epoch 2 Step 3451 Train Loss: 0.5624
+Epoch 2 Step 3501 Train Loss: 0.5971
+Epoch 2: Train Overall MSE: 0.0094 Validation Overall MSE: 0.0088. 
+Train Top 20 DE MSE: 0.1532 Validation Top 20 DE MSE: 0.1457. 
+Epoch 3 Step 1 Train Loss: 0.5463
+Epoch 3 Step 51 Train Loss: 0.5766
+Epoch 3 Step 101 Train Loss: 0.5470
+Epoch 3 Step 151 Train Loss: 0.6132
+Epoch 3 Step 201 Train Loss: 0.6017
+Epoch 3 Step 251 Train Loss: 0.5471
+Epoch 3 Step 301 Train Loss: 0.5863
+Epoch 3 Step 351 Train Loss: 0.5557
+Epoch 3 Step 401 Train Loss: 0.5041
+Epoch 3 Step 451 Train Loss: 0.5253
+Epoch 3 Step 501 Train Loss: 0.6074
+Epoch 3 Step 551 Train Loss: 0.5880
+Epoch 3 Step 601 Train Loss: 0.6245
+Epoch 3 Step 651 Train Loss: 0.6216
+Epoch 3 Step 701 Train Loss: 0.5658
+Epoch 3 Step 751 Train Loss: 0.6956
+Epoch 3 Step 801 Train Loss: 0.5676
+Epoch 3 Step 851 Train Loss: 0.5885
+Epoch 3 Step 901 Train Loss: 0.5290
+Epoch 3 Step 951 Train Loss: 0.5652
+Epoch 3 Step 1001 Train Loss: 0.5614
+Epoch 3 Step 1051 Train Loss: 0.5830
+Epoch 3 Step 1101 Train Loss: 0.5542
+Epoch 3 Step 1151 Train Loss: 0.5235
+Epoch 3 Step 1201 Train Loss: 0.5566
+Epoch 3 Step 1251 Train Loss: 0.6388
+Epoch 3 Step 1301 Train Loss: 0.5449
+Epoch 3 Step 1351 Train Loss: 0.5695
+Epoch 3 Step 1401 Train Loss: 0.5835
+Epoch 3 Step 1451 Train Loss: 0.5606
+Epoch 3 Step 1501 Train Loss: 0.5596
+Epoch 3 Step 1551 Train Loss: 0.5720
+Epoch 3 Step 1601 Train Loss: 0.6035
+Epoch 3 Step 1651 Train Loss: 0.5528
+Epoch 3 Step 1701 Train Loss: 0.5515
+Epoch 3 Step 1751 Train Loss: 0.5801
+Epoch 3 Step 1801 Train Loss: 0.5392
+Epoch 3 Step 1851 Train Loss: 0.5518
+Epoch 3 Step 1901 Train Loss: 0.5974
+Epoch 3 Step 1951 Train Loss: 0.5849
+Epoch 3 Step 2001 Train Loss: 0.5614
+Epoch 3 Step 2051 Train Loss: 0.5547
+Epoch 3 Step 2101 Train Loss: 0.5493
+Epoch 3 Step 2151 Train Loss: 0.6047
+Epoch 3 Step 2201 Train Loss: 0.5790
+Epoch 3 Step 2251 Train Loss: 0.5824
+Epoch 3 Step 2301 Train Loss: 0.6263
+Epoch 3 Step 2351 Train Loss: 0.5549
+Epoch 3 Step 2401 Train Loss: 0.5659
+Epoch 3 Step 2451 Train Loss: 0.6015
+Epoch 3 Step 2501 Train Loss: 0.5243
+Epoch 3 Step 2551 Train Loss: 0.6533
+Epoch 3 Step 2601 Train Loss: 0.6161
+Epoch 3 Step 2651 Train Loss: 0.5239
+Epoch 3 Step 2701 Train Loss: 0.5998
+Epoch 3 Step 2751 Train Loss: 0.6388
+Epoch 3 Step 2801 Train Loss: 0.5921
+Epoch 3 Step 2851 Train Loss: 0.6383
+Epoch 3 Step 2901 Train Loss: 0.5167
+Epoch 3 Step 2951 Train Loss: 0.5112
+Epoch 3 Step 3001 Train Loss: 0.6217
+Epoch 3 Step 3051 Train Loss: 0.5684
+Epoch 3 Step 3101 Train Loss: 0.6537
+Epoch 3 Step 3151 Train Loss: 0.5374
+Epoch 3 Step 3201 Train Loss: 0.5642
+Epoch 3 Step 3251 Train Loss: 0.5915
+Epoch 3 Step 3301 Train Loss: 0.5690
+Epoch 3 Step 3351 Train Loss: 0.6118
+Epoch 3 Step 3401 Train Loss: 0.5115
+Epoch 3 Step 3451 Train Loss: 0.6201
+Epoch 3 Step 3501 Train Loss: 0.6031
+Epoch 3: Train Overall MSE: 0.0076 Validation Overall MSE: 0.0077. 
+Train Top 20 DE MSE: 0.1395 Validation Top 20 DE MSE: 0.1423. 
+Epoch 4 Step 1 Train Loss: 0.5724
+Epoch 4 Step 51 Train Loss: 0.5347
+Epoch 4 Step 101 Train Loss: 0.5680
+Epoch 4 Step 151 Train Loss: 0.5784
+Epoch 4 Step 201 Train Loss: 0.5593
+Epoch 4 Step 251 Train Loss: 0.5445
+Epoch 4 Step 301 Train Loss: 0.5875
+Epoch 4 Step 351 Train Loss: 0.6258
+Epoch 4 Step 401 Train Loss: 0.6048
+Epoch 4 Step 451 Train Loss: 0.5793
+Epoch 4 Step 501 Train Loss: 0.5285
+Epoch 4 Step 551 Train Loss: 0.5808
+Epoch 4 Step 601 Train Loss: 0.6226
+Epoch 4 Step 651 Train Loss: 0.5434
+Epoch 4 Step 701 Train Loss: 0.5867
+Epoch 4 Step 751 Train Loss: 0.5710
+Epoch 4 Step 801 Train Loss: 0.5984
+Epoch 4 Step 851 Train Loss: 0.6139
+Epoch 4 Step 901 Train Loss: 0.6394
+Epoch 4 Step 951 Train Loss: 0.6205
+Epoch 4 Step 1001 Train Loss: 0.5876
+Epoch 4 Step 1051 Train Loss: 0.6296
+Epoch 4 Step 1101 Train Loss: 0.6693
+Epoch 4 Step 1151 Train Loss: 0.5385
+Epoch 4 Step 1201 Train Loss: 0.5914
+Epoch 4 Step 1251 Train Loss: 0.5783
+Epoch 4 Step 1301 Train Loss: 0.5169
+Epoch 4 Step 1351 Train Loss: 0.6576
+Epoch 4 Step 1401 Train Loss: 0.5783
+Epoch 4 Step 1451 Train Loss: 0.6062
+Epoch 4 Step 1501 Train Loss: 0.5642
+Epoch 4 Step 1551 Train Loss: 0.5375
+Epoch 4 Step 1601 Train Loss: 0.5743
+Epoch 4 Step 1651 Train Loss: 0.6591
+Epoch 4 Step 1701 Train Loss: 0.6750
+Epoch 4 Step 1751 Train Loss: 0.5480
+Epoch 4 Step 1801 Train Loss: 0.5505
+Epoch 4 Step 1851 Train Loss: 0.5795
+Epoch 4 Step 1901 Train Loss: 0.5497
+Epoch 4 Step 1951 Train Loss: 0.5953
+Epoch 4 Step 2001 Train Loss: 0.5360
+Epoch 4 Step 2051 Train Loss: 0.5648
+Epoch 4 Step 2101 Train Loss: 0.5855
+Epoch 4 Step 2151 Train Loss: 0.5192
+Epoch 4 Step 2201 Train Loss: 0.5815
+Epoch 4 Step 2251 Train Loss: 0.5356
+Epoch 4 Step 2301 Train Loss: 0.5293
+Epoch 4 Step 2351 Train Loss: 0.5985
+Epoch 4 Step 2401 Train Loss: 0.6035
+Epoch 4 Step 2451 Train Loss: 0.6099
+Epoch 4 Step 2501 Train Loss: 0.6239
+Epoch 4 Step 2551 Train Loss: 0.5899
+Epoch 4 Step 2601 Train Loss: 0.5573
+Epoch 4 Step 2651 Train Loss: 0.5748
+Epoch 4 Step 2701 Train Loss: 0.5716
+Epoch 4 Step 2751 Train Loss: 0.5524
+Epoch 4 Step 2801 Train Loss: 0.6894
+Epoch 4 Step 2851 Train Loss: 0.5875
+Epoch 4 Step 2901 Train Loss: 0.5385
+Epoch 4 Step 2951 Train Loss: 0.6025
+Epoch 4 Step 3001 Train Loss: 0.5526
+Epoch 4 Step 3051 Train Loss: 0.5727
+Epoch 4 Step 3101 Train Loss: 0.5479
+Epoch 4 Step 3151 Train Loss: 0.5875
+Epoch 4 Step 3201 Train Loss: 0.5138
+Epoch 4 Step 3251 Train Loss: 0.6141
+Epoch 4 Step 3301 Train Loss: 0.6061
+Epoch 4 Step 3351 Train Loss: 0.6276
+Epoch 4 Step 3401 Train Loss: 0.5717
+Epoch 4 Step 3451 Train Loss: 0.5969
+Epoch 4 Step 3501 Train Loss: 0.6221
+Epoch 4: Train Overall MSE: 0.0072 Validation Overall MSE: 0.0074. 
+Train Top 20 DE MSE: 0.1326 Validation Top 20 DE MSE: 0.1367. 
+Epoch 5 Step 1 Train Loss: 0.5708
+Epoch 5 Step 51 Train Loss: 0.6340
+Epoch 5 Step 101 Train Loss: 0.5858
+Epoch 5 Step 151 Train Loss: 0.5675
+Epoch 5 Step 201 Train Loss: 0.5778
+Epoch 5 Step 251 Train Loss: 0.6456
+Epoch 5 Step 301 Train Loss: 0.5594
+Epoch 5 Step 351 Train Loss: 0.6162
+Epoch 5 Step 401 Train Loss: 0.5924
+Epoch 5 Step 451 Train Loss: 0.5409
+Epoch 5 Step 501 Train Loss: 0.5639
+Epoch 5 Step 551 Train Loss: 0.5642
+Epoch 5 Step 601 Train Loss: 0.5969
+Epoch 5 Step 651 Train Loss: 0.5650
+Epoch 5 Step 701 Train Loss: 0.6192
+Epoch 5 Step 751 Train Loss: 0.6000
+Epoch 5 Step 801 Train Loss: 0.6007
+Epoch 5 Step 851 Train Loss: 0.6595
+Epoch 5 Step 901 Train Loss: 0.5426
+Epoch 5 Step 951 Train Loss: 0.6506
+Epoch 5 Step 1001 Train Loss: 0.6151
+Epoch 5 Step 1051 Train Loss: 0.5434
+Epoch 5 Step 1101 Train Loss: 0.5246
+Epoch 5 Step 1151 Train Loss: 0.5637
+Epoch 5 Step 1201 Train Loss: 0.5719
+Epoch 5 Step 1251 Train Loss: 0.6538
+Epoch 5 Step 1301 Train Loss: 0.6415
+Epoch 5 Step 1351 Train Loss: 0.5627
+Epoch 5 Step 1401 Train Loss: 0.5529
+Epoch 5 Step 1451 Train Loss: 0.5578
+Epoch 5 Step 1501 Train Loss: 0.5576
+Epoch 5 Step 1551 Train Loss: 0.5549
+Epoch 5 Step 1601 Train Loss: 0.6034
+Epoch 5 Step 1651 Train Loss: 0.5798
+Epoch 5 Step 1701 Train Loss: 0.6567
+Epoch 5 Step 1751 Train Loss: 0.6221
+Epoch 5 Step 1801 Train Loss: 0.5564
+Epoch 5 Step 1851 Train Loss: 0.6102
+Epoch 5 Step 1901 Train Loss: 0.5525
+Epoch 5 Step 1951 Train Loss: 0.5727
+Epoch 5 Step 2001 Train Loss: 0.5101
+Epoch 5 Step 2051 Train Loss: 0.5807
+Epoch 5 Step 2101 Train Loss: 0.5960
+Epoch 5 Step 2151 Train Loss: 0.5560
+Epoch 5 Step 2201 Train Loss: 0.5712
+Epoch 5 Step 2251 Train Loss: 0.5771
+Epoch 5 Step 2301 Train Loss: 0.6050
+Epoch 5 Step 2351 Train Loss: 0.5002
+Epoch 5 Step 2401 Train Loss: 0.5646
+Epoch 5 Step 2451 Train Loss: 0.5885
+Epoch 5 Step 2501 Train Loss: 0.5261
+Epoch 5 Step 2551 Train Loss: 0.5533
+Epoch 5 Step 2601 Train Loss: 0.6071
+Epoch 5 Step 2651 Train Loss: 0.5734
+Epoch 5 Step 2701 Train Loss: 0.6150
+Epoch 5 Step 2751 Train Loss: 0.5855
+Epoch 5 Step 2801 Train Loss: 0.6309
+Epoch 5 Step 2851 Train Loss: 0.5677
+Epoch 5 Step 2901 Train Loss: 0.6093
+Epoch 5 Step 2951 Train Loss: 0.6749
+Epoch 5 Step 3001 Train Loss: 0.5742
+Epoch 5 Step 3051 Train Loss: 0.5477
+Epoch 5 Step 3101 Train Loss: 0.6458
+Epoch 5 Step 3151 Train Loss: 0.6097
+Epoch 5 Step 3201 Train Loss: 0.5680
+Epoch 5 Step 3251 Train Loss: 0.5753
+Epoch 5 Step 3301 Train Loss: 0.5443
+Epoch 5 Step 3351 Train Loss: 0.5342
+Epoch 5 Step 3401 Train Loss: 0.6445
+Epoch 5 Step 3451 Train Loss: 0.6154
+Epoch 5 Step 3501 Train Loss: 0.5056
+Epoch 5: Train Overall MSE: 0.0072 Validation Overall MSE: 0.0077. 
+Train Top 20 DE MSE: 0.1262 Validation Top 20 DE MSE: 0.1357. 
+Done!
+Start Testing...
+Best performing model: Test Top 20 DE MSE: 0.1410
+Start doing subgroup analysis for simulation split...
+test_combo_seen0_mse: nan
+test_combo_seen0_pearson: nan
+test_combo_seen0_mse_de: nan
+test_combo_seen0_pearson_de: nan
+test_combo_seen1_mse: nan
+test_combo_seen1_pearson: nan
+test_combo_seen1_mse_de: nan
+test_combo_seen1_pearson_de: nan
+test_combo_seen2_mse: nan
+test_combo_seen2_pearson: nan
+test_combo_seen2_mse_de: nan
+test_combo_seen2_pearson_de: nan
+test_unseen_single_mse: 0.007591794027950314
+test_unseen_single_pearson: 0.98668444
+test_unseen_single_mse_de: 0.14104644144775674
+test_unseen_single_pearson_de: 0.9249273056150688
+test_combo_seen0_pearson_delta: nan
+test_combo_seen0_frac_opposite_direction_top20_non_dropout: nan
+test_combo_seen0_frac_sigma_below_1_non_dropout: nan
+test_combo_seen0_mse_top20_de_non_dropout: nan
+test_combo_seen1_pearson_delta: nan
+test_combo_seen1_frac_opposite_direction_top20_non_dropout: nan
+test_combo_seen1_frac_sigma_below_1_non_dropout: nan
+test_combo_seen1_mse_top20_de_non_dropout: nan
+test_combo_seen2_pearson_delta: nan
+test_combo_seen2_frac_opposite_direction_top20_non_dropout: nan
+test_combo_seen2_frac_sigma_below_1_non_dropout: nan
+test_combo_seen2_mse_top20_de_non_dropout: nan
+test_unseen_single_pearson_delta: 0.28452387
+test_unseen_single_frac_opposite_direction_top20_non_dropout: 0.30349264705882356
+test_unseen_single_frac_sigma_below_1_non_dropout: 0.7628676470588235
+test_unseen_single_mse_top20_de_non_dropout: 0.14900887877379052
+Done!

@@ -1,0 +1,8 @@
+seed=4
+epochs=5
+train_minutes=20.21
+torch=2.1.2+cu121
+device=cuda
+n_pert_names_GO=9853
+n_conditions=1088
+sp1_in_train=False

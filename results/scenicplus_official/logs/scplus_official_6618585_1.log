@@ -1,0 +1,238 @@
+slurmstepd: info: Setting TMPDIR to /scratch/6618585. Previous errors about TMPDIR can be discarded
+============================================================
+SCENIC+ OFFICIAL pipeline: HEPG2C3A (array task 1)
+SLURM job: 6618585, host: c204-5, started: 2026-04-26T17:34:14+02:00
+Python: $STORE2/conda/scenicplus/bin/python
+scenicplus: 1.0a2
+n_cpu: 16, mem: 65536 MB
+============================================================
+Master h5ad ya existe: $LUSTRE/grn_limits/r2/HEPG2C3A/tahoe_CVCL_1098_master.h5ad (skip paso 01)
+
+------------------------------------------------------------
+STEP (HEPG2C3A): 02_scenic_plus_official_HEPG2C3A (2026-04-26T17:34:14+02:00)
+------------------------------------------------------------
+======================================================================
+CONFIG
+======================================================================
+  CELL_LINE_NAME:    HEPG2C3A
+  TARGET_CELL_LINE:  CVCL_1098 (Liver)
+  TF_TO_PERTURB:     SP1
+  SEED:              20260418
+  TAHOE_DIR:         $LUSTRE/tahoe-100m
+  OUT_DIR:           $LUSTRE/grn_limits/r2/HEPG2C3A
+  ALPHA_RIDGE:       10
+  N_PROPAGATION:     3
+  N_TOP_HVG:         3000
+  MIN_N_CELLS:       100
+  N_PERMUTATIONS:    1000
+  FDR_ALPHA:         0.1
+======================================================================
+
+======================================================================
+[t=0.0s] Step 1: Load scRNA + HVG selection
+======================================================================
+Loading scRNA master from $LUSTRE/grn_limits/r2/HEPG2C3A/tahoe_CVCL_1098_master.h5ad...
+  Shape: (211996, 34093)
+  Layers: ['counts_raw']
+  DMSO: 21997, Plicamycin: 2267
+  Using counts_raw layer
+
+Selecting 3000 HVGs...
+  HVG flavor used: seurat_v3
+  Forced 9 TFs into HVG: SP1, KLF5, TP53, SRSF2, SPI1, HIF1A, KLF8, E2F1, DNMT3A
+  Genes after HVG filter: 3009
+  Normalized + log1p. X range: [0.00, 8.55]
+  Downsampled to 25000 cells (all 21997 controls kept)
+  df_EXP shape: (25000, 3009)
+
+======================================================================
+[t=99.9s] Step 2: Load bulk ATAC consensus
+======================================================================
+  Consensus regions after merge: 115736
+
+======================================================================
+[t=100.3s] Step 3: Region-to-gene (proximal +/-10kb TSS)
+======================================================================
+  Region-to-gene pairs (+/-10kb): 54393 regions
+
+======================================================================
+[t=101.3s] Step 4: pycistarget motif enrichment
+======================================================================
+2026-04-26 17:36:11,166 cisTarget    INFO     Reading cisTarget database
+  cisTargetDatabase loaded
+2026-04-26 17:45:36,343 cisTarget    INFO     Running cisTarget for HEPG2C3A_consensus which has 163313 regions
+2026-04-26 17:46:24,100 cisTarget    INFO     Annotating motifs for HEPG2C3A_consensus
+2026-04-26 17:46:36,342 cisTarget    INFO     Getting cistromes for HEPG2C3A_consensus
+  motif_enrichment shape: (124, 8)
+  Cistromes: 215 TFs
+  SP1 cistrome: 31684 regions
+  TFs with motif-proximal genes: 215
+  SP1 motif-proximal genes: 25825
+
+======================================================================
+[t=732.9s] Step 5: TF-to-gene GBM regression (arboreto GBM via scenicplus.TF_to_gene)
+======================================================================
+  TFs for GBM regression: 28
+  n_cpu: 16  temp_dir: /scratch/6618585/scplus_tf2g_HEPG2C3A
+2026-04-26 17:46:49,502 TF2G         INFO     Calculating TF-to-gene importance
+2026-04-26 17:47:54,384 TF2G         INFO     Adding correlation coefficients to adjacencies.
+2026-04-26 17:47:55,920 TF2G         INFO     Warning: adding TFs as their own target to adjecencies matrix. Importance values will be max + 1e-05
+  GBM done in 66.5s
+  TF-to-gene shape: (75190, 5)
+  columns: ['TF', 'target', 'importance', 'regulation', 'rho']
+       TF           target  importance  regulation       rho
+0  DNMT3A             RIGI    0.329389           0  0.024735
+1  DNMT3A        MIR4713HG    1.399185           1  0.031251
+2  DNMT3A           CYP1B1    0.311386           0  0.011528
+3  DNMT3A  ENSG00000291144    0.311146           0  0.006810
+4  DNMT3A           RNF152    4.057246           0 -0.005066
+  Saved: $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/tf2g_official_HEPG2C3A.tsv
+
+======================================================================
+[t=809.6s] Step 6: Build eRegulons
+======================================================================
+  tf2g column mapping: TF=TF, target=target, importance=importance, rho=rho
+  eRegulons with >=5 motif-filtered targets: 23
+
+  === SP1 eRegulon (OFFICIAL) ===
+  n_targets: 200
+  importance range: [1.2669, 17.1412]
+  Top 15 by importance:
+         target  importance  motif_hit      rho
+ENSG00000251387   17.141184       True 0.016343
+ENSG00000240980   16.539618       True 0.016402
+         CHRNA2   15.569666       True 0.016056
+ENSG00000291257   12.368202       True 0.010499
+ENSG00000273176   10.177236       True 0.024319
+           ALPI    9.839291       True 0.003577
+      LINC01887    9.544972       True 0.017623
+ENSG00000224077    8.574192       True 0.008252
+ENSG00000257715    8.410733       True 0.012954
+ENSG00000260328    8.043572       True 0.006285
+          ATP4A    7.846562       True 0.012704
+           ABI3    7.821585       True 0.005931
+ENSG00000289631    7.462050       True 0.012650
+           GDF6    7.306725       True 0.001621
+        TMEM114    6.811478       True 0.010678
+  Saved eRegulons table: $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/eregulons_official_HEPG2C3A.tsv
+
+======================================================================
+[t=809.9s] Step 7: Simulate SP1 KO
+======================================================================
+  Target genes with at least one TF regulator: 1663
+  Training GBM gene expression models...
+  Trained 1663 regressors in 863.3s
+  Control cells for simulation: 21997
+  Running simulate_perturbation (n_iter=3)...
+  Simulation done in 80.3s. shape: (21997, 3009)
+
+  Signature saved: $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/sp1_ko_signature_scenicplus_official.csv
+  shape: (3009, 2)
+  Up (>0.01): 0  Down (<-0.01): 36
+  SP1 delta: -0.3903
+  Top 10 DOWN:
+   gene  delta_mean
+    SP1   -0.390328
+   MDM2   -0.045937
+    HLF   -0.042663
+ MAN1A1   -0.035347
+  DHRS2   -0.032832
+PHYHIPL   -0.031286
+PRELID2   -0.027606
+ANGPTL8   -0.026335
+ RNF220   -0.026219
+   CST3   -0.025742
+
+  Top 10 UP:
+ gene  delta_mean
+ GMDS    0.005373
+VPS54    0.005373
+ RGL1    0.005920
+NCOA7    0.006041
+PLIN2    0.006055
+  CFB    0.006102
+  AFP    0.006438
+  ALB    0.007333
+GRB10    0.007855
+ STC2    0.008276
+
+======================================================================
+[t=1754.3s] Step 8: Overlap test vs canonical SP1
+======================================================================
+  SCENIC+ official SP1 regulon: 200 targets
+
+  --- TRRUST v2 ---
+    TRRUST SP1 canonical targets: 472
+
+  --- CollecTRI ---
+    decoupler.get_collectri failed: No module named 'decoupler'
+    CollecTRI SP1 targets (via omnipath API): 1335
+
+  --- ENCODE+ChEA consensus (Enrichr) ---
+    ENCODE+ChEA SP1 consensus targets: 707
+
+  --- TRANSFAC and JASPAR PWMs (Enrichr) ---
+    TRANSFAC+JASPAR SP1 targets: 3133
+
+  === OVERLAP RESULTS ===
+    TRRUST_v2: overlap=7/472 (1.5% of canonical), fold=1.48x, p=1.95e-01
+    CollecTRI: overlap=17/1335 (1.3% of canonical), fold=1.27x, p=1.82e-01
+    ENCODE_ChEA: overlap=4/707 (0.6% of canonical), fold=0.57x, p=9.26e-01
+    TRANSFAC_JASPAR: overlap=14/3133 (0.4% of canonical), fold=0.45x, p=1.00e+00
+
+  Saved overlap test: $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/overlap_test_official_HEPG2C3A.tsv
+
+  === TOP-20 OVERLAP RESULTS ===
+    TRRUST_v2 (top20): overlap=1/472 (0.2% of canonical), fold=2.12x, p=3.80e-01
+    CollecTRI (top20): overlap=2/1335 (0.1% of canonical), fold=1.50x, p=3.90e-01
+    ENCODE_ChEA (top20): overlap=0/707 (0.0% of canonical), fold=0.00x, p=1.00e+00
+    TRANSFAC_JASPAR (top20): overlap=1/3133 (0.0% of canonical), fold=0.32x, p=9.67e-01
+  Saved top-20 overlap: $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/overlap_test_official_HEPG2C3A_top20.tsv
+
+======================================================================
+[t=1760.8s] Step 9: Save pickle
+======================================================================
+  Saved pickle: $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/scplus_obj_official_HEPG2C3A.pkl
+
+======================================================================
+DONE (HEPG2C3A) in 1760.8s (29.3 min)
+======================================================================
+STEP 02_scenic_plus_official_HEPG2C3A DONE at 2026-04-26T18:03:53+02:00
+
+============================================================
+SCENIC+ OFFICIAL HEPG2C3A DONE at 2026-04-26T18:03:53+02:00
+============================================================
+-rw-r--r-- 1 <user> ulc 160K Apr 26 17:47 $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/eregulons_official_HEPG2C3A.tsv
+-rw-r--r-- 1 <user> ulc  451 Apr 26 18:03 $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/overlap_test_official_HEPG2C3A_top20.tsv
+-rw-r--r-- 1 <user> ulc  485 Apr 26 18:03 $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/overlap_test_official_HEPG2C3A.tsv
+-rw-r--r-- 1 <user> ulc 164K Apr 26 18:03 $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/scplus_obj_official_HEPG2C3A.pkl
+-rw-r--r-- 1 <user> ulc  49K Apr 26 18:03 $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/sp1_ko_signature_scenicplus_official.csv
+-rw-r--r-- 1 <user> ulc 4.2M Apr 26 17:47 $LUSTRE/grn_limits/r2/HEPG2C3A/scenic_plus/tf2g_official_HEPG2C3A.tsv
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 6618585)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 6618585
+Array Job ID: 6618585_1
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 00:33:33
+CPU Efficiency: 7.05% of 07:55:44 core-walltime
+Job Wall-clock time: 00:29:44
+Memory Utilized: 22.01 GB
+Memory Efficiency: 34.39% of 64.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

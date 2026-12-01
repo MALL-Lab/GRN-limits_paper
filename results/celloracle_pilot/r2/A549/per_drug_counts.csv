@@ -1,0 +1,381 @@
+drug,n_cells
+DMSO_TF,19953
+Plicamycin,6564
+Trametinib (DMSO_TF solvate),5667
+Raltitrexed,548
+Erythromycin,548
+Clobetasol propionate,546
+Talc,538
+Dorzolamide (hydrochloride),537
+Tubulin inhibitor 6,536
+Bortezomib,536
+Delamanid,536
+Trimetrexate,536
+Gefitinib,536
+Brivudine,536
+Fluvoxamine,535
+Vitamin K4,535
+Imiquimod (hydrochloride),535
+Goserelin (acetate),535
+Ritonavir,533
+CP21R7,532
+5-Fluorouracil,529
+Rucaparib (phosphate),529
+Sacubitril/Valsartan,529
+AZD2858,529
+Auranofin,529
+Tazarotene,529
+Carbidopa (monohydrate),529
+Lactate (calcium),528
+Bosentan (hydrate),528
+Ataluren,528
+Pemetrexed,528
+Salicylic acid,527
+Benztropine (mesylate),527
+5-Azacytidine,527
+Trifluridine,526
+Menadione,526
+Cepharanthine,526
+PH-797804,526
+S-Adenosyl-L-methionine (disulfate tosylate),526
+(S)-Crizotinib,526
+Busulfan,525
+Pimozide,525
+Artesunate,524
+Resveratrol,524
+Panobinostat,524
+Arbutin,524
+Fingolimod (hydrochloride),524
+L-Thyroxine (sodium salt pentahydrate),523
+Azithromycin (hydrate),523
+Vinblastine (sulfate),523
+Fedratinib (hydrochloride hydrate),523
+Lucanthone,522
+Canagliflozin (hemihydrate),522
+EX229,522
+Furosemide,521
+Phenylephrine (hydrochloride),521
+Pemigatinib,521
+Phenytoin (sodium),520
+Decitabine,520
+RMC-6236,520
+Adagrasib,520
+MK-3903,520
+Ralimetinib dimesylate,520
+Clotrimazole,519
+Rifaximin,519
+Fenofibrate,518
+Belzutifan,518
+Altretamine,518
+Baicalin,518
+Mebendazole,518
+Carbamazepine,518
+Retinoic acid,518
+Filgotinib,517
+AZD-8055,517
+Clopidogrel,517
+c-Kit-IN-1,516
+Acetazolamide,516
+Fulvestrant,516
+Bimiralisib,515
+Ranolazine,515
+vincristine,515
+venetoclax,515
+Pravastatin (sodium),515
+Dexmedetomidine,515
+Amsacrine,515
+Ornidazole,515
+Sulfatinib,514
+Digitoxin,514
+palbociclib,514
+Torkinib,514
+Ivabradine (hydrochloride),514
+Nimesulide,514
+Gemfibrozil,514
+Riluzole hydrochloride,514
+18β-Glycyrrhetinic acid,514
+Abemaciclib,514
+GSK1059615,513
+Hesperidin,513
+Pentoxifylline,513
+OTS514,513
+Oleic acid,513
+Oxaliplatin,513
+Demeclocycline,513
+Fluvoxamine (maleate),513
+Homoharringtonine,512
+Anastrozole,512
+Hexylresorcinol,512
+Naproxen,512
+Binimetinib,512
+Berbamine,512
+Zileuton,512
+Methylthiouracil,512
+Ribociclib,512
+olaparib,512
+Gemcitabine,512
+Entecavir (monohydrate),511
+Posaconazole,511
+Tetracycline (hydrochloride),511
+Encorafenib,511
+Bisoprolol (hemifumarate),510
+AZD-7648,510
+Irinotecan (hydrochloride),510
+Estrone sulfate (potassium),510
+Ixazomib citrate,510
+Voriconazole,510
+LJI308,510
+crizotinib,509
+Pioglitazone,509
+Canagliflozin,509
+MK-8353,509
+Mitoxantrone (dihydrochloride),509
+Bentamapimod,509
+Folic acid,509
+Monocrotaline,509
+Pitavastatin (Calcium),509
+Vemurafenib,508
+Ipatasertib,508
+Macitentan,508
+Bestatin,508
+Quinidine (15% dihydroquinidine),508
+Meloxicam,508
+Paclitaxel,507
+Elagolix sodium,507
+Daptomycin,507
+Hydroxyfasudil,507
+Betamethasone dipropionate,507
+Pentamidine (isethionate),507
+Econazole,507
+Adenine,506
+Dabrafenib,506
+Nevirapine,506
+L-Eflornithine (monohydrochloride),506
+Palmatine (chloride),506
+Rutin (trihydrate),506
+Flutamide,506
+Roxadustat,506
+Tirabrutinib (hydrochloride),506
+Bimatoprost,506
+Medroxyprogesterone acetate,506
+Benproperine (phosphate),506
+Pimitespib,506
+Pyridoxine,506
+Tolcapone,505
+Cobimetinib,505
+Vortioxetine,505
+Olanzapine,505
+Uridine,505
+HI-TOPK-032,504
+"Dapagliflozin ((2S)-1,2-propanediol, hydrate)",504
+Flumatinib (mesylate),504
+Lidocaine (hydrochloride),504
+BI-78D3,504
+Selinexor,504
+Lumateperone (tosylate),503
+Sildenafil,503
+Belumosudil,503
+Afatinib,503
+Penfluridol,503
+Niclosamide (olamine),503
+Rimonabant,503
+Proglumide,502
+Brimonidine,502
+BAY1125976,502
+(R)-Verapamil (hydrochloride),502
+Tranilast,502
+AZD1390,502
+Silodosin,501
+Vilanterol,501
+Ouabain (Octahydrate),501
+Lonafarnib,501
+Dinaciclib,500
+Allantoin,500
+Megestrol,500
+Lopinavir,500
+Edoxaban (tosylate monohydrate),500
+Balsalazide (sodium hydrate),500
+Tofacitinib,500
+LY2090314,500
+Darolutamide,499
+Omeprazole (sodium),499
+Docetaxel (Trihydrate),499
+Anethole trithione,499
+Peretinoin,499
+Pexidartinib (hydrochloride),499
+Sunitinib,498
+Hydroxyurea,498
+Triclosan,498
+LB-100,498
+Rosiglitazone,497
+TAK-901,497
+Artemether,497
+Citalopram (hydrobromide),497
+Idoxuridine,497
+Gallic acid,496
+Aprepitant,496
+Terfenadine,496
+Sulfisoxazole,496
+Pralsetinib,496
+Ligustrazine,496
+Saquinavir,496
+Dapagliflozin,496
+Larotrectinib sulfate,496
+Sinomenine,495
+Cyclosporin A,495
+Larotrectinib,495
+Futibatinib,495
+Neratinib (maleate),495
+Quinestrol,495
+Thymol,495
+Crizotinib (hydrochloride),495
+APTO-253,494
+Simotinib,494
+Clonidine (hydrochloride),494
+Methotrexate,494
+Epirubicin (hydrochloride),494
+Bestatin (hydrochloride),493
+DT-061,493
+Pyridoxine (hydrochloride),493
+Capmatinib,493
+Diphenhydramine,493
+Pentagastrin,493
+9-ING-41,493
+Rapamycin,492
+8-Hydroxyquinoline,492
+Valdecoxib,492
+Asciminib,492
+Dexamethasone,492
+Ciclopirox,492
+Imiquimod (maleate),492
+AT7519,491
+Elimusertib hydrochloride,491
+Belumosudil (mesylate),491
+Dihydroartemisinin,491
+Norepinephrine (hydrochloride),491
+γ-Oryzanol,491
+Infigratinib,491
+Sonidegib,491
+BI-3406,491
+Fumaric acid,491
+Omeprazole,491
+Pasireotide (acetate),490
+Harringtonine,490
+Ropivacaine (hydrochloride monohydrate),490
+Piroxicam,490
+Adenosine,490
+Aspirin,489
+Vismodegib,489
+Entrectinib,489
+Daidzin,489
+Berberine (chloride hydrate),489
+Docetaxel,489
+Ponatinib,489
+Isocorydine,489
+Tucidinostat,489
+Fostamatinib (disodium hexahydrate),488
+Rimonabant (Hydrochloride),488
+ERK5-IN-2,488
+Malotilate,488
+Trametinib,488
+Tucatinib,488
+Sapanisertib,488
+Verapamil,487
+Topotecan (hydrochloride),487
+Mifepristone,487
+Everolimus,487
+Lapatinib ditosylate,487
+IQ 1,487
+Ixazomib,486
+Erdafitinib,486
+Sodium Salicylate,486
+Tomivosertib,485
+SBI-0640756,485
+Vandetanib,485
+Tofacitinib (citrate),485
+Cilostazol,485
+Alpelisib,485
+Indacaterol (maleate),485
+Tirabrutinib,485
+Darinaparsin,484
+Regorafenib,484
+ETC-206,484
+Thymopentin,484
+Idarubicin (hydrochloride),484
+Cytarabine,483
+Fusidic acid,483
+Gallic acid (hydrate),483
+Dimethyl fumarate,483
+Atazanavir (sulfate),482
+Bergenin,482
+Berbamine (dihydrochloride),482
+Ivermectin,482
+Chlorhexidine (diacetate),482
+Celecoxib,481
+Lipoic acid,481
+Tolmetin,481
+Doxycycline (monohydrate),480
+DTP3,480
+Bexarotene,480
+Cabozantinib (S-malate),480
+Tadalafil,479
+Neratinib,479
+LY-2584702 (tosylate salt),479
+Acetohexamide,479
+ULK-101,478
+Aliskiren,478
+Osimertinib (mesylate),478
+Lenalidomide (hemihydrate),478
+Esmolol (hydrochloride),478
+Glasdegib,477
+Temsirolimus,477
+Cytarabine (hydrochloride),477
+Volasertib,477
+Irinotecan,477
+Cloxacillin (sodium),477
+Budesonide,476
+Radotinib,476
+Perindopril (erbumine),476
+Doxorubicin (hydrochloride),476
+Sivelestat (sodium tetrahydrate),476
+4EGI-1,475
+XRK3F2,474
+Levobupivacaine (hydrochloride),474
+Glycyrrhizic acid,474
+Eplerenone,474
+Clofarabine,473
+Drospirenone,473
+NG25,472
+Apalutamide,472
+Almonertinib (mesylate),472
+Nafamostat (mesylate),472
+Minodronic acid,471
+Verteporfin,471
+Capivasertib,471
+Ferulic acid,471
+Belinostat,471
+Finasteride,470
+Abiraterone acetate,469
+Loperamide (hydrochloride),469
+NVP-BHG712,468
+Cysteamine (hydrochloride),467
+ML264,467
+Bendamustine,467
+Temuterkib,466
+Almonertinib (hydrochloride),466
+Cinacalcet,465
+Triamcinolone,463
+Oxaprozin,462
+Bicalutamide,461
+Mozavaptan,461
+Methyl aminolevulinate (hydrochloride),461
+Diammonium Glycyrrhizinate,460
+Relugolix,460
+Erlotinib,460
+Orlistat,459
+Captopril,458
+PF-06260933,458
+Procainamide (hydrochloride),455
+Methylprednisolone succinate,453
+Allopurinol,446
+TAK-733,446

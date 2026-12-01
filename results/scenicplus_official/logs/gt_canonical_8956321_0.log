@@ -1,0 +1,111 @@
+slurmstepd: info: Setting TMPDIR to /scratch/8956327. Previous errors about TMPDIR can be discarded
+=== task 0 en c205-12 ===
+inicio: 2026-08-10T14:00:11+02:00
+scanpy 1.8.2 | scipy 1.12.0 | pandas 1.5.0
+======================================================================
+GROUND TRUTH: Replogle GWPS SP1 KO bajo los dos pseudoconteos
+======================================================================
+  [canonical] n_genes=8246 rango=[-0.764, 1.298] sd=0.086 SP1_self=-0.273 (SP1 rows=1, NT rows=585)
+  [legacy] n_genes=8246 rango=[-2.178, 2.315] sd=0.264 SP1_self=-1.476 (SP1 rows=1, NT rows=585)
+
+  Concordancia entre los dos ground truth: Spearman=+0.8644 sobre 8246 genes
+
+======================================================================
+Ground truth canonical
+======================================================================
+  K562      n= 3003  Pearson sin SP1 -0.0429 (p=0.0187)  Spearman sin SP1 -0.1119 (p=7.84e-10)
+            regulon fold=0.57 (p=1, 27/47.6)
+  A549      n=  433  Pearson sin SP1 -0.0203 (p=0.674)  Spearman sin SP1 -0.0572 (p=0.236)
+            regulon fold=0.60 (p=0.965, 7/11.7)
+  PANC1     n=  568  Pearson sin SP1 -0.0215 (p=0.61)  Spearman sin SP1 -0.0508 (p=0.227)
+            regulon fold=1.28 (p=0.185, 14/10.9)
+  HEPG2C3A  n=  388  Pearson sin SP1 -0.0954 (p=0.0608)  Spearman sin SP1 -0.0574 (p=0.26)
+            regulon fold=0.68 (p=0.904, 6/8.8)
+
+======================================================================
+Ground truth legacy
+======================================================================
+  K562      n= 3003  Pearson sin SP1 -0.0444 (p=0.0151)  Spearman sin SP1 -0.0546 (p=0.00276)
+  A549      n=  433  Pearson sin SP1 -0.0076 (p=0.875)  Spearman sin SP1 -0.0558 (p=0.247)
+  PANC1     n=  568  Pearson sin SP1 -0.0458 (p=0.276)  Spearman sin SP1 -0.0429 (p=0.308)
+  HEPG2C3A  n=  388  Pearson sin SP1 -0.1078 (p=0.034)  Spearman sin SP1 -0.0687 (p=0.177)
+
+======================================================================
+CONTROL DE VALIDACION (pilot 5, K562, canonico)
+======================================================================
+  n_common               esperado       3003  obtenido       3003  OK
+  pearson_r_noSP1        esperado    -0.0429  obtenido    -0.0429  delta 0.00000  OK
+  spearman_rho_noSP1     esperado    -0.1119  obtenido    -0.1119  delta 0.00001  OK
+
+  Control superado: el pseudoconteo era la unica diferencia.
+# Ground truth unificado para la tabla de SCENIC+
+
+Todas las filas pasan a usar el pseudoconteo canonico, el mismo comparador
+que puntua a GEARS. La unica diferencia con el pipeline anterior era el
+pseudoconteo: 1.0 frente a 0.01.
+
+Concordancia entre ambos ground truth: Spearman = +0.8644 sobre 8246 genes.
+
+## Correlaciones sin SP1, canonico
+
+| Linea | n | Pearson | IC 95% | p | Spearman | IC 95% | p |
+|---|---|---|---|---|---|---|---|
+| K562 | 3003 | -0.043 | [-0.079, -0.007] | 0.0187 | -0.112 | [-0.147, -0.076] | 7.84e-10 |
+| A549 | 433 | -0.020 | [-0.114, +0.074] | 0.674 | -0.057 | [-0.151, +0.037] | 0.236 |
+| PANC1 | 568 | -0.021 | [-0.104, +0.061] | 0.61 | -0.051 | [-0.133, +0.032] | 0.227 |
+| HEPG2C3A | 388 | -0.095 | [-0.193, +0.004] | 0.0608 | -0.057 | [-0.156, +0.043] | 0.26 |
+
+## Efecto del cambio de pseudoconteo
+
+| Linea | Pearson legacy | Pearson canonico | Spearman legacy | Spearman canonico |
+|---|---|---|---|---|
+| K562 | -0.044 | -0.043 | -0.055 | -0.112 |
+| A549 | -0.008 | -0.020 | -0.056 | -0.057 |
+| PANC1 | -0.046 | -0.021 | -0.043 | -0.051 |
+| HEPG2C3A | -0.108 | -0.095 | -0.069 | -0.057 |
+
+## Enriquecimiento del regulon, canonico
+
+| Linea | regulon | down | overlap | esperado | fold | p |
+|---|---|---|---|---|---|---|
+| K562 | 200 | 1961 | 27 | 47.6 | 0.57 | 1 |
+| A549 | 49 | 1961 | 7 | 11.7 | 0.60 | 0.965 |
+| PANC1 | 46 | 1961 | 14 | 10.9 | 1.28 | 0.185 |
+| HEPG2C3A | 37 | 1961 | 6 | 8.8 | 0.68 | 0.904 |
+
+## Control
+
+La fila K562 reproduce el pilot 5 ya publicado, que se calculo con el
+pipeline canonico. Eso valida que los valores nuevos de los
+pilots 3 son comparables con los de GEARS.
+
+Escrito en $LUSTRE/grn_limits/scenic_plus
+fin: 2026-08-10T14:00:36+02:00
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 8956327)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 8956327
+Array Job ID: 8956321_0
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:00:12
+CPU Efficiency: 5.17% of 00:03:52 core-walltime
+Job Wall-clock time: 00:00:29
+Memory Utilized: 664.00 KB
+Memory Efficiency: 0.00% of 96.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

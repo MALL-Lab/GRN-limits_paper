@@ -1,0 +1,36 @@
+{
+  "l_ref": 11734.927214570343,
+  "library_sp1_over_ref": 0.892573738187439,
+  "pearson_umi_row_sum": 0.9621036948201128,
+  "external_validation": {
+    "norm": {
+      "all_genes": 0.9318127360232408,
+      "gears_universe": 0.9317680924655635
+    },
+    "pub": {
+      "all_genes": 0.8613661861701365,
+      "gears_universe": 0.879008708865308
+    }
+  },
+  "eb": {
+    "r_norm": 0.10730215041999971,
+    "r_pub": 0.45304741302418616
+  },
+  "sd": {
+    "norm": 0.07948750883780979,
+    "norm_eps001": 0.26504806324002084,
+    "pub": 0.08625752702507582
+  },
+  "n_genes": 8246,
+  "spearman_agreement_norm_eps001": 0.9512984354768138,
+  "spearman_agreement_norm_pub": 0.8895053471134732,
+  "fraction_below_minus_0_1": {
+    "norm": 0.07094348775163715,
+    "norm_eps001": 0.30317729808391947,
+    "pub": 0.23781227261702645
+  },
+  "sign_agreement_top200_norm": {
+    "gears": 68.5,
+    "mbtrain": 68.0
+  }
+}

@@ -1,0 +1,68 @@
+slurmstepd: info: Setting TMPDIR to /scratch/11134365. Previous errors about TMPDIR can be discarded
+=== gbm_sens_eval n_estimators=5000 en c205-15 ===
+inicio: 2026-10-30T17:14:19+01:00
+scanpy 1.8.2 | scipy 1.12.0 | pandas 1.5.0
+  BARRIDO n_estimators=5000: K562 desde $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n5000
+  BARRIDO: las salidas van a $LUSTRE/grn_limits/scenic_plus/gbm_sensitivity/n5000
+======================================================================
+GROUND TRUTH: Replogle GWPS SP1 KO bajo los dos pseudoconteos
+======================================================================
+  [canonical] n_genes=8246 rango=[-0.764, 1.298] sd=0.086 SP1_self=-0.273 (SP1 rows=1, NT rows=585)
+  [legacy] n_genes=8246 rango=[-2.178, 2.315] sd=0.264 SP1_self=-1.476 (SP1 rows=1, NT rows=585)
+
+  Concordancia entre los dos ground truth: Spearman=+0.8644 sobre 8246 genes
+
+======================================================================
+Ground truth canonical
+======================================================================
+  K562      n= 3003  Pearson sin SP1 -0.0637 (p=0.000481)  Spearman sin SP1 -0.1971 (p=1.11e-27)
+            regulon fold=0.57 (p=1, 27/47.6)
+
+======================================================================
+Ground truth legacy
+======================================================================
+  K562      n= 3003  Pearson sin SP1 -0.0522 (p=0.00426)  Spearman sin SP1 -0.0961 (p=1.32e-07)
+
+======================================================================
+CONTROL DE VALIDACION (pilot 5, K562, canonico)
+======================================================================
+  n_common               esperado       3003  obtenido       3003  OK
+  pearson_r_noSP1        esperado    -0.0429  obtenido    -0.0637  delta 0.02078  FALLA
+  spearman_rho_noSP1     esperado    -0.1119  obtenido    -0.1971  delta 0.08523  FALLA
+
+  Modo barrido: el control contra lo publicado es informativo. Las
+  deltas de arriba SON el resultado del barrido, no un fallo.
+# Ground truth unificado para la tabla de SCENIC+
+
+Todas las filas pasan a usar el pseudoconteo canonico, el mismo comparador
+que puntua a GEARS. La unica diferencia con el pipeline anterior era el
+pseudoconteo: 1.0 frente a 0.01.
+
+Concordancia entre ambos ground truth: Spearman = +0.8644 sobre 8246 genes.
+
+## Correlaciones sin SP1, canonico
+
+| Linea | n | Pearson | IC 95% | p | Spearman | IC 95% | p |
+|---|---|---|---|---|---|---|---|
+| K562 | 3003 | -0.064 | [-0.099, -0.028] | 0.000481 | -0.197 | [-0.231, -0.163] | 1.11e-27 |
+
+## Efecto del cambio de pseudoconteo
+
+| Linea | Pearson legacy | Pearson canonico | Spearman legacy | Spearman canonico |
+|---|---|---|---|---|
+| K562 | -0.052 | -0.064 | -0.096 | -0.197 |
+
+## Enriquecimiento del regulon, canonico
+
+| Linea | regulon | down | overlap | esperado | fold | p |
+|---|---|---|---|---|---|---|
+| K562 | 200 | 1961 | 27 | 47.6 | 0.57 | 1 |
+
+## Control
+
+La fila K562 reproduce el pilot 5 ya publicado, que se calculo con el
+pipeline canonico. Eso valida que los valores nuevos de los
+pilots 3 son comparables con los de GEARS.
+
+Escrito en $LUSTRE/grn_limits/scenic_plus/gbm_sensitivity/n5000
+fin: 2026-10-30T17:16:33+01:00

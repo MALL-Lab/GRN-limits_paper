@@ -1,0 +1,381 @@
+drug,n_cells,sp1_mechanism,sp1_related,rationale,source
+Plicamycin,6564,direct,True,"Plicamycin (Mithramycin A) binds GC-rich DNA, displaces SP1",manual_curation_2026_04
+Amsacrine,515,indirect_other,True,Topo II inhibitor,manual_curation_2026_04
+Mitoxantrone (dihydrochloride),509,indirect_other,True,"Topo II inhibitor, affects SP1-driven transcription",manual_curation_2026_04
+Paclitaxel,507,indirect_MDM2_p53,True,Same as docetaxel,manual_curation_2026_04
+Docetaxel (Trihydrate),499,indirect_MDM2_p53,True,Taxanes stabilize p53 via MDM2 axis influenced by SP1,manual_curation_2026_04
+Rapamycin,492,indirect_other,True,"mTOR inhibitor, modulates SP1 localization",manual_curation_2026_04
+Docetaxel,489,indirect_MDM2_p53,True,Taxanes stabilize p53 via MDM2 axis influenced by SP1,manual_curation_2026_04
+Everolimus,487,indirect_other,True,mTOR inhibitor,manual_curation_2026_04
+Idarubicin (hydrochloride),484,indirect_other,True,"Anthracycline, topo II inhibitor",manual_curation_2026_04
+Temsirolimus,477,indirect_other,True,mTOR inhibitor,manual_curation_2026_04
+Doxorubicin (hydrochloride),476,indirect_other,True,Anthracycline,manual_curation_2026_04
+DMSO_TF,19953,control,False,DMSO vehicle control,manual_curation_2026_04
+Trametinib (DMSO_TF solvate),5667,control,False,DMSO vehicle control,manual_curation_2026_04
+Raltitrexed,548,none,False,no curated SP1 link,manual_curation_2026_04
+Erythromycin,548,none,False,no curated SP1 link,manual_curation_2026_04
+Clobetasol propionate,546,none,False,no curated SP1 link,manual_curation_2026_04
+Talc,538,none,False,no curated SP1 link,manual_curation_2026_04
+Dorzolamide (hydrochloride),537,none,False,no curated SP1 link,manual_curation_2026_04
+Bortezomib,536,none,False,no curated SP1 link,manual_curation_2026_04
+Gefitinib,536,none,False,no curated SP1 link,manual_curation_2026_04
+Delamanid,536,none,False,no curated SP1 link,manual_curation_2026_04
+Trimetrexate,536,none,False,no curated SP1 link,manual_curation_2026_04
+Tubulin inhibitor 6,536,none,False,no curated SP1 link,manual_curation_2026_04
+Brivudine,536,none,False,no curated SP1 link,manual_curation_2026_04
+Imiquimod (hydrochloride),535,none,False,no curated SP1 link,manual_curation_2026_04
+Vitamin K4,535,none,False,no curated SP1 link,manual_curation_2026_04
+Goserelin (acetate),535,none,False,no curated SP1 link,manual_curation_2026_04
+Fluvoxamine,535,none,False,no curated SP1 link,manual_curation_2026_04
+Ritonavir,533,none,False,no curated SP1 link,manual_curation_2026_04
+CP21R7,532,none,False,no curated SP1 link,manual_curation_2026_04
+Carbidopa (monohydrate),529,none,False,no curated SP1 link,manual_curation_2026_04
+Tazarotene,529,none,False,no curated SP1 link,manual_curation_2026_04
+Rucaparib (phosphate),529,none,False,no curated SP1 link,manual_curation_2026_04
+Sacubitril/Valsartan,529,none,False,no curated SP1 link,manual_curation_2026_04
+Auranofin,529,none,False,no curated SP1 link,manual_curation_2026_04
+5-Fluorouracil,529,none,False,no curated SP1 link,manual_curation_2026_04
+AZD2858,529,none,False,no curated SP1 link,manual_curation_2026_04
+Ataluren,528,none,False,no curated SP1 link,manual_curation_2026_04
+Bosentan (hydrate),528,none,False,no curated SP1 link,manual_curation_2026_04
+Pemetrexed,528,none,False,no curated SP1 link,manual_curation_2026_04
+Lactate (calcium),528,none,False,no curated SP1 link,manual_curation_2026_04
+5-Azacytidine,527,none,False,no curated SP1 link,manual_curation_2026_04
+Benztropine (mesylate),527,none,False,no curated SP1 link,manual_curation_2026_04
+Salicylic acid,527,none,False,no curated SP1 link,manual_curation_2026_04
+Cepharanthine,526,none,False,no curated SP1 link,manual_curation_2026_04
+Menadione,526,none,False,no curated SP1 link,manual_curation_2026_04
+S-Adenosyl-L-methionine (disulfate tosylate),526,none,False,no curated SP1 link,manual_curation_2026_04
+PH-797804,526,none,False,no curated SP1 link,manual_curation_2026_04
+(S)-Crizotinib,526,none,False,no curated SP1 link,manual_curation_2026_04
+Trifluridine,526,none,False,no curated SP1 link,manual_curation_2026_04
+Pimozide,525,none,False,no curated SP1 link,manual_curation_2026_04
+Busulfan,525,none,False,no curated SP1 link,manual_curation_2026_04
+Panobinostat,524,none,False,no curated SP1 link,manual_curation_2026_04
+Fingolimod (hydrochloride),524,none,False,no curated SP1 link,manual_curation_2026_04
+Resveratrol,524,none,False,no curated SP1 link,manual_curation_2026_04
+Artesunate,524,none,False,no curated SP1 link,manual_curation_2026_04
+Arbutin,524,none,False,no curated SP1 link,manual_curation_2026_04
+Vinblastine (sulfate),523,none,False,no curated SP1 link,manual_curation_2026_04
+Azithromycin (hydrate),523,none,False,no curated SP1 link,manual_curation_2026_04
+Fedratinib (hydrochloride hydrate),523,none,False,no curated SP1 link,manual_curation_2026_04
+L-Thyroxine (sodium salt pentahydrate),523,none,False,no curated SP1 link,manual_curation_2026_04
+Lucanthone,522,none,False,no curated SP1 link,manual_curation_2026_04
+EX229,522,none,False,no curated SP1 link,manual_curation_2026_04
+Canagliflozin (hemihydrate),522,none,False,no curated SP1 link,manual_curation_2026_04
+Pemigatinib,521,none,False,no curated SP1 link,manual_curation_2026_04
+Furosemide,521,none,False,no curated SP1 link,manual_curation_2026_04
+Phenylephrine (hydrochloride),521,none,False,no curated SP1 link,manual_curation_2026_04
+Decitabine,520,none,False,no curated SP1 link,manual_curation_2026_04
+Phenytoin (sodium),520,none,False,no curated SP1 link,manual_curation_2026_04
+MK-3903,520,none,False,no curated SP1 link,manual_curation_2026_04
+Adagrasib,520,none,False,no curated SP1 link,manual_curation_2026_04
+RMC-6236,520,none,False,no curated SP1 link,manual_curation_2026_04
+Ralimetinib dimesylate,520,none,False,no curated SP1 link,manual_curation_2026_04
+Rifaximin,519,none,False,no curated SP1 link,manual_curation_2026_04
+Clotrimazole,519,none,False,no curated SP1 link,manual_curation_2026_04
+Belzutifan,518,none,False,no curated SP1 link,manual_curation_2026_04
+Altretamine,518,none,False,no curated SP1 link,manual_curation_2026_04
+Baicalin,518,none,False,no curated SP1 link,manual_curation_2026_04
+Mebendazole,518,none,False,no curated SP1 link,manual_curation_2026_04
+Retinoic acid,518,none,False,no curated SP1 link,manual_curation_2026_04
+Fenofibrate,518,none,False,no curated SP1 link,manual_curation_2026_04
+Carbamazepine,518,none,False,no curated SP1 link,manual_curation_2026_04
+AZD-8055,517,none,False,no curated SP1 link,manual_curation_2026_04
+Filgotinib,517,none,False,no curated SP1 link,manual_curation_2026_04
+Clopidogrel,517,none,False,no curated SP1 link,manual_curation_2026_04
+Fulvestrant,516,none,False,no curated SP1 link,manual_curation_2026_04
+Acetazolamide,516,none,False,no curated SP1 link,manual_curation_2026_04
+c-Kit-IN-1,516,none,False,no curated SP1 link,manual_curation_2026_04
+Ranolazine,515,none,False,no curated SP1 link,manual_curation_2026_04
+Dexmedetomidine,515,none,False,no curated SP1 link,manual_curation_2026_04
+Pravastatin (sodium),515,none,False,no curated SP1 link,manual_curation_2026_04
+venetoclax,515,none,False,no curated SP1 link,manual_curation_2026_04
+Bimiralisib,515,none,False,no curated SP1 link,manual_curation_2026_04
+vincristine,515,none,False,no curated SP1 link,manual_curation_2026_04
+Ornidazole,515,none,False,no curated SP1 link,manual_curation_2026_04
+18β-Glycyrrhetinic acid,514,none,False,no curated SP1 link,manual_curation_2026_04
+Riluzole hydrochloride,514,none,False,no curated SP1 link,manual_curation_2026_04
+Ivabradine (hydrochloride),514,none,False,no curated SP1 link,manual_curation_2026_04
+Digitoxin,514,none,False,no curated SP1 link,manual_curation_2026_04
+Nimesulide,514,none,False,no curated SP1 link,manual_curation_2026_04
+Abemaciclib,514,none,False,no curated SP1 link,manual_curation_2026_04
+Sulfatinib,514,none,False,no curated SP1 link,manual_curation_2026_04
+Torkinib,514,none,False,no curated SP1 link,manual_curation_2026_04
+Gemfibrozil,514,none,False,no curated SP1 link,manual_curation_2026_04
+palbociclib,514,none,False,no curated SP1 link,manual_curation_2026_04
+Demeclocycline,513,none,False,no curated SP1 link,manual_curation_2026_04
+Fluvoxamine (maleate),513,none,False,no curated SP1 link,manual_curation_2026_04
+Pentoxifylline,513,none,False,no curated SP1 link,manual_curation_2026_04
+Hesperidin,513,none,False,no curated SP1 link,manual_curation_2026_04
+Oleic acid,513,none,False,no curated SP1 link,manual_curation_2026_04
+OTS514,513,none,False,no curated SP1 link,manual_curation_2026_04
+Oxaliplatin,513,none,False,no curated SP1 link,manual_curation_2026_04
+GSK1059615,513,none,False,no curated SP1 link,manual_curation_2026_04
+Berbamine,512,none,False,no curated SP1 link,manual_curation_2026_04
+Methylthiouracil,512,none,False,no curated SP1 link,manual_curation_2026_04
+Hexylresorcinol,512,none,False,no curated SP1 link,manual_curation_2026_04
+Anastrozole,512,none,False,no curated SP1 link,manual_curation_2026_04
+Gemcitabine,512,none,False,no curated SP1 link,manual_curation_2026_04
+Binimetinib,512,none,False,no curated SP1 link,manual_curation_2026_04
+Ribociclib,512,none,False,no curated SP1 link,manual_curation_2026_04
+Naproxen,512,none,False,no curated SP1 link,manual_curation_2026_04
+olaparib,512,none,False,no curated SP1 link,manual_curation_2026_04
+Zileuton,512,none,False,no curated SP1 link,manual_curation_2026_04
+Homoharringtonine,512,none,False,no curated SP1 link,manual_curation_2026_04
+Posaconazole,511,none,False,no curated SP1 link,manual_curation_2026_04
+Entecavir (monohydrate),511,none,False,no curated SP1 link,manual_curation_2026_04
+Tetracycline (hydrochloride),511,none,False,no curated SP1 link,manual_curation_2026_04
+Encorafenib,511,none,False,no curated SP1 link,manual_curation_2026_04
+Bisoprolol (hemifumarate),510,none,False,no curated SP1 link,manual_curation_2026_04
+Irinotecan (hydrochloride),510,none,False,no curated SP1 link,manual_curation_2026_04
+AZD-7648,510,none,False,no curated SP1 link,manual_curation_2026_04
+LJI308,510,none,False,no curated SP1 link,manual_curation_2026_04
+Voriconazole,510,none,False,no curated SP1 link,manual_curation_2026_04
+Ixazomib citrate,510,none,False,no curated SP1 link,manual_curation_2026_04
+Estrone sulfate (potassium),510,none,False,no curated SP1 link,manual_curation_2026_04
+Pitavastatin (Calcium),509,none,False,no curated SP1 link,manual_curation_2026_04
+Pioglitazone,509,none,False,no curated SP1 link,manual_curation_2026_04
+crizotinib,509,none,False,no curated SP1 link,manual_curation_2026_04
+Canagliflozin,509,none,False,no curated SP1 link,manual_curation_2026_04
+Bentamapimod,509,none,False,no curated SP1 link,manual_curation_2026_04
+MK-8353,509,none,False,no curated SP1 link,manual_curation_2026_04
+Monocrotaline,509,none,False,no curated SP1 link,manual_curation_2026_04
+Folic acid,509,none,False,no curated SP1 link,manual_curation_2026_04
+Vemurafenib,508,none,False,no curated SP1 link,manual_curation_2026_04
+Bestatin,508,none,False,no curated SP1 link,manual_curation_2026_04
+Meloxicam,508,none,False,no curated SP1 link,manual_curation_2026_04
+Macitentan,508,none,False,no curated SP1 link,manual_curation_2026_04
+Quinidine (15% dihydroquinidine),508,none,False,no curated SP1 link,manual_curation_2026_04
+Ipatasertib,508,none,False,no curated SP1 link,manual_curation_2026_04
+Betamethasone dipropionate,507,none,False,no curated SP1 link,manual_curation_2026_04
+Pentamidine (isethionate),507,none,False,no curated SP1 link,manual_curation_2026_04
+Econazole,507,none,False,no curated SP1 link,manual_curation_2026_04
+Elagolix sodium,507,none,False,no curated SP1 link,manual_curation_2026_04
+Hydroxyfasudil,507,none,False,no curated SP1 link,manual_curation_2026_04
+Daptomycin,507,none,False,no curated SP1 link,manual_curation_2026_04
+Flutamide,506,none,False,no curated SP1 link,manual_curation_2026_04
+Roxadustat,506,none,False,no curated SP1 link,manual_curation_2026_04
+Pimitespib,506,none,False,no curated SP1 link,manual_curation_2026_04
+Nevirapine,506,none,False,no curated SP1 link,manual_curation_2026_04
+Benproperine (phosphate),506,none,False,no curated SP1 link,manual_curation_2026_04
+Rutin (trihydrate),506,none,False,no curated SP1 link,manual_curation_2026_04
+Medroxyprogesterone acetate,506,none,False,no curated SP1 link,manual_curation_2026_04
+Palmatine (chloride),506,none,False,no curated SP1 link,manual_curation_2026_04
+Tirabrutinib (hydrochloride),506,none,False,no curated SP1 link,manual_curation_2026_04
+L-Eflornithine (monohydrochloride),506,none,False,no curated SP1 link,manual_curation_2026_04
+Bimatoprost,506,none,False,no curated SP1 link,manual_curation_2026_04
+Adenine,506,none,False,no curated SP1 link,manual_curation_2026_04
+Dabrafenib,506,none,False,no curated SP1 link,manual_curation_2026_04
+Pyridoxine,506,none,False,no curated SP1 link,manual_curation_2026_04
+Uridine,505,none,False,no curated SP1 link,manual_curation_2026_04
+Tolcapone,505,none,False,no curated SP1 link,manual_curation_2026_04
+Cobimetinib,505,none,False,no curated SP1 link,manual_curation_2026_04
+Olanzapine,505,none,False,no curated SP1 link,manual_curation_2026_04
+Vortioxetine,505,none,False,no curated SP1 link,manual_curation_2026_04
+"Dapagliflozin ((2S)-1,2-propanediol, hydrate)",504,none,False,no curated SP1 link,manual_curation_2026_04
+Selinexor,504,none,False,no curated SP1 link,manual_curation_2026_04
+HI-TOPK-032,504,none,False,no curated SP1 link,manual_curation_2026_04
+Lidocaine (hydrochloride),504,none,False,no curated SP1 link,manual_curation_2026_04
+BI-78D3,504,none,False,no curated SP1 link,manual_curation_2026_04
+Flumatinib (mesylate),504,none,False,no curated SP1 link,manual_curation_2026_04
+Lumateperone (tosylate),503,none,False,no curated SP1 link,manual_curation_2026_04
+Belumosudil,503,none,False,no curated SP1 link,manual_curation_2026_04
+Rimonabant,503,none,False,no curated SP1 link,manual_curation_2026_04
+Niclosamide (olamine),503,none,False,no curated SP1 link,manual_curation_2026_04
+Afatinib,503,none,False,no curated SP1 link,manual_curation_2026_04
+Penfluridol,503,none,False,no curated SP1 link,manual_curation_2026_04
+Sildenafil,503,none,False,no curated SP1 link,manual_curation_2026_04
+BAY1125976,502,none,False,no curated SP1 link,manual_curation_2026_04
+Proglumide,502,none,False,no curated SP1 link,manual_curation_2026_04
+Brimonidine,502,none,False,no curated SP1 link,manual_curation_2026_04
+AZD1390,502,none,False,no curated SP1 link,manual_curation_2026_04
+Tranilast,502,none,False,no curated SP1 link,manual_curation_2026_04
+(R)-Verapamil (hydrochloride),502,none,False,no curated SP1 link,manual_curation_2026_04
+Ouabain (Octahydrate),501,none,False,no curated SP1 link,manual_curation_2026_04
+Vilanterol,501,none,False,no curated SP1 link,manual_curation_2026_04
+Silodosin,501,none,False,no curated SP1 link,manual_curation_2026_04
+Lonafarnib,501,none,False,no curated SP1 link,manual_curation_2026_04
+Megestrol,500,none,False,no curated SP1 link,manual_curation_2026_04
+Balsalazide (sodium hydrate),500,none,False,no curated SP1 link,manual_curation_2026_04
+Tofacitinib,500,none,False,no curated SP1 link,manual_curation_2026_04
+Allantoin,500,none,False,no curated SP1 link,manual_curation_2026_04
+Edoxaban (tosylate monohydrate),500,none,False,no curated SP1 link,manual_curation_2026_04
+LY2090314,500,none,False,no curated SP1 link,manual_curation_2026_04
+Dinaciclib,500,none,False,no curated SP1 link,manual_curation_2026_04
+Lopinavir,500,none,False,no curated SP1 link,manual_curation_2026_04
+Omeprazole (sodium),499,none,False,no curated SP1 link,manual_curation_2026_04
+Darolutamide,499,none,False,no curated SP1 link,manual_curation_2026_04
+Peretinoin,499,none,False,no curated SP1 link,manual_curation_2026_04
+Pexidartinib (hydrochloride),499,none,False,no curated SP1 link,manual_curation_2026_04
+Anethole trithione,499,none,False,no curated SP1 link,manual_curation_2026_04
+Sunitinib,498,none,False,no curated SP1 link,manual_curation_2026_04
+Hydroxyurea,498,none,False,no curated SP1 link,manual_curation_2026_04
+Triclosan,498,none,False,no curated SP1 link,manual_curation_2026_04
+LB-100,498,none,False,no curated SP1 link,manual_curation_2026_04
+Citalopram (hydrobromide),497,none,False,no curated SP1 link,manual_curation_2026_04
+TAK-901,497,none,False,no curated SP1 link,manual_curation_2026_04
+Artemether,497,none,False,no curated SP1 link,manual_curation_2026_04
+Idoxuridine,497,none,False,no curated SP1 link,manual_curation_2026_04
+Rosiglitazone,497,none,False,no curated SP1 link,manual_curation_2026_04
+Dapagliflozin,496,none,False,no curated SP1 link,manual_curation_2026_04
+Saquinavir,496,none,False,no curated SP1 link,manual_curation_2026_04
+Sulfisoxazole,496,none,False,no curated SP1 link,manual_curation_2026_04
+Ligustrazine,496,none,False,no curated SP1 link,manual_curation_2026_04
+Gallic acid,496,none,False,no curated SP1 link,manual_curation_2026_04
+Larotrectinib sulfate,496,none,False,no curated SP1 link,manual_curation_2026_04
+Pralsetinib,496,none,False,no curated SP1 link,manual_curation_2026_04
+Terfenadine,496,none,False,no curated SP1 link,manual_curation_2026_04
+Aprepitant,496,none,False,no curated SP1 link,manual_curation_2026_04
+Thymol,495,none,False,no curated SP1 link,manual_curation_2026_04
+Larotrectinib,495,none,False,no curated SP1 link,manual_curation_2026_04
+Cyclosporin A,495,none,False,no curated SP1 link,manual_curation_2026_04
+Neratinib (maleate),495,none,False,no curated SP1 link,manual_curation_2026_04
+Crizotinib (hydrochloride),495,none,False,no curated SP1 link,manual_curation_2026_04
+Futibatinib,495,none,False,no curated SP1 link,manual_curation_2026_04
+Quinestrol,495,none,False,no curated SP1 link,manual_curation_2026_04
+Sinomenine,495,none,False,no curated SP1 link,manual_curation_2026_04
+Methotrexate,494,none,False,no curated SP1 link,manual_curation_2026_04
+Epirubicin (hydrochloride),494,none,False,no curated SP1 link,manual_curation_2026_04
+Clonidine (hydrochloride),494,none,False,no curated SP1 link,manual_curation_2026_04
+APTO-253,494,none,False,no curated SP1 link,manual_curation_2026_04
+Simotinib,494,none,False,no curated SP1 link,manual_curation_2026_04
+DT-061,493,none,False,no curated SP1 link,manual_curation_2026_04
+Diphenhydramine,493,none,False,no curated SP1 link,manual_curation_2026_04
+9-ING-41,493,none,False,no curated SP1 link,manual_curation_2026_04
+Capmatinib,493,none,False,no curated SP1 link,manual_curation_2026_04
+Pyridoxine (hydrochloride),493,none,False,no curated SP1 link,manual_curation_2026_04
+Bestatin (hydrochloride),493,none,False,no curated SP1 link,manual_curation_2026_04
+Pentagastrin,493,none,False,no curated SP1 link,manual_curation_2026_04
+Ciclopirox,492,none,False,no curated SP1 link,manual_curation_2026_04
+Imiquimod (maleate),492,none,False,no curated SP1 link,manual_curation_2026_04
+Dexamethasone,492,none,False,no curated SP1 link,manual_curation_2026_04
+Valdecoxib,492,none,False,no curated SP1 link,manual_curation_2026_04
+8-Hydroxyquinoline,492,none,False,no curated SP1 link,manual_curation_2026_04
+Asciminib,492,none,False,no curated SP1 link,manual_curation_2026_04
+γ-Oryzanol,491,none,False,no curated SP1 link,manual_curation_2026_04
+AT7519,491,none,False,no curated SP1 link,manual_curation_2026_04
+Belumosudil (mesylate),491,none,False,no curated SP1 link,manual_curation_2026_04
+Infigratinib,491,none,False,no curated SP1 link,manual_curation_2026_04
+Dihydroartemisinin,491,none,False,no curated SP1 link,manual_curation_2026_04
+Fumaric acid,491,none,False,no curated SP1 link,manual_curation_2026_04
+Elimusertib hydrochloride,491,none,False,no curated SP1 link,manual_curation_2026_04
+Omeprazole,491,none,False,no curated SP1 link,manual_curation_2026_04
+Norepinephrine (hydrochloride),491,none,False,no curated SP1 link,manual_curation_2026_04
+Sonidegib,491,none,False,no curated SP1 link,manual_curation_2026_04
+BI-3406,491,none,False,no curated SP1 link,manual_curation_2026_04
+Ropivacaine (hydrochloride monohydrate),490,none,False,no curated SP1 link,manual_curation_2026_04
+Piroxicam,490,none,False,no curated SP1 link,manual_curation_2026_04
+Adenosine,490,none,False,no curated SP1 link,manual_curation_2026_04
+Pasireotide (acetate),490,none,False,no curated SP1 link,manual_curation_2026_04
+Harringtonine,490,none,False,no curated SP1 link,manual_curation_2026_04
+Ponatinib,489,none,False,no curated SP1 link,manual_curation_2026_04
+Daidzin,489,none,False,no curated SP1 link,manual_curation_2026_04
+Tucidinostat,489,none,False,no curated SP1 link,manual_curation_2026_04
+Berberine (chloride hydrate),489,none,False,no curated SP1 link,manual_curation_2026_04
+Isocorydine,489,none,False,no curated SP1 link,manual_curation_2026_04
+Aspirin,489,none,False,no curated SP1 link,manual_curation_2026_04
+Entrectinib,489,none,False,no curated SP1 link,manual_curation_2026_04
+Vismodegib,489,none,False,no curated SP1 link,manual_curation_2026_04
+ERK5-IN-2,488,none,False,no curated SP1 link,manual_curation_2026_04
+Malotilate,488,none,False,no curated SP1 link,manual_curation_2026_04
+Rimonabant (Hydrochloride),488,none,False,no curated SP1 link,manual_curation_2026_04
+Fostamatinib (disodium hexahydrate),488,none,False,no curated SP1 link,manual_curation_2026_04
+Sapanisertib,488,none,False,no curated SP1 link,manual_curation_2026_04
+Trametinib,488,none,False,no curated SP1 link,manual_curation_2026_04
+Tucatinib,488,none,False,no curated SP1 link,manual_curation_2026_04
+Mifepristone,487,none,False,no curated SP1 link,manual_curation_2026_04
+Lapatinib ditosylate,487,none,False,no curated SP1 link,manual_curation_2026_04
+Verapamil,487,none,False,no curated SP1 link,manual_curation_2026_04
+IQ 1,487,none,False,no curated SP1 link,manual_curation_2026_04
+Topotecan (hydrochloride),487,none,False,no curated SP1 link,manual_curation_2026_04
+Sodium Salicylate,486,none,False,no curated SP1 link,manual_curation_2026_04
+Erdafitinib,486,none,False,no curated SP1 link,manual_curation_2026_04
+Ixazomib,486,none,False,no curated SP1 link,manual_curation_2026_04
+Tofacitinib (citrate),485,none,False,no curated SP1 link,manual_curation_2026_04
+Indacaterol (maleate),485,none,False,no curated SP1 link,manual_curation_2026_04
+SBI-0640756,485,none,False,no curated SP1 link,manual_curation_2026_04
+Tirabrutinib,485,none,False,no curated SP1 link,manual_curation_2026_04
+Tomivosertib,485,none,False,no curated SP1 link,manual_curation_2026_04
+Alpelisib,485,none,False,no curated SP1 link,manual_curation_2026_04
+Vandetanib,485,none,False,no curated SP1 link,manual_curation_2026_04
+Cilostazol,485,none,False,no curated SP1 link,manual_curation_2026_04
+ETC-206,484,none,False,no curated SP1 link,manual_curation_2026_04
+Thymopentin,484,none,False,no curated SP1 link,manual_curation_2026_04
+Regorafenib,484,none,False,no curated SP1 link,manual_curation_2026_04
+Darinaparsin,484,none,False,no curated SP1 link,manual_curation_2026_04
+Gallic acid (hydrate),483,none,False,no curated SP1 link,manual_curation_2026_04
+Fusidic acid,483,none,False,no curated SP1 link,manual_curation_2026_04
+Cytarabine,483,none,False,no curated SP1 link,manual_curation_2026_04
+Dimethyl fumarate,483,none,False,no curated SP1 link,manual_curation_2026_04
+Bergenin,482,none,False,no curated SP1 link,manual_curation_2026_04
+Ivermectin,482,none,False,no curated SP1 link,manual_curation_2026_04
+Berbamine (dihydrochloride),482,none,False,no curated SP1 link,manual_curation_2026_04
+Atazanavir (sulfate),482,none,False,no curated SP1 link,manual_curation_2026_04
+Chlorhexidine (diacetate),482,none,False,no curated SP1 link,manual_curation_2026_04
+Lipoic acid,481,none,False,no curated SP1 link,manual_curation_2026_04
+Tolmetin,481,none,False,no curated SP1 link,manual_curation_2026_04
+Celecoxib,481,none,False,no curated SP1 link,manual_curation_2026_04
+DTP3,480,none,False,no curated SP1 link,manual_curation_2026_04
+Bexarotene,480,none,False,no curated SP1 link,manual_curation_2026_04
+Doxycycline (monohydrate),480,none,False,no curated SP1 link,manual_curation_2026_04
+Cabozantinib (S-malate),480,none,False,no curated SP1 link,manual_curation_2026_04
+LY-2584702 (tosylate salt),479,none,False,no curated SP1 link,manual_curation_2026_04
+Tadalafil,479,none,False,no curated SP1 link,manual_curation_2026_04
+Neratinib,479,none,False,no curated SP1 link,manual_curation_2026_04
+Acetohexamide,479,none,False,no curated SP1 link,manual_curation_2026_04
+Lenalidomide (hemihydrate),478,none,False,no curated SP1 link,manual_curation_2026_04
+Osimertinib (mesylate),478,none,False,no curated SP1 link,manual_curation_2026_04
+Esmolol (hydrochloride),478,none,False,no curated SP1 link,manual_curation_2026_04
+Aliskiren,478,none,False,no curated SP1 link,manual_curation_2026_04
+ULK-101,478,none,False,no curated SP1 link,manual_curation_2026_04
+Cloxacillin (sodium),477,none,False,no curated SP1 link,manual_curation_2026_04
+Cytarabine (hydrochloride),477,none,False,no curated SP1 link,manual_curation_2026_04
+Irinotecan,477,none,False,no curated SP1 link,manual_curation_2026_04
+Volasertib,477,none,False,no curated SP1 link,manual_curation_2026_04
+Glasdegib,477,none,False,no curated SP1 link,manual_curation_2026_04
+Sivelestat (sodium tetrahydrate),476,none,False,no curated SP1 link,manual_curation_2026_04
+Radotinib,476,none,False,no curated SP1 link,manual_curation_2026_04
+Budesonide,476,none,False,no curated SP1 link,manual_curation_2026_04
+Perindopril (erbumine),476,none,False,no curated SP1 link,manual_curation_2026_04
+4EGI-1,475,none,False,no curated SP1 link,manual_curation_2026_04
+Eplerenone,474,none,False,no curated SP1 link,manual_curation_2026_04
+Glycyrrhizic acid,474,none,False,no curated SP1 link,manual_curation_2026_04
+Levobupivacaine (hydrochloride),474,none,False,no curated SP1 link,manual_curation_2026_04
+XRK3F2,474,none,False,no curated SP1 link,manual_curation_2026_04
+Drospirenone,473,none,False,no curated SP1 link,manual_curation_2026_04
+Clofarabine,473,none,False,no curated SP1 link,manual_curation_2026_04
+NG25,472,none,False,no curated SP1 link,manual_curation_2026_04
+Nafamostat (mesylate),472,none,False,no curated SP1 link,manual_curation_2026_04
+Almonertinib (mesylate),472,none,False,no curated SP1 link,manual_curation_2026_04
+Apalutamide,472,none,False,no curated SP1 link,manual_curation_2026_04
+Ferulic acid,471,none,False,no curated SP1 link,manual_curation_2026_04
+Capivasertib,471,none,False,no curated SP1 link,manual_curation_2026_04
+Verteporfin,471,none,False,no curated SP1 link,manual_curation_2026_04
+Belinostat,471,none,False,no curated SP1 link,manual_curation_2026_04
+Minodronic acid,471,none,False,no curated SP1 link,manual_curation_2026_04
+Finasteride,470,none,False,no curated SP1 link,manual_curation_2026_04
+Loperamide (hydrochloride),469,none,False,no curated SP1 link,manual_curation_2026_04
+Abiraterone acetate,469,none,False,no curated SP1 link,manual_curation_2026_04
+NVP-BHG712,468,none,False,no curated SP1 link,manual_curation_2026_04
+Cysteamine (hydrochloride),467,none,False,no curated SP1 link,manual_curation_2026_04
+Bendamustine,467,none,False,no curated SP1 link,manual_curation_2026_04
+ML264,467,none,False,no curated SP1 link,manual_curation_2026_04
+Temuterkib,466,none,False,no curated SP1 link,manual_curation_2026_04
+Almonertinib (hydrochloride),466,none,False,no curated SP1 link,manual_curation_2026_04
+Cinacalcet,465,none,False,no curated SP1 link,manual_curation_2026_04
+Triamcinolone,463,none,False,no curated SP1 link,manual_curation_2026_04
+Oxaprozin,462,none,False,no curated SP1 link,manual_curation_2026_04
+Mozavaptan,461,none,False,no curated SP1 link,manual_curation_2026_04
+Methyl aminolevulinate (hydrochloride),461,none,False,no curated SP1 link,manual_curation_2026_04
+Bicalutamide,461,none,False,no curated SP1 link,manual_curation_2026_04
+Erlotinib,460,none,False,no curated SP1 link,manual_curation_2026_04
+Relugolix,460,none,False,no curated SP1 link,manual_curation_2026_04
+Diammonium Glycyrrhizinate,460,none,False,no curated SP1 link,manual_curation_2026_04
+Orlistat,459,none,False,no curated SP1 link,manual_curation_2026_04
+PF-06260933,458,none,False,no curated SP1 link,manual_curation_2026_04
+Captopril,458,none,False,no curated SP1 link,manual_curation_2026_04
+Procainamide (hydrochloride),455,none,False,no curated SP1 link,manual_curation_2026_04
+Methylprednisolone succinate,453,none,False,no curated SP1 link,manual_curation_2026_04
+TAK-733,446,none,False,no curated SP1 link,manual_curation_2026_04
+Allopurinol,446,none,False,no curated SP1 link,manual_curation_2026_04

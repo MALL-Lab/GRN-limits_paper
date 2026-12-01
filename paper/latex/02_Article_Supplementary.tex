@@ -1,0 +1,348 @@
+%% Additional files. Written by scripts/make_supplementary.py, do not edit by hand.
+
+\onecolumn
+\fancyhead{}
+\renewcommand{\floatpagefraction}{0.1}
+\newpage
+
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\makeatletter
+\renewcommand{\thetable}{S\@arabic\c@table}
+\renewcommand{\thefigure}{S\@arabic\c@figure}
+\makeatother
+
+\section*{Additional file 1: success criteria of pilot 1}
+
+Pilot 1 was scored against the three criteria below, and a positive verdict
+required all three to be met.
+
+\subsection*{Primary success, all three conditions required}
+
+\textbf{1. Relative specificity.} The correlation between the simulated SP1
+knockout and the Plicamycin response must rank in the top 10\% against a pool of
+drugs with no known SP1 mechanism, with positive Pearson correlation and
+permutation $p < 0.01$. The question this asks is whether the SP1 knockout
+resembles Plicamycin more than it resembles an arbitrary drug, which does not
+depend on the absolute value of $r$ and is therefore robust to global technical
+noise.
+
+\textbf{2. Gene-set overlap.} At least 30\% of the 30 most downregulated genes
+under Plicamycin, taken from differential expression against DMSO at FDR $<
+0.1$, must appear among the 100 most downregulated genes predicted by
+CellOracle. Formally tested with the hypergeometric distribution at $p < 0.01$
+over the shared gene background.
+
+\textbf{3. Reproducibility of the top targets.} At least 3 of the 5 top
+predicted targets must change in a directionally consistent way under
+Plicamycin, with $|\log_2 \mathrm{FC}| > 0.1$ and FDR $< 0.1$.
+
+\subsection*{Operational definition of the comparison pool}
+
+Drugs were annotated against DrugBank and the literature. Excluded from the pool
+were any with direct SP1 inhibition, including Plicamycin, mithramycin A and its
+analogues, any with documented effects on the SP1-MDM2-p53 axis, and any with
+reported transcriptional effects mediated by SP1. The resulting pool was
+required to contain at least 80 drugs.
+
+\subsection*{Interpretation of the outcomes}
+
+Plicamycin outside the top 20\% of the pool means the method is not valid as
+configured. Ranking between the top 10\% and 20\% without meeting the gene-set
+overlap criterion is an ambiguous result, and meeting all three criteria is a
+success. If neither relative specificity nor gene-set overlap is met, the pilot
+is reported as a limitation of the promoter-only base network, which is how it
+is reported here.
+
+\section*{Additional file 2: sensitivity of the negative tests}
+
+The central claim of this work rests on negative results. Those that take the
+form of a correlation against a measured knockout were assessed for sensitivity,
+and they are the seven given here. Pilots 1 and 2 are not among them and do not
+appear below: pilot 1 is scored against a drug response by a ranking criterion, and pilot 2 against curated collections by recovery rate, so
+neither yields a correlation coefficient that belongs on this scale.
+
+These are not observed powers, which would be circular: both quantities are
+computed against a reference taken from another pilot, the correlation that
+pilot 6 reaches on the same measurement, chosen because it is the size of
+effect a competing approach yields, and they are independent of the effect
+each test actually returned. Figure \ref{fig:forest} gives the seven with their
+confidence intervals. Table \ref{tab:power} gives, for each, the smallest effect
+it could have resolved at 80\% power with $\alpha = 0.05$ two-sided, computed
+with the Fisher $z$ transformation, and its power to detect an effect the size of
+the one obtained in pilot 6 against the knockout normalised for library size
+($r = 0.191$). The mean response of the training perturbations reaches
+$r = 0.220$ on the same comparison, so this reference is a scale for the
+negative results and not evidence that perturbation transfer succeeds. Table
+\ref{tab:nestimators} reports a different kind of sensitivity: the decisive test
+repeated with more estimators in the simulation regressors, which on Pearson
+strengthens the anti-correlation (Methods).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{FigureS1.pdf}
+\caption{\textbf{Every correlation against a measured knockout, with its
+confidence interval.} Each row is one comparison between an inferred network and
+a measured SP1 knockout, with the point estimate and its 95\% interval. Pilots 1
+and 2 are scored on different quantities and are not shown. Five of the seven observational intervals cross zero, and that of HepG2/C3A in pilot 3 and that of pilot 5 lie entirely below it.
+The perturbation-trained model of pilot 6 and the mean response of its training
+perturbations, which carries no information about SP1, are shown below the rule
+for reference, and both fall outside that range on the same measurement. Sample
+sizes are given on the right. Pilots 3 and 4 each aggregate three cell lines,
+and neither shows significant heterogeneity ($I^2 = 46\%$ and
+0\%), so the ranges do not average over lines that disagree.}
+\label{fig:forest}
+\end{figure}
+
+\clearpage
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Power of the negative correlation tests.} The reference effect
+is the correlation that perturbation transfer reaches in pilot 6 against the
+knockout normalised for library size. Every one of these tests had a power of at least
+0.966 to detect an effect of that size. Here $n$ is the number of observations entering the
+test, which is one fewer than the overlap reported in Table
+\ref{tab:pilots2345} because SP1 is excluded from every correlation.}
+\label{tab:power}
+\small
+\begin{tabular}{llrrrr}
+\hline
+Pilot & Predictor & $n$ & Observed $r$ & Resolvable $r$ & Power at $r = 0.191$ \\
+\hline
+3 & A549 & 432 & $+0.003$ & 0.134 & 0.979 \\
+3 & PANC-1 & 567 & $-0.033$ & 0.117 & 0.996 \\
+3 & HepG2/C3A & 387 & $-0.128$ & 0.142 & 0.966 \\
+4 & HepG2/C3A & 633 & $-0.023$ & 0.111 & 0.998 \\
+4 & A549 & 691 & $+0.007$ & 0.106 & $>0.999$ \\
+4 & PANC-1 & 851 & $-0.021$ & 0.096 & $>0.999$ \\
+5 & K562 & 3,002 & $-0.056$ & 0.051 & $>0.999$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The same logic applies to the overlap statistic used in the head-to-head. Table
+\ref{tab:minoverlap} gives the smallest overlap that would have reached
+significance at each threshold, against the values actually observed.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Overlap needed for significance.} Observational inference does
+not approach the threshold at any $K$. GEARS exceeds the threshold at $K = 100$, 200 and 500, but not at $K = 50$. Each method carries its own threshold because each is evaluated
+in its own universe, 3,003 genes for SCENIC+ and 4,785 for the perturbation
+model, so a single shared column would hold one of the two to a standard that is
+not its own.}
+\label{tab:minoverlap}
+\small
+\begin{tabular}{rrrrr}
+\hline
+ & \multicolumn{2}{c}{SCENIC+} & \multicolumn{2}{c}{GEARS} \\
+\cline{2-3} \cline{4-5}
+$K$ & minimum & observed & minimum & observed \\
+\hline
+50 & 3 & 1 & 3 & 2 \\
+100 & 7 & 1 & 6 & \textbf{15} \\
+200 & 20 & 3 & 14 & \textbf{46} \\
+500 & 97 & 52 & 64 & \textbf{157} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Sensitivity of the decisive test to the number of estimators in
+the simulation.} The pilot 5 simulation was repeated with more gradient-boosting
+estimators per gene, up to the library default of 5,000, against the same
+measured knockout. Network inference does not use this parameter, so the regulon
+and its enrichment are identical in the three runs. Correlations exclude SP1.
+In Pearson, the primary statistic, more estimators make the correlation more
+negative, so the reported setting is the most favourable of the three to
+observational inference. On the rank statistic the run with 1,000 estimators
+is less negative than the reported one, and every run stays below zero. The penultimate
+column is the correlation of each simulated signature with the reported one
+over the 3,003 genes, and the last the wall time of the per-gene regressors.}
+\label{tab:nestimators}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\hline
+Estimators & Pearson $r$ & $p$ & Spearman $\rho$ & $p$ & Regulon fold & $r$ with reported & Training (h) \\
+\hline
+200 (reported) & $-0.056$ & $0.002$ & $-0.052$ & $0.005$ & 0.63 & 1.00 & 1.9 \\
+1,000 & $-0.058$ & $0.001$ & $-0.039$ & $0.031$ & 0.63 & 0.99 & 10.2 \\
+5,000 (library default) & $-0.064$ & $4.9 \times 10^{-4}$ & $-0.102$ & $2.1 \times 10^{-8}$ & 0.63 & 0.98 & 45.5 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section*{Additional file 3: global multiple comparison control}
+
+The tests of pilots 1 and 3 to 6, of the head-to-head and of the curated
+collections belong to a single family for the
+purpose of multiple comparison control, and Benjamini-Hochberg correction was
+applied across all of them at once rather than within each pilot. Table
+\ref{tab:fdr} lists the full set with effect estimates, 95\% confidence
+intervals, raw $p$ values and $q$ values.
+
+Defining that family requires one decision. Pearson and Spearman of the same
+comparison are not independent hypotheses: they are two statistics of a single
+null hypothesis and they are correlated. Counting both would enter the same
+comparison into the family twice. We therefore correct over one primary
+statistic per comparison, giving a family of 40 tests, and report the
+remaining 11 as sensitivity analyses. The primary statistic is the Pearson
+correlation, chosen because it is the one reported throughout the six pilots and
+the one that defines the metric of the main table, not because of how it
+performs. For pilot 5 the two statistics agree: both stay below $\alpha$ once
+corrected, the Pearson correlation in this family and the rank statistic in the
+wider one.
+
+Because the choice of family is itself a researcher degree of freedom, Table
+\ref{tab:fdr} reports both policies side by side: the primary-statistic family
+used here, and the wider family of 51 that counts every statistic as its own
+test. \textbf{No conclusion in this manuscript differs between them.} Every test
+significant under one policy is significant under the other, so there is no
+choice to be made and nothing was gained by making it.
+
+Thirteen of the fifteen positive claims survive. The two that do not, the
+enrichment of GEARS against TRANSFAC/JASPAR and its overlap at $K = 50$, are
+reported as non-significant in the main text. A positive claim here is a
+correlation or an enrichment above chance. The perturbation-trained model meets
+that standard and so does the mean response of its training perturbations, so
+the family also includes the three statistics of the two tests that compare them
+and measure whether the prediction is specific to SP1. None of the three is
+significant. In the other direction, the anti-correlation of pilot 5 survives
+correction at $q = 0.007$ on the Pearson statistic and at
+$q = 0.013$ on the rank statistic in the wider family, and the cross-tissue correlation of
+HepG2/C3A against the K562 knockout survives at $q = 0.030$, also negative. The
+TRANSFAC/JASPAR enrichment of SCENIC+, the one collection that favours
+observational inference, survives at $q = 0.019$, so that exception is real and
+not a multiplicity artefact.
+
+One result changes status between its raw $p$ and its $q$. The SP1 regulon
+inferred in PANC-1 overlaps the genes downregulated in K562 2.15 times as
+often as chance ($p = 0.042$) and does not survive correction
+($q = 0.098$).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{All tests in the family, under both multiplicity
+policies.} The $q$ column corrects over one primary statistic per comparison,
+and rows marked -- are the sensitivity analyses excluded from that family. The final
+column corrects over every statistic as its own test. No test is significant
+under one policy and not the other. Correlation intervals use the Fisher $z$
+transformation, enrichment intervals the Poisson approximation. The difference
+between two correlations carries a gene-bootstrap interval, and the two rank
+tests carry none. KO, knockout.}
+\label{tab:fdr}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrlrrr}
+\hline
+ & & & & & \multicolumn{2}{c}{$q$ value} \\
+\cline{6-7}
+Pilot & Test & Estimate & 95\% CI & $p$ & Primary & Wide \\
+\hline
+pilot 1 & cross-line A549 vs SW480, Spearman & 0.683 & $+0.645$ to $+0.718$ & 7.9e-115 & -- & 4e-113 \\
+pilot 1 & cross-line A549 vs H460, Spearman & 0.624 & $+0.584$ to $+0.662$ & 3.1e-103 & -- & 7.9e-102 \\
+pilot 1 & cross-line A549 vs SW480 & 0.634 & $+0.591$ to $+0.673$ & 3.9e-94 & 1.5e-92 & 6.5e-93 \\
+pilot 1 & cross-line A549 vs H460 & 0.585 & $+0.541$ to $+0.625$ & 7.5e-88 & 1.5e-86 & 9.6e-87 \\
+pilot 1 & cross-line H460 vs SW480, Spearman & 0.559 & $+0.512$ to $+0.603$ & 2.5e-72 & -- & 2.6e-71 \\
+pilot 1 & cross-line H460 vs SW480 & 0.513 & $+0.462$ to $+0.560$ & 3.8e-59 & 5.1e-58 & 3.2e-58 \\
+head-to-head & GEARS top-500 down & 3.005 & 2.55 to 3.51 & 1.1e-43 & 1.1e-42 & 7.7e-43 \\
+pilot 6 & GEARS vs K562 KO, Pearson & 0.191 & $+0.163$ to $+0.218$ & 2.3e-40 & 1.8e-39 & 1.4e-39 \\
+head-to-head & GEARS top-200 down & 5.503 & 4.03 to 7.34 & 5e-23 & 3.3e-22 & 2.8e-22 \\
+pilot 6 & GEARS vs K562 KO, Spearman & 0.122 & $+0.094$ to $+0.149$ & 3.3e-17 & -- & 1.7e-16 \\
+canonical & GEARS CollecTRI & 3.000 & 2.14 to 4.09 & 3.2e-10 & 1.8e-09 & 1.5e-09 \\
+head-to-head & GEARS top-100 down & 7.178 & 4.01 to 11.84 & 1.3e-09 & 6.4e-09 & 5.5e-09 \\
+pilot 1 & overlap H460 vs SW480 & 5.945 & 3.16 to 10.17 & 5.6e-09 & 2.5e-08 & 2.2e-08 \\
+pilot 1 & overlap A549 vs SW480 & 6.816 & 3.40 to 12.20 & 2.8e-08 & 1.1e-07 & 1e-07 \\
+pilot 1 & overlap A549 vs H460 & 4.249 & 2.19 to 7.42 & 2.7e-06 & 1e-05 & 9.3e-06 \\
+canonical & GEARS ENCODE-ChEA & 2.970 & 1.84 to 4.54 & 8.9e-06 & 3e-05 & 2.8e-05 \\
+pilot 5 & SCENIC+ K562 vs K562 KO, SP1 excluded & -0.056 & $-0.091$ to $-0.020$ & 0.0022 & 0.0067 & 0.0066 \\
+pilot 5 & SCENIC+ K562 vs K562 KO, Spearman & -0.052 & $-0.087$ to $-0.016$ & 0.0046 & -- & 0.013 \\
+canonical & SCENIC+ TRANSFAC/JASPAR & 1.436 & 1.05 to 1.92 & 0.0067 & 0.019 & 0.018 \\
+canonical & GEARS TRRUST v2 & 2.330 & 1.16 to 4.17 & 0.0081 & 0.022 & 0.021 \\
+pilot 3 & SCENIC+ HepG2/C3A vs K562 KO & -0.128 & $-0.225$ to $-0.028$ & 0.012 & 0.03 & 0.029 \\
+pilot 3 & SP1 regulon PANC-1 vs K562 downregulated & 2.145 & 0.86 to 4.42 & 0.042 & 0.098 & 0.097 \\
+canonical & SCENIC+ ENCODE-ChEA & 1.697 & 0.88 to 2.97 & 0.052 & 0.12 & 0.12 \\
+pilot 4 & SP1 regulon HepG2/C3A vs HepG2 downregulated & 1.286 & 0.85 to 1.86 & 0.057 & 0.12 & 0.12 \\
+pilot 4 & SP1 regulon A549 vs HepG2 downregulated & 1.208 & 0.85 to 1.66 & 0.081 & 0.16 & 0.17 \\
+head-to-head & GEARS top-50 down & 3.828 & 0.43 to 13.82 & 0.096 & 0.18 & 0.19 \\
+pilot 3 & SCENIC+ HepG2/C3A vs K562 KO, Spearman & -0.077 & $-0.176$ to $+0.023$ & 0.13 & -- & 0.23 \\
+pilot 4 & SP1 regulon PANC-1 vs HepG2 downregulated & 1.175 & 0.82 to 1.63 & 0.13 & 0.23 & 0.23 \\
+pilot 3 & SCENIC+ PANC-1 vs K562 KO, Spearman & -0.058 & $-0.140$ to $+0.025$ & 0.17 & -- & 0.3 \\
+canonical & GEARS TRANSFAC/JASPAR & 1.150 & 0.81 to 1.59 & 0.21 & 0.36 & 0.35 \\
+pilot 3 & SCENIC+ A549 vs K562 KO, Spearman & -0.054 & $-0.148$ to $+0.040$ & 0.26 & -- & 0.4 \\
+pilot 4 & SCENIC+ PANC-1 vs HepG2 KO, Spearman & 0.039 & $-0.028$ to $+0.106$ & 0.25 & -- & 0.4 \\
+canonical & SCENIC+ CollecTRI & 1.199 & 0.68 to 1.95 & 0.26 & 0.44 & 0.4 \\
+pilot 4 & SCENIC+ HepG2/C3A vs HepG2 KO, Spearman & 0.037 & $-0.042$ to $+0.114$ & 0.36 & -- & 0.54 \\
+pilot 3 & SCENIC+ PANC-1 vs K562 KO & -0.033 & $-0.115$ to $+0.049$ & 0.43 & 0.68 & 0.62 \\
+pilot 6 & SP1 rank among strong knockouts, raw & 0.484 & -- & 0.48 & 0.74 & 0.69 \\
+pilot 4 & SCENIC+ HepG2/C3A vs HepG2 KO & -0.023 & $-0.101$ to $+0.055$ & 0.56 & 0.76 & 0.71 \\
+pilot 4 & SCENIC+ A549 vs HepG2 KO, Spearman & 0.023 & $-0.052$ to $+0.097$ & 0.55 & -- & 0.71 \\
+pilot 4 & SCENIC+ PANC-1 vs HepG2 KO & -0.021 & $-0.088$ to $+0.046$ & 0.53 & 0.76 & 0.71 \\
+head-to-head & SCENIC+ top-50 down & 1.201 & 0.02 to 6.68 & 0.57 & 0.76 & 0.71 \\
+pilot 6 & SP1 rank among strong knockouts, centred & 0.536 & -- & 0.54 & 0.76 & 0.71 \\
+canonical & SCENIC+ TRRUST v2 & 0.847 & 0.23 to 2.17 & 0.7 & 0.87 & 0.83 \\
+pilot 3 & SP1 regulon A549 vs K562 downregulated & 0.863 & 0.17 to 2.52 & 0.69 & 0.87 & 0.83 \\
+pilot 4 & SCENIC+ A549 vs HepG2 KO & 0.007 & $-0.068$ to $+0.082$ & 0.85 & 1 & 0.99 \\
+pilot 3 & SCENIC+ A549 vs K562 KO & 0.003 & $-0.092$ to $+0.097$ & 0.96 & 1 & 1 \\
+head-to-head & SCENIC+ top-100 down & 0.300 & 0.00 to 1.67 & 0.97 & 1 & 1 \\
+head-to-head & SCENIC+ top-200 down & 0.225 & 0.05 to 0.66 & 1 & 1 & 1 \\
+head-to-head & SCENIC+ top-500 down & 0.625 & 0.47 to 0.82 & 1 & 1 & 1 \\
+pilot 5 & SP1 regulon vs downregulated & 0.634 & 0.29 to 1.20 & 0.95 & 1 & 1 \\
+pilot 3 & SP1 regulon HepG2/C3A vs K562 downregulated & 0.000 & 0.00 to 1.41 & 1 & 1 & 1 \\
+pilot 6 & GEARS minus mean training response, Pearson & -0.029 & $-0.059$ to $+0.001$ & 0.97 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\clearpage
+\section*{Additional file 4: direction of the predicted signature}
+
+The comparison against curated collections in Table \ref{tab:canonical} does not
+filter the predicted signature by direction. The collections record that a
+factor regulates a gene without recording the sign, and SP1 both activates and
+represses, so a signature restricted to downregulated genes would answer a
+narrower question than the one the collections can address. The choice is
+nonetheless a choice, and this file reports what happens under the alternative.
+
+Table \ref{tab:direction} repeats the comparison with the signature restricted
+to predicted downregulated genes. The restricted variant is given at $K = 100$,
+the largest size for which it was computed, and the unrestricted signature is
+shown at the same $K$ so that the two differ only in direction.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Enrichment of canonical SP1 targets under a directed
+signature.} Fold enrichment for the SCENIC+ regulon and for the perturbation
+model under three signature definitions. The top-200 column is the one in
+Table \ref{tab:canonical}. The last column gives the hypergeometric $p$ for the
+directed variant.}
+\label{tab:direction}
+\small
+\begin{tabular}{lrrrrr}
+\hline
+ & & \multicolumn{3}{c}{Perturbation model} & \\
+\cline{3-5}
+Source & SCENIC+ & top-200 & top-100 & down-100 & $p$ (down-100) \\
+\hline
+TRRUST v2 & 0.85 & 2.33 & 2.12 & 1.27 & 0.421 \\
+CollecTRI & 1.20 & 3.00 & 3.00 & 1.95 & 0.0155 \\
+ENCODE-ChEA & 1.70 & 2.97 & 2.26 & 3.11 & 0.000811 \\
+TRANSFAC/JASPAR & 1.44 & 1.15 & 1.21 & 1.34 & 0.0944 \\
+\hline
+\end{tabular}
+\end{table}
+
+Restricting the signature to downregulated genes lowers the fold in two
+collections and raises it in the other two, so the effect is not a uniform
+penalty. What does not change is the ordering between the two methods: the
+perturbation model is more enriched than the SCENIC+ regulon in the same 3 of
+the four collections under either definition, and TRANSFAC/JASPAR remains the
+one collection that favours observational inference. The ordering reported in the
+main text therefore does not rest on the choice of direction. Reaching 100
+downregulated genes also requires descending to a smaller
+predicted effect than the unrestricted signature does, so the directed variant
+is not the top-200 test filtered, it is a test with a lower effect threshold.

@@ -1,0 +1,198 @@
+slurmstepd: info: Setting TMPDIR to /scratch/6696189. Previous errors about TMPDIR can be discarded
+=== Node info ===
+c207-9
+Wed Apr 29 12:42:10 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.86.15              Driver Version: 570.86.15      CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  |   00000000:17:00.0 Off |                    0 |
+| N/A   32C    P0             32W /  250W |       1MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+Wed Apr 29 12:42:10 CEST 2026
+
+=== [1/3] Training GEARS + predicting SP1 KO ===
+[12:42:16] GEARS pilot: Replogle K562 -> SP1 KO signature
+DEVICE: cuda
+torch: 2.1.2+cu121
+GPU: NVIDIA A100-PCIE-40GB
+DATA_DIR: $LUSTRE/gears-data
+OUT_DIR:  $LUSTRE/grn_limits/gears_pilot
+[12:43:17] Loading PertData...
+  adata.shape: (162246, 5000)
+  n pert_names: 9853
+  SP1 in pert_names: True
+[12:53:07] Preparing split...
+here1
+[12:53:07] Initializing GEARS model...
+[12:54:01] Training GEARS for 5 epochs...
+[13:33:46] Training done in 2385.4s = 39.8 min
+  Model saved to: $LUSTRE/grn_limits/gears_pilot/model_checkpoint
+[13:33:47] Predicting SP1 KO transcriptome...
+  predict keys: ['SP1']
+  sp1_pred shape: (5000,)
+  Signature saved: $LUSTRE/grn_limits/gears_pilot/sp1_ko_signature_gears.csv
+
+=== SUMMARY ===
+N genes: 5000
+Top-20 by |delta|:
+gene_symbol  ctrl_mean  sp1_ko_pred     delta
+      HSPE1   2.765668     2.424824 -0.340844
+       PTMA   3.675310     3.350066 -0.325244
+       BTG2   0.149410     0.466383  0.316973
+      HSPD1   3.165186     2.854300 -0.310886
+      GP1BB   2.876093     2.572860 -0.303233
+      H2AFZ   2.922812     2.623039 -0.299772
+     RANBP1   3.585048     3.287721 -0.297327
+       NME1   2.318236     2.026500 -0.291735
+     TIMM13   1.990409     1.700639 -0.289770
+        NCL   3.136957     2.851999 -0.284958
+       LDHA   1.945693     1.664623 -0.281070
+   SH3BGRL3   0.558397     0.838499  0.280102
+      CLCA1   0.173585     0.449103  0.275518
+     LGALS1   0.360342     0.632884  0.272543
+       ODC1   1.827871     1.555670 -0.272201
+        SRM   1.719462     1.448950 -0.270512
+       NPM1   3.803231     3.546438 -0.256793
+      PAICS   1.628623     1.378716 -0.249907
+       IER3   0.167451     0.407955  0.240504
+   EBNA1BP2   1.350649     1.112439 -0.238210
+
+Up/Down counts at various |delta| thresholds:
+  |delta|>0.05: UP=963, DOWN=429, TOTAL=1392
+  |delta|>0.1: UP=112, DOWN=190, TOTAL=302
+  |delta|>0.2: UP=10, DOWN=35, TOTAL=45
+  |delta|>0.5: UP=0, DOWN=0, TOTAL=0
+
+[13:33:48] Pilot complete.
+[1/3] exit code: 0
+
+=== [2/3] Overlap test vs canonical TF targets ===
+Loading GEARS SP1 KO signature...
+  Shape: (5000, 6)
+  Columns: ['gene_ensg', 'gene_symbol', 'ctrl_mean', 'sp1_ko_pred', 'delta', 'abs_delta']
+  After dedup by symbol: (4999, 6)
+Signature set sizes:
+  gears_top20: 20
+  gears_top50: 50
+  gears_top100: 100
+  gears_top200: 200
+  gears_top500: 500
+  gears_down50: 50
+  gears_up50: 50
+  gears_down100: 100
+  gears_up100: 100
+
+--- TRRUST v2 ---
+  TRRUST SP1 targets: 472
+
+--- ENCODE+ChEA Consensus (Enrichr) ---
+  ENCODE+ChEA SP1: 707
+
+--- TRANSFAC+JASPAR PWMs (Enrichr) ---
+  TRANSFAC+JASPAR SP1: 3133
+
+--- CollecTRI (OmniPath) ---
+  CollecTRI SP1: 1335
+
+==========================================================================================
+OVERLAP TEST: GEARS SP1 KO signature (Replogle K562 -> predict) vs canonicals
+==========================================================================================
+
+                    comparison  signature_size  canonical_size  overlap  pct_canonical  pct_signature  expected_random  fold_vs_random  hypergeom_p
+        TRRUST_v2__gears_top20              20             472        2           0.42           10.0             0.47            4.24 7.985942e-02
+        TRRUST_v2__gears_top50              50             472        3           0.64            6.0             1.18            2.54 1.138592e-01
+       TRRUST_v2__gears_top100             100             472        5           1.06            5.0             2.36            2.12 8.801447e-02
+       TRRUST_v2__gears_top200             200             472       11           2.33            5.5             4.72            2.33 8.130553e-03
+       TRRUST_v2__gears_top500             500             472       26           5.51            5.2            11.80            2.20 1.569446e-04
+       TRRUST_v2__gears_down50              50             472        2           0.42            4.0             1.18            1.69 3.309733e-01
+         TRRUST_v2__gears_up50              50             472        4           0.85            8.0             1.18            3.39 3.004949e-02
+      TRRUST_v2__gears_down100             100             472        3           0.64            3.0             2.36            1.27 4.211569e-01
+        TRRUST_v2__gears_up100             100             472        7           1.48            7.0             2.36            2.97 9.504327e-03
+        CollecTRI__gears_top20              20            1335        5           0.37           25.0             1.33            3.75 8.765475e-03
+        CollecTRI__gears_top50              50            1335        8           0.60           16.0             3.34            2.40 1.689598e-02
+       CollecTRI__gears_top100             100            1335       20           1.50           20.0             6.67            3.00 8.378681e-06
+       CollecTRI__gears_top200             200            1335       40           3.00           20.0            13.35            3.00 3.211486e-10
+       CollecTRI__gears_top500             500            1335       77           5.77           15.4            33.38            2.31 4.347886e-12
+       CollecTRI__gears_down50              50            1335        8           0.60           16.0             3.34            2.40 1.689598e-02
+         CollecTRI__gears_up50              50            1335       17           1.27           34.0             3.34            5.09 1.117870e-08
+      CollecTRI__gears_down100             100            1335       13           0.97           13.0             6.67            1.95 1.554266e-02
+        CollecTRI__gears_up100             100            1335       22           1.65           22.0             6.67            3.30 5.519033e-07
+      ENCODE_ChEA__gears_top20              20             707        1           0.14            5.0             0.71            1.41 5.133193e-01
+      ENCODE_ChEA__gears_top50              50             707        2           0.28            4.0             1.77            1.13 5.318753e-01
+     ENCODE_ChEA__gears_top100             100             707        8           1.13            8.0             3.54            2.26 2.533448e-02
+     ENCODE_ChEA__gears_top200             200             707       21           2.97           10.5             7.07            2.97 8.899146e-06
+     ENCODE_ChEA__gears_top500             500             707       36           5.09            7.2            17.68            2.04 4.693589e-05
+     ENCODE_ChEA__gears_down50              50             707        4           0.57            8.0             1.77            2.26 9.977121e-02
+       ENCODE_ChEA__gears_up50              50             707        3           0.42            6.0             1.77            1.70 2.594428e-01
+    ENCODE_ChEA__gears_down100             100             707       11           1.56           11.0             3.54            3.11 8.112011e-04
+      ENCODE_ChEA__gears_up100             100             707        6           0.85            6.0             3.54            1.70 1.429690e-01
+  TRANSFAC_JASPAR__gears_top20              20            3133        8           0.26           40.0             3.13            2.55 7.704682e-03
+  TRANSFAC_JASPAR__gears_top50              50            3133       13           0.41           26.0             7.83            1.66 4.083118e-02
+ TRANSFAC_JASPAR__gears_top100             100            3133       19           0.61           19.0            15.66            1.21 2.134829e-01
+ TRANSFAC_JASPAR__gears_top200             200            3133       36           1.15           18.0            31.33            1.15 2.052870e-01
+ TRANSFAC_JASPAR__gears_top500             500            3133       93           2.97           18.6            78.33            1.19 4.091274e-02
+ TRANSFAC_JASPAR__gears_down50              50            3133       13           0.41           26.0             7.83            1.66 4.083118e-02
+   TRANSFAC_JASPAR__gears_up50              50            3133        9           0.29           18.0             7.83            1.15 3.816035e-01
+TRANSFAC_JASPAR__gears_down100             100            3133       21           0.67           21.0            15.66            1.34 9.443449e-02
+  TRANSFAC_JASPAR__gears_up100             100            3133       14           0.45           14.0            15.66            0.89 7.177970e-01
+
+Saved: $LUSTRE/grn_limits/gears_pilot/overlap_gears_vs_canonical.tsv
+
+==========================================================================================
+VERDICT
+==========================================================================================
+  Max pct_canonical (top-K): 5.77% (CollecTRI__gears_top500)
+  Max fold_vs_random (top-K): 4.24x (TRRUST_v2__gears_top20)
+  N tests with pct_canonical >= 30%: 0
+  N tests with pct_canonical >= 10%: 0
+  N tests with fold >= 2 and p < 0.01: 13
+
+  -> NEGATIVE: GEARS recovers <10% of canonical SP1 targets
+[2/3] exit code: 0
+
+=== [3/3] Cross-check vs Plicamycin real DE ===
+GEARS signature: (4999, 6)
+Plicamycin DE:   (33967, 5)
+Gene universe intersection: 4762
+Plicamycin top-30 down genes: ['7SK', 'AADAC', 'ALPK2', 'C5AR1', 'CFB', 'CP', 'ENSG00000250271', 'ENSG00000286215', 'ENSG00000289901', 'ENSG00000290514', 'FOSB', 'GBP1', 'IFI27', 'IFIT2', 'IGFBP1', 'INTS6', 'LINC00910', 'LINC02057', 'LINC02882', 'MT-CO3', 'MTATP6P1', 'MTND2P28', 'NTN4', 'RHOB', 'RPL31P46', 'RSAD2', 'SGK1', 'ST6GAL2', 'STARD13', 'UGDH']
+GEARS top-100 down gene_symbols: 100
+
+C2: overlap(top30_real_down, top100_gears_down)
+  n_inter: 0
+  pct of real_down: 0.0%
+  fold vs random: 0.00x
+  hypergeom p: 1.000e+00
+  C2 passed (>=30% & p<0.01): False
+
+C3: top-5 GEARS most-down targets:
+  HSPE1: logfc=0.16177653, padj=1.0, counted_down=False
+  PTMA: logfc=0.44139323, padj=3.544855570959982e-46, counted_down=False
+  HSPD1: logfc=0.34860814, padj=2.883650667506409e-20, counted_down=False
+  GP1BB: logfc=-18.428314, padj=1.0, counted_down=False
+  H2AFZ: logfc=nan, padj=nan, counted_down=False
+  C3 passed (>=3/5): 0/5 = False
+
+Summary:
+  C2_overlap_real30_gears100: 0
+  C2_pct_real_down: 0.0
+  C2_fold_vs_random: 0.0
+  C2_hypergeom_p: 1.0
+  C2_passed: False
+  C3_top5_recovered: 0
+  C3_passed: False
+  n_criteria_passed: 0
+
+Saved: $LUSTRE/grn_limits/gears_pilot/cross_check_plicamycin.tsv
+[3/3] exit code: 0
+
+=== Done ===
+Wed Apr 29 13:34:02 CEST 2026
+Exit codes: train=0 overlap=0 xcheck=0

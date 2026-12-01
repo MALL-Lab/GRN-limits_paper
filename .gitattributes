@@ -1,0 +1,8 @@
+# Third-party data and their hashes: exact bytes, no line-ending conversion.
+snapshots/** -text
+docs/*.sha256 -text
+
+# Shell and SLURM scripts keep LF line endings on every platform, because
+# sbatch rejects scripts with Windows line endings.
+*.sh     text eol=lf
+*.sbatch text eol=lf

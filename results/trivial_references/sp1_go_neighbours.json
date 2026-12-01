@@ -1,0 +1,171 @@
+{
+  "post_hoc": true,
+  "source": {
+    "file": "go_essential_all.csv",
+    "sha256": "99622d9215462e7bbea99a5f6c0b1e86febfef9f57226269418053484fcb3f9f",
+    "tar_sha256": "98a14a60e8b76f76fd172570d023a6036775f151604ec01340b3fec7d36693da",
+    "dataverse_datafile": 6934319,
+    "extract": "results/trivial_references/sp1_go_edges.tsv",
+    "extract_sha256_lf": "7b9f1113d70c0130096d12be4366514cee05da13e08e33b05079bd1757fc1c39"
+  },
+  "k": 20,
+  "gnn_layers": 1,
+  "n_edges_to_sp1": 612,
+  "neighbours": [
+    {
+      "gene": "ETS1",
+      "importance": 0.2083333333
+    },
+    {
+      "gene": "NKX2-1",
+      "importance": 0.2054794521
+    },
+    {
+      "gene": "TCF3",
+      "importance": 0.2
+    },
+    {
+      "gene": "TFAP4",
+      "importance": 0.1944444444
+    },
+    {
+      "gene": "ZNF263",
+      "importance": 0.1929824561
+    },
+    {
+      "gene": "TTF1",
+      "importance": 0.1923076923
+    },
+    {
+      "gene": "HINFP",
+      "importance": 0.1891891892
+    },
+    {
+      "gene": "MEF2D",
+      "importance": 0.1857142857
+    },
+    {
+      "gene": "NR5A2",
+      "importance": 0.1842105263
+    },
+    {
+      "gene": "CTCFL",
+      "importance": 0.1818181818
+    },
+    {
+      "gene": "GCM1",
+      "importance": 0.1818181818
+    },
+    {
+      "gene": "ATF3",
+      "importance": 0.1805555556
+    },
+    {
+      "gene": "TCF12",
+      "importance": 0.1805555556
+    },
+    {
+      "gene": "ZNF225",
+      "importance": 0.1797752809
+    },
+    {
+      "gene": "RFX3",
+      "importance": 0.1791044776
+    },
+    {
+      "gene": "HOXC13",
+      "importance": 0.1774193548
+    },
+    {
+      "gene": "MYCN",
+      "importance": 0.1774193548
+    },
+    {
+      "gene": "MEF2A",
+      "importance": 0.1772151899
+    },
+    {
+      "gene": "EGR4",
+      "importance": 0.1754385965
+    },
+    {
+      "gene": "MZF1",
+      "importance": 0.1754385965
+    }
+  ],
+  "importance_range": [
+    0.1754385965,
+    0.2083333333
+  ],
+  "neighbours_perturbed_in_screen": [
+    "HINFP"
+  ],
+  "per_run": {
+    "published": {
+      "train": [],
+      "val": [],
+      "test": [
+        "HINFP"
+      ]
+    },
+    "seed_1": {
+      "train": [
+        "HINFP"
+      ],
+      "val": [],
+      "test": []
+    },
+    "seed_2": {
+      "train": [
+        "HINFP"
+      ],
+      "val": [],
+      "test": []
+    },
+    "seed_3": {
+      "train": [
+        "HINFP"
+      ],
+      "val": [],
+      "test": []
+    },
+    "seed_4": {
+      "train": [],
+      "val": [],
+      "test": [
+        "HINFP"
+      ]
+    },
+    "seed_5": {
+      "train": [
+        "HINFP"
+      ],
+      "val": [],
+      "test": []
+    }
+  },
+  "n_trained_neighbours": {
+    "published": 0,
+    "seed_1": 1,
+    "seed_2": 1,
+    "seed_3": 1,
+    "seed_4": 0,
+    "seed_5": 1
+  },
+  "runs_with_trained_neighbour": [
+    "seed_1",
+    "seed_2",
+    "seed_3",
+    "seed_5"
+  ],
+  "closest_in_specificity": [
+    "GTF2H1",
+    "GEMIN5",
+    "DHX15",
+    "LSM6",
+    "MED30",
+    "INTS3"
+  ],
+  "closest_among_neighbours": [],
+  "closest_with_edge_to_sp1": []
+}

@@ -1,0 +1,96 @@
+slurmstepd: info: Setting TMPDIR to /scratch/9695951. Previous errors about TMPDIR can be discarded
+=== gbm_sens_eval n_estimators=1000 en c202-34 ===
+inicio: 2026-09-11T14:08:30+02:00
+scanpy 1.8.2 | scipy 1.12.0 | pandas 1.5.0
+  BARRIDO n_estimators=1000: K562 desde $LUSTRE/grn_limits/r2/K562/scenic_plus/gbm_sensitivity/n1000
+  BARRIDO: las salidas van a $LUSTRE/grn_limits/scenic_plus/gbm_sensitivity/n1000
+======================================================================
+GROUND TRUTH: Replogle GWPS SP1 KO bajo los dos pseudoconteos
+======================================================================
+  [canonical] n_genes=8246 rango=[-0.764, 1.298] sd=0.086 SP1_self=-0.273 (SP1 rows=1, NT rows=585)
+  [legacy] n_genes=8246 rango=[-2.178, 2.315] sd=0.264 SP1_self=-1.476 (SP1 rows=1, NT rows=585)
+
+  Concordancia entre los dos ground truth: Spearman=+0.8644 sobre 8246 genes
+
+======================================================================
+Ground truth canonical
+======================================================================
+  K562      n= 3003  Pearson sin SP1 -0.0494 (p=0.00679)  Spearman sin SP1 -0.1162 (p=1.71e-10)
+            regulon fold=0.57 (p=1, 27/47.6)
+
+======================================================================
+Ground truth legacy
+======================================================================
+  K562      n= 3003  Pearson sin SP1 -0.0473 (p=0.00954)  Spearman sin SP1 -0.0449 (p=0.0139)
+
+======================================================================
+CONTROL DE VALIDACION (pilot 5, K562, canonico)
+======================================================================
+  n_common               esperado       3003  obtenido       3003  OK
+  pearson_r_noSP1        esperado    -0.0429  obtenido    -0.0494  delta 0.00650  FALLA
+  spearman_rho_noSP1     esperado    -0.1119  obtenido    -0.1162  delta 0.00430  OK
+
+  Modo barrido: el control contra lo publicado es informativo. Las
+  deltas de arriba SON el resultado del barrido, no un fallo.
+# Ground truth unificado para la tabla de SCENIC+
+
+Todas las filas pasan a usar el pseudoconteo canonico, el mismo comparador
+que puntua a GEARS. La unica diferencia con el pipeline anterior era el
+pseudoconteo: 1.0 frente a 0.01.
+
+Concordancia entre ambos ground truth: Spearman = +0.8644 sobre 8246 genes.
+
+## Correlaciones sin SP1, canonico
+
+| Linea | n | Pearson | IC 95% | p | Spearman | IC 95% | p |
+|---|---|---|---|---|---|---|---|
+| K562 | 3003 | -0.049 | [-0.085, -0.014] | 0.00679 | -0.116 | [-0.151, -0.081] | 1.71e-10 |
+
+## Efecto del cambio de pseudoconteo
+
+| Linea | Pearson legacy | Pearson canonico | Spearman legacy | Spearman canonico |
+|---|---|---|---|---|
+| K562 | -0.047 | -0.049 | -0.045 | -0.116 |
+
+## Enriquecimiento del regulon, canonico
+
+| Linea | regulon | down | overlap | esperado | fold | p |
+|---|---|---|---|---|---|---|
+| K562 | 200 | 1961 | 27 | 47.6 | 0.57 | 1 |
+
+## Control
+
+La fila K562 reproduce el pilot 5 ya publicado, que se calculo con el
+pipeline canonico. Eso valida que los valores nuevos de los
+pilots 3 son comparables con los de GEARS.
+
+Escrito en $LUSTRE/grn_limits/scenic_plus/gbm_sensitivity/n1000
+fin: 2026-09-11T14:12:21+02:00
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 9695951)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 9695951
+Array Job ID: 9695951_0
+Cluster: finisterrae3
+User/Group: <user>/ulc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:11
+CPU Efficiency: 0.95% of 00:19:24 core-walltime
+Job Wall-clock time: 00:04:51
+Memory Utilized: 414.27 MB
+Memory Efficiency: 2.53% of 16.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+
