@@ -2,11 +2,19 @@
 
 [![Code licence: MIT](https://img.shields.io/badge/Code_licence-MIT-yellow.svg)](LICENSE)
 [![Results licence: CC BY 4.0](https://img.shields.io/badge/Results_licence-CC_BY_4.0-lightgrey.svg)](LICENSES/README.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24715329.svg)](https://doi.org/10.5281/zenodo.24715329)
+[![Preprint](https://img.shields.io/badge/Preprint-Research_Square-lightgrey.svg)](https://doi.org/10.21203/rs.3.rs-11961451/v1)
 ![Funding](https://img.shields.io/badge/Funding-PID2024--162441OA--I00-C6007D)
 [![MALL Lab](https://img.shields.io/badge/MALL-Lab-233452)](https://mall-lab.github.io/)
 
-Code, derived results and manuscript sources of the preprint of that title
-(Carlos Fernandez-Lozano, 2026). `CITATION.cff` gives how to cite it.
+Code, derived results and manuscript sources of the manuscript
+
+> Fernandez-Lozano C. Neither network inference nor perturbation transfer
+> predicts the specific effect of a transcription factor knockout. Preprint,
+> Research Square, 2026. DOI:
+> [10.21203/rs.3.rs-11961451/v1](https://doi.org/10.21203/rs.3.rs-11961451/v1).
+
+`CITATION.cff` gives how to cite it.
 
 ## What the study does
 

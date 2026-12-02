@@ -25,6 +25,12 @@
   "notes": "Licences: code (the Python, shell and SLURM job scripts in scripts/ and paper/build_paper.sh) under MIT. Results, figures, manuscript sources and documentation under CC BY 4.0. The LaTeX class and styles in paper/latex/theme/ and the curated collections in snapshots/ are third-party material under their own licences, see THIRD_PARTY_NOTICES.md. Funding: grant PID2024-162441OA-I00 funded by MICIU/AEI/10.13039/501100011033 and by ERDF/EU, and RePo-SUDOE (S1/1.1/P0033), co-financed by the Interreg Sudoe Programme through the European Regional Development Fund (ERDF). This research project was made possible through the access granted by the Galician Supercomputing Center (CESGA) to its supercomputing infrastructure.",
   "related_identifiers": [
     {
+      "identifier": "10.21203/rs.3.rs-11961451/v1",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/MALL-Lab/GRN-limits_paper/tree/v1.0.0",
       "relation": "isSupplementTo",
       "resource_type": "software",

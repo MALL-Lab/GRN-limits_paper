@@ -3,6 +3,8 @@ message: "If you use this code or its outputs, please cite the manuscript (prefe
 title: "GRN-limits: analysis code and results of 'Neither network inference nor perturbation transfer predicts the specific effect of a transcription factor knockout'"
 type: software
 version: "1.0.0"
+doi: 10.5281/zenodo.24715329
+date-released: "2026-12-02"
 authors:
   - family-names: Fernandez-Lozano
     given-names: Carlos
@@ -34,7 +36,11 @@ preferred-citation:
   type: article
   status: preprint
   title: "Neither network inference nor perturbation transfer predicts the specific effect of a transcription factor knockout"
+  journal: "Research Square"
+  doi: "10.21203/rs.3.rs-11961451/v1"
   year: 2026
+  date-published: "2026-12-02"
+  url: "https://doi.org/10.21203/rs.3.rs-11961451/v1"
   authors:
     - family-names: Fernandez-Lozano
       given-names: Carlos
